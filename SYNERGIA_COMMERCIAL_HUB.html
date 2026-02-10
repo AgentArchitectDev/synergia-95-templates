@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERGIA | BLACK_OS v4.5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        :root { --accent: #00f2ff; --purple: #a855f7; --bg: #020203; }
+        * { cursor: none !important; }
+
+        body { 
+            background: var(--bg); color: #fff; font-family: 'Space Mono', monospace; overflow-x: hidden;
+            background-image: linear-gradient(to bottom, rgba(2, 2, 3, 0.8), rgba(2, 2, 3, 0.9)),
+                              url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover; background-attachment: fixed;
+        }
+
+        /* PUNTERO LÁSER */
+        #laser { position: fixed; width: 40px; height: 40px; border: 1px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 10000; transition: transform 0.1s ease-out; display: flex; align-items: center; justify-content: center; }
+        .dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 15px var(--accent); }
+
+        /* TETRAEDRO 3D */
+        .viewport-3d { width: 220px; height: 220px; perspective: 1000px; margin: 0 auto; }
+        .tetra-core { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: spin 15s infinite linear; }
+        .side { position: absolute; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 173px solid rgba(0, 242, 255, 0.15); filter: drop-shadow(0 0 25px var(--accent)); transform-origin: 50% 66%; }
+        .s1 { transform: rotateY(0deg) translateZ(58px) rotateX(19.5deg); border-bottom-color: var(--accent); }
+        .s2 { transform: rotateY(120deg) translateZ(58px) rotateX(19.5deg); border-bottom-color: var(--purple); }
+        .s3 { transform: rotateY(240deg) translateZ(58px) rotateX(19.5deg); border-bottom-color: #fff; }
+        .base { transform: rotateX(-90deg) translateY(-58px); border-bottom-color: rgba(255,255,255,0.05); }
+        @keyframes spin { from { transform: rotateY(0deg) rotateX(20deg); } to { transform: rotateY(360deg) rotateX(20deg); } }
+
+        /* MAPA REALTIME CORRECCIÓN */
+        #map { 
+            width: 100%; height: 500px; border-radius: 24px; 
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            filter: grayscale(1) invert(1) contrast(1.2); /* Estilo Hacker */
+            z-index: 10;
+        }
+        
+        .glass-panel { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div id="laser"><div class="dot"></div></div>
+
+    <div class="fixed top-0 w-full bg-white text-black py-1 font-bold text-[10px] z-50 px-4 flex justify-between uppercase">
+        <span class="font-bold">SYNERGIA_OS // STATION_85</span>
+        <marquee class="w-1/2">MAPA TIEMPO REAL ACTIVO // SATELITE_LINK_ESTABLISHED // ALPHA_SITE_CORDOBA</marquee>
+    </div>
+
+    <section class="min-h-screen flex flex-col items-center justify-center p-10">
+        <div class="viewport-3d reveal">
+            <div class="tetra-core">
+                <div class="side s1"></div><div class="side s2"></div><div class="side s3"></div><div class="side base"></div>
+            </div>
+        </div>
+        <h1 class="text-8xl md:text-[9rem] font-black italic tracking-tighter mt-8">Black<span class="text-cyan-400">_OS</span></h1>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 py-20 reveal">
+        <h2 class="text-cyan-400 font-bold mb-6 border-l-4 border-cyan-400 pl-4 uppercase tracking-widest">Satelital Realtime: Córdoba</h2>
+        <div class="relative">
+            <div id="map"></div>
+            <div class="absolute bottom-6 left-6 glass-panel p-6 z-[1000] border-cyan-400/50">
+                <p class="text-cyan-400 font-bold mb-1">STATION_85_HQ</p>
+                <p class="text-[10px] opacity-60 mono">CÓRDOBA, ARGENTINA</p>
+                <p class="text-[9px] text-purple-400 mt-2 mono animate-pulse">SINCRO SATELITAL: OK</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 py-20 reveal">
+        <div class="glass-panel p-10 border-t-2 border-purple-500">
+            <h3 class="text-purple-400 text-xs font-bold mb-6 uppercase tracking-widest">Agentic_Execution_Engine</h3>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div id="log" class="bg-black/80 p-6 rounded-xl border border-white/5 mono text-[10px] text-green-400 h-32 overflow-y-auto">
+                    > [SYS] Esperando despliegue agéntico...
+                </div>
+                <button onclick="deploy()" id="btn" class="bg-white text-black font-bold py-4 rounded-xl hover:bg-cyan-400 transition-all uppercase tracking-widest">
+                    Activar Agente
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // INICIALIZAR MAPA EN CORDOBA
+        const map = L.map('map').setView([-31.4167, -64.1833], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        // MARCADOR EN HQ
+        const icon = L.divIcon({
+            className: 'custom-div-icon',
+            html: "<div style='background-color:#00f2ff; width:15px; height:15px; border-radius:50%; box-shadow: 0 0 15px #00f2ff;'></div>",
+            iconSize: [15, 15],
+            iconAnchor: [7, 7]
+        });
+        L.marker([-31.4167, -64.1833], {icon: icon}).addTo(map);
+
+        // PUNTERO
+        const laser = document.getElementById('laser');
+        document.addEventListener('mousemove', (e) => {
+            laser.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+        });
+
+        // REVEAL
+        const obs = new IntersectionObserver((es) => {
+            es.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // AGENTE
+        function deploy() {
+            const btn = document.getElementById('btn');
+            const log = document.getElementById('log');
+            btn.disabled = true; btn.innerText = "SINCRO_ACTIVA...";
+            log.innerHTML += "<br>> [CLAUDE] Escaneando mapa real de Córdoba...";
+            setTimeout(() => {
+                log.innerHTML += "<br>> [SUCCESS] Estación 85 online.";
+                btn.style.background = "#00f2ff";
+                btn.innerText = "ONLINE";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

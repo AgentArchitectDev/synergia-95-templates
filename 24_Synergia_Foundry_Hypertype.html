@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Foundry | 24</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --main-color: #7b00ff; --accent-color: #00f2ff; }
+        body {
+            background: linear-gradient(180deg, #000000 0%, #1a0033 100%);
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout 97% Edge-to-Edge */
+        .container-97 {
+            width: 97vw; /* Ocupa casi todo el ancho */
+            margin: 0 auto; /* Centra el contenedor */
+            position: relative;
+        }
+
+        /* Tipografía Hiperexpresiva */
+        .hyper-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 20px rgba(123,0,255,0.3));
+            transition: all 0.3s ease-out;
+            background: linear-gradient(45deg, var(--main-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hover-effect-text {
+            display: inline-block;
+            transition: all 0.3s ease-out;
+            cursor: pointer;
+            position: relative;
+        }
+        .hover-effect-text:hover {
+            transform: translateY(-5px) scale(1.05);
+            filter: drop-shadow(0 0 25px var(--accent-color));
+        }
+
+        /* Degradado de fondo que se mueve con el mouse */
+        #dynamic-background-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(123,0,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-background-glow"></div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 p-6 bg-black/50 backdrop-blur-sm border-b border-white/10">
+        <div class="container-97 flex justify-between items-center">
+            <div class="text-xl font-black uppercase text-white">SYNERGIA_<span class="text-[#00f2ff]">FOUNDRY</span></div>
+            <div class="text-[10px] uppercase opacity-60 flex gap-8">
+                <a href="#" class="hover-effect-text">Proyectos</a>
+                <a href="#" class="hover-effect-text">Fuentes</a>
+                <a href="#" class="hover-effect-text">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center py-20 relative z-10">
+        <div class="container-97 text-center">
+            <h1 class="hyper-title text-[15vw] md:text-[10vw]" id="main-headline">
+                DISEÑO<br>QUE <span class="text-white">RESPIRA_</span>
+            </h1>
+            <p class="mt-8 text-xl md:text-2xl max-w-4xl mx-auto opacity-80 leading-relaxed">
+                Transformamos el lenguaje en <span class="text-[#00f2ff] hover-effect-text">experiencias visuales</span>.
+                Cada tipografía cuenta una historia.
+            </p>
+        </div>
+    </section>
+
+    <section class="container-97 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="bg-white/5 p-10 rounded-3xl backdrop-blur-lg border border-white/10 hover:border-[#7b00ff] transition-all">
+                <h2 class="text-4xl font-black mb-6 hover-effect-text">FUENTES<br><span class="text-[#7b00ff]">VARIABLES_</span></h2>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Nuestras fuentes se adaptan a tu contexto. Desde un <span class="text-white hover-effect-text">peso Ultra-Light</span> hasta un <span class="text-white hover-effect-text">Black Expanded</span>, todo en un solo archivo. Optimización y expresividad ilimitada.
+                </p>
+                <div class="flex gap-4">
+                    <button class="bg-[#00f2ff] text-black px-8 py-3 rounded-full font-bold text-sm hover:bg-white transition">Explorar API</button>
+                    <button class="border border-white/30 text-white px-8 py-3 rounded-full font-bold text-sm hover:border-[#00f2ff] hover:text-[#00f2ff] transition">Descargar Demo</button>
+                </div>
+            </div>
+            <div class="relative w-full aspect-video bg-white/5 rounded-3xl flex items-center justify-center border border-white/10 overflow-hidden">
+                <p class="text-[12vw] font-black text-white/10 leading-none absolute inset-0 flex items-center justify-center">A_B</p>
+                <div class="absolute inset-0 bg-gradient-to-br from-[#7b00ff]/20 to-[#00f2ff]/20 opacity-50"></div>
+                <p class="text-6xl font-bold text-white relative z-10 text-center uppercase tracking-widest">GLYPH</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-97 py-20 text-center">
+        <h2 class="text-5xl font-black mb-10 hyper-title">IMPACTO<br>VISUAL_</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00f2ff] transition-all group">
+                <p class="text-4xl mb-4 group-hover:scale-110 transition-transform">👁️</p>
+                <h3 class="font-bold text-xl mb-2">Percepción</h3>
+                <p class="text-sm opacity-50">Diseños que capturan la atención instantáneamente.</p>
+            </div>
+            <div class="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00f2ff] transition-all group">
+                <p class="text-4xl mb-4 group-hover:scale-110 transition-transform">🧠</p>
+                <h3 class="font-bold text-xl mb-2">Memorabilidad</h3>
+                <p class="text-sm opacity-50">Mensajes que se graban en la mente del usuario.</p>
+            </div>
+            <div class="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00f2ff] transition-all group">
+                <p class="text-4xl mb-4 group-hover:scale-110 transition-transform">💖</p>
+                <h3 class="font-bold text-xl mb-2">Conexión</h3>
+                <p class="text-sm opacity-50">Una emoción profunda con cada caracter.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container-97 py-10 text-center text-[10px] opacity-40 uppercase border-t border-white/5 mt-20">
+        SYNERGIA FOUNDRY // TYPOGRAPHY REVOLUTION // 2026
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. TIPOGRAFÍA VARIABLE (SIMULADA) CON MOUSE Y SCROLL ---
+        const mainHeadline = document.getElementById('main-headline');
+
+        // Efecto al mover el mouse
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth; // 0 a 1
+            const y = e.clientY / window.innerHeight; // 0 a 1
+
+            // Ajustar el peso de la fuente (simulado: de 200 a 900)
+            const fontWeight = 200 + (x * 700); 
+            // Ajustar el letter-spacing sutilmente
+            const letterSpacing = -0.05 + (y * 0.03); 
+
+            gsap.to(mainHeadline, {
+                fontWeight: fontWeight, // GSAP puede animar propiedades CSS personalizadas (aunque no CSS vars nativas)
+                letterSpacing: letterSpacing + "em",
+                duration: 0.1,
+                ease: "power1.out"
+            });
+
+            // Mover el brillo de fondo
+            gsap.to("#dynamic-background-glow", {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // Efecto al hacer scroll (reduce el tamaño y cambia color sutilmente)
+        gsap.to(mainHeadline, {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            scale: 0.7,
+            opacity: 0.2,
+            filter: "blur(10px) drop-shadow(0 0 10px rgba(123,0,255,0.1))",
+            y: -100,
+            ease: "none"
+        });
+
+        // --- 2. LAYOUT 97% Y ANIMACIONES DE SECCIONES ---
+        gsap.from(".container-97", {
+            opacity: 0,
+            y: 50,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power4.out",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top 90%"
+            }
+        });
+
+        // Animación de entrada de las cards de características
+        gsap.from(".grid > div", {
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".grid",
+                start: "top 80%"
+            }
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

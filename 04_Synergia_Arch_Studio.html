@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Space | Breaking Grids</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;900&family=Syne:wght@400;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root { --bg: #080808; --accent: #f4ff4d; --card: #121212; }
+        body { background-color: var(--bg); color: white; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        .syne { font-family: 'Syne', sans-serif; }
+
+        /* ANTI-GRID: Formas orgánicas que flotan */
+        .blob {
+            position: absolute; width: 500px; height: 500px;
+            background: linear-gradient(45deg, #1a1a1a, #000);
+            filter: blur(80px); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: -1; animation: morph 15s linear infinite alternate;
+        }
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: translate(0,0) rotate(0deg); }
+            100% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; transform: translate(100px, 50px) rotate(90deg); }
+        }
+
+        /* BENTO GRID CUSTOM */
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 160px);
+            gap: 1.5rem;
+        }
+        .bento-item {
+            background: var(--card); border: 1px solid #222;
+            border-radius: 2rem; padding: 2rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative; overflow: hidden;
+        }
+        .bento-item:hover { border-color: var(--accent); transform: translateY(-5px); }
+        
+        /* Imagen B&N a Color (Tu sello) */
+        .img-reveal { filter: grayscale(100%); transition: 0.8s; }
+        .bento-item:hover .img-reveal { filter: grayscale(0%); scale: 1.1; }
+
+        /* Elemento que desborda (Anti-grid) */
+        .floating-element {
+            position: absolute; top: -20%; right: -10%;
+            width: 300px; transform: rotate(15deg);
+            pointer-events: none; transition: 0.5s;
+        }
+        section:hover .floating-element { transform: rotate(5deg) translate(-20px, 20px); }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="blob" style="top: -10%; left: -10%; background: #1a1a1a;"></div>
+    <div class="blob" style="bottom: -10%; right: -10%; background: #0a0f0a;"></div>
+
+    <nav class="flex justify-between items-center mb-20 px-6 py-4 glass rounded-full border border-white/5 sticky top-10 z-[100] bg-black/20 backdrop-blur-xl">
+        <div class="syne font-extrabold text-2xl tracking-tighter">SYNERGIA<span class="text-[#f4ff4d]">.</span></div>
+        <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[3px]">
+            <a href="#" class="hover:text-[#f4ff4d]">Proyectos</a>
+            <a href="#" class="hover:text-[#f4ff4d]">Estudio</a>
+            <a href="#" class="hover:text-[#f4ff4d]">Contacto</a>
+        </div>
+        <button class="bg-[#f4ff4d] text-black px-6 py-2 rounded-full font-bold text-xs">COLABORAR</button>
+    </nav>
+
+    <section class="relative mb-32 pt-20">
+        <div class="max-w-4xl">
+            <h1 class="syne text-7xl md:text-[10rem] font-black leading-[0.85] mb-10 reveal">
+                DISEÑO QUE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-600">RESPIRA.</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-lg reveal">Rompemos la cuadrícula para crear espacios que conectan con tu instinto. Arquitectura desde Córdoba hacia el infinito.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070" class="floating-element rounded-3xl shadow-2xl border-4 border-[#f4ff4d] hidden lg:block reveal">
+    </section>
+
+    <section class="bento-container max-w-7xl mx-auto mb-32">
+        
+        <div class="bento-item col-span-4 md:col-span-2 row-span-2 group reveal">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000" class="img-reveal absolute inset-0 w-full h-full object-cover opacity-50">
+            <div class="relative z-10 h-full flex flex-col justify-end">
+                <span class="text-[#f4ff4d] text-[10px] font-bold tracking-[4px] uppercase mb-2">Residencial</span>
+                <h3 class="text-4xl font-black syne uppercase">Casa Nube</h3>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-2 md:col-span-1 row-span-1 reveal" style="transition-delay: 100ms;">
+            <i class="fas fa-drafting-compass text-3xl text-[#f4ff4d] mb-4"></i>
+            <h4 class="font-bold text-xl mb-2 italic">99% Precisión</h4>
+            <p class="text-xs text-gray-500">Modelado 3D de última generación.</p>
+        </div>
+
+        <div class="bento-item col-span-2 md:col-span-1 row-span-1 reveal" style="transition-delay: 200ms;">
+            <div class="flex flex-col justify-between h-full">
+                <p class="text-[10px] font-bold text-gray-500 uppercase">Localización</p>
+                <p class="text-xl font-bold">CBA <br> ARG</p>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-4 md:col-span-2 row-span-1 reveal" style="transition-delay: 300ms;">
+            <div class="flex items-center gap-6 h-full">
+                <div class="flex -space-x-4">
+                    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36" class="w-12 h-12 rounded-full border-2 border-black object-cover">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956" class="w-12 h-12 rounded-full border-2 border-black object-cover">
+                    <div class="w-12 h-12 rounded-full bg-[#f4ff4d] text-black flex items-center justify-center text-[10px] font-bold">+12</div>
+                </div>
+                <p class="text-sm font-bold uppercase tracking-widest">Mentes creativas listas para el próximo nivel.</p>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-4 md:col-span-1 row-span-2 group reveal" style="transition-delay: 400ms;">
+             <img src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?q=80&w=2070" class="img-reveal absolute inset-0 w-full h-full object-cover opacity-40">
+             <div class="relative z-10">
+                <p class="text-xs font-bold uppercase text-[#f4ff4d]">Materiales</p>
+                <h4 class="text-2xl font-black syne">Concreto Orgánico</h4>
+             </div>
+        </div>
+
+        <div class="bento-item col-span-4 md:col-span-1 row-span-1 bg-[#f4ff4d] flex items-center justify-center cursor-pointer group reveal" style="transition-delay: 500ms;">
+            <i class="fas fa-arrow-right text-black text-4xl group-hover:translate-x-4 transition"></i>
+        </div>
+
+    </section>
+
+    <footer class="py-20 border-t border-white/5 relative overflow-hidden">
+        <div class="marquee-text syne text-[15vw] font-black opacity-[0.02] whitespace-nowrap absolute top-0">
+            CREATIVE DISRUPTION CREATIVE DISRUPTION
+        </div>
+        <div class="flex flex-col md:flex-row justify-between items-end gap-10 relative z-10">
+            <div class="max-w-md">
+                <p class="text-4xl font-bold syne mb-6 italic">¿Hacemos algo imposible?</p>
+                <p class="text-gray-500 text-sm">© 2026 Synergia Black Edition. Córdoba al mundo. Todos los derechos reservados.</p>
+            </div>
+            <div class="flex gap-10 text-xs font-bold uppercase tracking-[4px]">
+                <a href="#" class="text-[#f4ff4d]">Instagram</a>
+                <a href="#">Behance</a>
+                <a href="#">Dribbble</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        ScrollReveal().reveal('.reveal', { delay: 300, distance: '50px', duration: 1000, origin: 'bottom', interval: 100 });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

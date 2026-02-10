@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia OMNI_BUILDER | 36</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Space+Mono:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-neon: #00f2ff;
+            --secondary-neon: #a855f7;
+            --bg-dark-grid: #0f0f12;
+        }
+
+        body {
+            background-color: var(--bg-dark-grid);
+            color: #e0e0e0;
+            font-family: 'Space Mono', monospace;
+            overflow: hidden;
+            height: 100vh;
+            /* Fondo con rejilla sutil para emular un lienzo de diseño */
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Títulos estilo HUD */
+        .hud-title {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(0,242,255,0.2));
+        }
+
+        /* Paneles de herramientas estilo Glassmorphism */
+        .tool-panel {
+            background: rgba(15,15,18,0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        /* Objeto 3D simulado (Spline-like) */
+        .spline-object {
+            width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-neon) 0%, transparent 60%);
+            filter: blur(30px); opacity: 0.4;
+            animation: object-pulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes object-pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        /* Botones de Agentes IA */
+        .agent-pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .agent-pill.active {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(0,242,255,0.4);
+            background: rgba(0,242,255,0.1);
+        }
+
+        .input-field {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 8px rgba(0,242,255,0.3);
+        }
+    </style>
+</head>
+<body class="flex">
+
+    <aside class="w-80 tool-panel p-6 flex flex-col justify-between">
+        <div>
+            <h2 class="text-xl font-bold mb-8 hud-title">OMNI_BUILDER</h2>
+            
+            <div class="mb-8">
+                <p class="text-[10px] uppercase opacity-60 mb-2">Proyecto Activo</p>
+                <input type="text" value="Synergia Nexus V.2.0" class="input-field w-full">
+            </div>
+
+            <div class="mb-8">
+                <p class="text-[10px] uppercase opacity-60 mb-2">Configuración 3D (Spline)</p>
+                <div class="space-y-3">
+                    <label class="block text-[11px]"><input type="range" min="0" max="360" value="0" id="rotate-x" class="w-full accent-[var(--primary-neon)]"> Rotación X</label>
+                    <label class="block text-[11px]"><input type="range" min="0" max="360" value="0" id="rotate-y" class="w-full accent-[var(--primary-neon)]"> Rotación Y</label>
+                    <label class="block text-[11px]">
+                        <select id="object-type" class="input-field w-full text-xs">
+                            <option value="sphere">Esfera Cuántica</option>
+                            <option value="cube">Cubo de Datos</option>
+                            <option value="pyramid">Pirámide Neural</option>
+                        </select>
+                         Tipo de Objeto
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <p class="text-[10px] uppercase opacity-60 mb-2">Componentes (Framer)</p>
+                <div class="space-y-2">
+                    <button class="agent-pill w-full text-left py-2 px-3 text-[11px] active">Fluid Card</button>
+                    <button class="agent-pill w-full text-left py-2 px-3 text-[11px]">Dynamic Grid</button>
+                    <button class="agent-pill w-full text-left py-2 px-3 text-[11px]">Sentient Button</button>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <p class="text-[9px] opacity-40">SYNERGIA LABS 2026 // OMNI_BUILDER // V.36</p>
+        </div>
+    </aside>
+
+    <main class="flex-1 relative flex flex-col items-center justify-center p-8">
+        <div class="absolute top-8 left-8 text-[10px] uppercase opacity-30">CANVAS_RENDER // AI_ASSISTED</div>
+        
+        <div id="spline-view" class="relative flex items-center justify-center w-[400px] h-[400px]">
+            <div id="object" class="spline-object"></div>
+        </div>
+
+        <div class="absolute bottom-8 w-2/3 tool-panel p-4 flex justify-around items-center text-[11px]">
+            <span id="ai-status" class="text-primary-neon animate-pulse">IA_Framer: Optimizando animaciones...</span>
+            <div class="flex gap-4">
+                <button class="agent-pill py-1 px-3" onclick="setAiAgent('framer')">Framer_AI</button>
+                <button class="agent-pill py-1 px-3" onclick="setAiAgent('webflow')">Webflow_AI</button>
+                <button class="agent-pill py-1 px-3" onclick="setAiAgent('spline')">Spline_AI</button>
+            </div>
+        </div>
+    </main>
+
+    <aside class="w-80 tool-panel p-6 flex flex-col justify-between">
+        <div>
+            <h3 class="text-sm font-bold mb-6 hud-title">INSPECTOR_IA</h3>
+            <div class="mb-6">
+                <p class="text-[10px] uppercase opacity-60 mb-2">Propiedades (Webflow)</p>
+                <div class="space-y-2">
+                    <label class="block text-[11px]">Padding: <input type="text" value="20px 30px" class="input-field w-full"></label>
+                    <label class="block text-[11px]">Color: <input type="color" value="#00f2ff" class="input-field w-full h-8 p-1"></label>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-[10px] uppercase opacity-60 mb-2">Logs de Agente</p>
+                <div id="agent-log" class="bg-black/20 p-3 h-48 overflow-y-auto text-[9px] opacity-70">
+                    <p class="text-primary-neon animate-pulse">Iniciando Framer_AI. Escaneando lienzo...</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-[9px] opacity-40">
+            <p>CONEXIÓN NEURAL ACTIVA</p>
+            <p>LATENCIA_RED: 12ms</p>
+        </div>
+    </aside>
+
+    <script>
+        const object = document.getElementById('object');
+        const rotateX = document.getElementById('rotate-x');
+        const rotateY = document.getElementById('rotate-y');
+        const objectType = document.getElementById('object-type');
+        const aiStatus = document.getElementById('ai-status');
+        const agentLog = document.getElementById('agent-log');
+
+        const agents = {
+            framer: {
+                name: "IA_Framer", color: "#00f2ff",
+                logs: ["Optimizando animaciones...", "Generando micro-interacciones...", "Detectando flujo de usuario..."]
+            },
+            webflow: {
+                name: "IA_Webflow", color: "#8b5cf6",
+                logs: ["Analizando estructura CMS...", "Generando SEO-friendly slugs...", "Validando compatibilidad cross-browser..."]
+            },
+            spline: {
+                name: "IA_Spline", color: "#fb7185",
+                logs: ["Renderizando texturas 3D...", "Calculando física del objeto...", "Integrando iluminación ambiental..."]
+            }
+        };
+
+        let currentAgent = 'framer';
+        let logInterval;
+
+        function updateObjectRotation() {
+            object.style.transform = `rotateX(${rotateX.value}deg) rotateY(${rotateY.value}deg)`;
+        }
+
+        function updateObjectType() {
+            const type = objectType.value;
+            object.className = `spline-object ${type}`; // Tailwind puede manejar clases para diferentes formas
+            // Lógica para cambiar la forma real, por ahora solo clase
+            if (type === 'cube') {
+                gsap.to(object, { borderRadius: '0%', width: '150px', height: '150px', duration: 0.5 });
+            } else if (type === 'pyramid') {
+                gsap.to(object, { borderRadius: '10%', width: '180px', height: '180px', duration: 0.5, ease: "back.out(1.7)" });
+            } else { // sphere
+                gsap.to(object, { borderRadius: '50%', width: '200px', height: '200px', duration: 0.5 });
+            }
+        }
+
+        function setAiAgent(agentKey) {
+            currentAgent = agentKey;
+            const agentData = agents[agentKey];
+
+            // Actualizar color principal de la interfaz
+            document.documentElement.style.setProperty('--primary-neon', agentData.color);
+            document.documentElement.style.setProperty('--secondary-neon', agentData.color); // Para el gradiente del título
+
+            aiStatus.innerText = `${agentData.name}: ${agentData.logs[0]}`;
+            aiStatus.style.color = agentData.color;
+
+            // Reiniciar log
+            agentLog.innerHTML = `<p class="text-[9px] text-[${agentData.color}] animate-pulse">Iniciando ${agentData.name}.</p>`;
+            clearInterval(logInterval);
+            let logIndex = 0;
+            logInterval = setInterval(() => {
+                logIndex = (logIndex + 1) % agentData.logs.length;
+                const p = document.createElement('p');
+                p.className = `text-[9px] text-[${agentData.color}] opacity-80`;
+                p.innerText = `[${new Date().toLocaleTimeString()}] ${agentData.logs[logIndex]}`;
+                agentLog.prepend(p);
+                if (agentLog.children.length > 10) agentLog.removeChild(agentLog.lastChild);
+            }, 2000);
+
+            // Resaltar botón activo
+            document.querySelectorAll('.agent-pill').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`button[onclick="setAiAgent('${agentKey}')"]`).classList.add('active');
+        }
+
+        // Event Listeners para el objeto 3D
+        rotateX.addEventListener('input', updateObjectRotation);
+        rotateY.addEventListener('input', updateObjectRotation);
+        objectType.addEventListener('change', updateObjectType);
+
+        // Inicializar el primer agente y el objeto 3D
+        updateObjectRotation();
+        updateObjectType();
+        setAiAgent('framer'); // Inicializar con Framer_AI
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

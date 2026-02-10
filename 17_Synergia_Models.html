@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Aesthetic | 09 Final Mix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdfbf7; color: #4a443f; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .bg-aesthetic { background: #f4eee0; }
+        
+        /* Hero de la versión anterior */
+        .hero-bg {
+            background: linear-gradient(rgba(253, 251, 247, 0.8), rgba(253, 251, 247, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover; background-position: center; height: 85vh;
+        }
+
+        /* Foto circular orgánica de la primera versión */
+        .img-organic {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            transition: 1.2s ease-in-out;
+            background: #e5e7eb;
+        }
+        .img-organic:hover { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+
+        .treatment-card {
+            border-bottom: 1px solid rgba(141, 123, 104, 0.2);
+            transition: 0.5s;
+        }
+        .treatment-card:hover { padding-left: 20px; border-bottom-color: #8d7b68; color: #8d7b68; }
+
+        /* Staff de la última versión */
+        .staff-card {
+            background: #eee;
+            border-radius: 500px 500px 0 0;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            position: relative;
+        }
+        .staff-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.7s; }
+        .staff-card:hover img { filter: grayscale(0); }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full p-8 flex justify-between items-center z-50 bg-[#fdfbf7]/90 backdrop-blur-md">
+        <div class="serif text-2xl font-bold italic tracking-tighter">Synergia<span class="font-light text-[#8d7b68]">Aesthetic</span></div>
+        <button class="text-[10px] font-bold border border-[#8d7b68] px-6 py-2 uppercase tracking-widest hover:bg-[#8d7b68] hover:text-white transition">Turnos</button>
+    </nav>
+
+    <section class="hero-bg flex flex-col justify-center items-center text-center px-6">
+        <span class="text-[#8d7b68] text-[10px] tracking-[8px] uppercase mb-6 font-bold">Bienestar Integral</span>
+        <h1 class="serif text-[9vw] md:text-[5vw] leading-tight mb-8">La armonía de <br><span class="italic font-light">tu belleza natural.</span></h1>
+        <div class="w-[1px] h-20 bg-[#8d7b68]/30"></div>
+    </section>
+
+    <section id="services" class="py-32 px-6 md:px-20 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop" 
+                     class="img-organic w-full aspect-square object-cover shadow-2xl">
+            </div>
+            <div>
+                <h2 class="serif text-5xl mb-12 italic text-[#8d7b68]">Nuestros Rituales_</h2>
+                <div class="space-y-2">
+                    <div class="treatment-card py-6 flex justify-between items-center group cursor-pointer">
+                        <span class="serif italic text-2xl">Medicina Anti-Age</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest">Ver más</span>
+                    </div>
+                    <div class="treatment-card py-6 flex justify-between items-center group cursor-pointer">
+                        <span class="serif italic text-2xl">Armonización Facial</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest">Ver más</span>
+                    </div>
+                    <div class="treatment-card py-6 flex justify-between items-center group cursor-pointer">
+                        <span class="serif italic text-2xl">Dermatología Clínica</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest">Ver más</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="staff" class="py-32 bg-aesthetic px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="serif text-4xl mb-20 italic">Excelencia Médica</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="staff-card mb-6">
+                        <img src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&w=600" 
+                             onerror="this.src='https://via.placeholder.com/600x800/e2e2e2/8d7b68?text=Dra.+Clara+Font'">
+                    </div>
+                    <p class="serif text-2xl italic">Dra. Clara Font</p>
+                    <p class="text-[10px] uppercase tracking-[3px] mt-2 opacity-60">Dermatología</p>
+                </div>
+                <div>
+                    <div class="staff-card mb-6 md:-mt-10 shadow-xl">
+                        <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&w=600" 
+                             onerror="this.src='https://via.placeholder.com/600x800/e2e2e2/8d7b68?text=Dra.+Sofia+Rossi'">
+                    </div>
+                    <p class="serif text-2xl italic">Dra. Sofia Rossi</p>
+                    <p class="text-[10px] uppercase tracking-[3px] mt-2 opacity-60 font-bold">Directora Médica</p>
+                </div>
+                <div>
+                    <div class="staff-card mb-6">
+                        <img src="https://images.pexels.com/photos/4225881/pexels-photo-4225881.jpeg?auto=compress&w=600" 
+                             onerror="this.src='https://via.placeholder.com/600x800/e2e2e2/8d7b68?text=Dr.+Julian+Paz'">
+                    </div>
+                    <p class="serif text-2xl italic">Dr. Julián Paz</p>
+                    <p class="text-[10px] uppercase tracking-[3px] mt-2 opacity-60">Cirujano Estético</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center bg-[#fdfbf7]">
+        <p class="text-[10px] tracking-[6px] uppercase opacity-40 mb-4">Synergia Aesthetic • Cerro de las Rosas</p>
+        <p class="text-[9px] opacity-30">© 2026 Córdoba, Argentina</p>
+    </footer>
+
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

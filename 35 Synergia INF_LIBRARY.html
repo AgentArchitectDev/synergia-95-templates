@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia INF_LIBRARY | 35_ABRUMADOR_FIXED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;800&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #050505; color: #fff; font-family: 'JetBrains Mono', monospace; overflow-x: hidden; }
+        .image-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (min-width: 768px) { .image-wall { grid-template-columns: repeat(4, 1fr); } }
+        .image-wall img { width: 100%; height: 250px; object-fit: cover; filter: grayscale(1) brightness(0.5); transition: 0.5s; cursor: crosshair; border: 1px solid rgba(255,255,255,0.05); }
+        .image-wall img:hover { filter: grayscale(0) brightness(1); transform: scale(0.98); border-color: #c5a059; }
+        .data-stream { position: fixed; top: 0; right: 0; width: 40px; height: 100%; writing-mode: vertical-rl; opacity: 0.1; font-size: 8px; pointer-events: none; }
+        .stats-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(197, 160, 89, 0.2); backdrop-filter: blur(10px); }
+        .playfair { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+    <div class="data-stream" id="stream"></div>
+    <header class="mb-12 border-b border-white/10 pb-6 flex justify-between items-start">
+        <div>
+            <h1 class="playfair text-5xl italic text-white">INF_Library.exe</h1>
+            <p class="text-[9px] uppercase tracking-widest opacity-40">Acceso Nivel Omega // Escaneando Núcleo Synergia</p>
+        </div>
+        <div class="text-right text-[10px] text-amber-500 font-bold hidden md:block">
+            ALMACENAMIENTO: 8.4 ZETTABYTES<br>STATUS: SOBRECARGA_DATA
+        </div>
+    </header>
+
+    <section class="image-wall mb-12">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1533628635777-112b2239b1c7?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=500">
+        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=500">
+    </section>
+
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="stats-box p-6 md:col-span-1">
+            <h3 class="text-amber-600 font-bold text-xs mb-4">LOGS_DE_PROCESAMIENTO</h3>
+            <div id="log" class="text-[8px] opacity-50 h-48 overflow-hidden"></div>
+        </div>
+        <div class="md:col-span-2 flex flex-col justify-center items-center text-center p-10">
+            <h2 class="playfair text-6xl md:text-8xl italic mb-6">El Caos Ordenado</h2>
+            <p class="max-w-xl text-xs opacity-60 leading-relaxed uppercase tracking-widest">En Synergia no clasificamos libros. Clasificamos intenciones. Cada píxel es un pensamiento recuperado del futuro para ser archivado en el presente.</p>
+        </div>
+    </main>
+
+    <script>
+        const log = document.getElementById('log');
+        setInterval(() => {
+            const p = document.createElement('p');
+            p.innerText = `[${new Date().toLocaleTimeString()}] RECOVERING_BIT_${Math.random().toString(36).substr(2,5)}... SUCCESS`;
+            log.prepend(p);
+            if(log.children.length > 20) log.removeChild(log.lastChild);
+        }, 200);
+
+        const stream = document.getElementById('stream');
+        stream.innerText = "DATA_STREAM_INFINITE_".repeat(50);
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

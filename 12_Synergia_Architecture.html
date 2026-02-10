@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Architecture | 12</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;900&family=Outfit:wght@200;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #e0f2fe; --bg: #0a0a0a; }
+        body { background: var(--bg); color: #fff; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        .bold-title { font-family: 'Unbounded', sans-serif; text-transform: uppercase; }
+        
+        /* Cursor Personalizado */
+        #cursor-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; position: fixed; pointer-events: none; z-index: 1000; }
+        #cursor-circle { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; position: fixed; pointer-events: none; z-index: 999; transition: transform 0.15s ease-out; }
+
+        /* Fondo de Grilla 3D Animada */
+        #grid-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px; perspective: 1000px; transform-style: preserve-3d; z-index: -1;
+        }
+
+        .scroll-section { min-height: 100vh; display: flex; align-items: center; padding: 0 10%; position: relative; }
+        .reveal-box { width: 0%; height: 100%; background: #fff; position: absolute; left: 0; top: 0; z-index: 10; }
+        
+        .img-parallax {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-circle"></div>
+    <div id="grid-container"></div>
+
+    <nav class="fixed w-full p-8 flex justify-between items-center z-50 mix-blend-difference">
+        <div class="bold-title text-xl tracking-tighter">SYNERGIA<span class="font-light opacity-50">_ARCH</span></div>
+        <div class="hidden md:flex gap-10 text-[10px] font-bold tracking-[3px] uppercase">
+            <a href="#projects" class="hover-trigger">Proyectos</a>
+            <a href="#about" class="hover-trigger">Estudio</a>
+            <a href="#contact" class="hover-trigger">Contacto</a>
+        </div>
+    </nav>
+
+    <section class="scroll-section">
+        <div class="z-20">
+            <h1 class="bold-title text-[10vw] md:text-[7vw] leading-[0.9] mb-6 overflow-hidden">
+                <span class="block translate-y-full hero-line">DISEÑAR EL</span>
+                <span class="block translate-y-full hero-line italic text-transparent" style="-webkit-text-stroke: 1px white;">MAÑANA_</span>
+            </h1>
+            <p class="text-xs tracking-[8px] uppercase opacity-40 hero-line translate-y-full">Córdoba • Arquitectura de Vanguardia</p>
+        </div>
+    </section>
+
+    <section id="projects" class="scroll-section flex flex-col md:flex-row gap-20">
+        <div class="md:w-1/2 relative overflow-hidden h-[60vh]">
+            <div class="reveal-box"></div>
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200" class="w-full h-full object-cover img-parallax">
+        </div>
+        <div class="md:w-1/2 flex flex-col justify-center">
+            <span class="text-xs font-bold text-gray-500 mb-4 tracking-widest">PROYECTO 01 / 2026</span>
+            <h2 class="bold-title text-4xl mb-6">Torres de Vidrio <br>en el Desierto.</h2>
+            <p class="text-gray-400 leading-relaxed text-sm">Usamos algoritmos de inteligencia artificial para optimizar la entrada de luz natural y la eficiencia térmica en climas extremos.</p>
+        </div>
+    </section>
+
+    <section id="about" class="scroll-section">
+        <div class="w-full text-center">
+            <h2 class="bold-title text-[5vw] opacity-10 mb-[-2vw]">FILOSOFÍA</h2>
+            <div class="bg-white text-black p-12 md:p-24 inline-block max-w-4xl relative">
+                <h3 class="bold-title text-3xl mb-8 italic">Espacios que respiran.</h3>
+                <p class="text-lg font-light">En Synergia Arch, creemos que el concreto no debe ser una barrera, sino una extensión del entorno natural. Diseñamos estructuras que evolucionan con sus habitantes.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-20 px-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-end gap-10">
+        <div>
+            <p class="bold-title text-2xl mb-4">¿LISTO PARA <br>CONSTRUIR?</p>
+            <p class="text-xs opacity-40">SYNERGIA ARCHITECTS LTD.</p>
+        </div>
+        <div class="flex gap-10 text-[10px] font-bold tracking-widest uppercase">
+            <a href="#" class="hover-trigger">WhatsApp</a>
+            <a href="#" class="hover-trigger">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- MOUSE TRACKING (Microinteracciones) ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorCircle = document.getElementById('cursor-circle');
+        const grid = document.getElementById('grid-container');
+
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(cursorCircle, { x: e.clientX - 20, y: e.clientY - 20, duration: 0.2 });
+            
+            // Efecto 3D en la grilla del fondo
+            const rotateX = (e.clientY / window.innerHeight - 0.5) * 20;
+            const rotateY = (e.clientX / window.innerWidth - 0.5) * -20;
+            gsap.to(grid, { rotateX: rotateX, rotateY: rotateY, duration: 1 });
+        });
+
+        // Hover effect para el cursor
+        document.querySelectorAll('.hover-trigger').forEach(link => {
+            link.addEventListener('mouseenter', () => gsap.to(cursorCircle, { scale: 1.5, background: 'rgba(255,255,255,0.1)', duration: 0.3 }));
+            link.addEventListener('mouseleave', () => gsap.to(cursorCircle, { scale: 1, background: 'transparent', duration: 0.3 }));
+        });
+
+        // --- ANIMACIONES DE SCROLL (Scrollytelling) ---
+        
+        // Animación Hero
+        gsap.to(".hero-line", { y: 0, duration: 1.5, stagger: 0.2, ease: "power4.out" });
+
+        // Revelar Imagen con Box y Parallax
+        gsap.to(".reveal-box", {
+            scrollTrigger: { trigger: "#projects", start: "top 60%" },
+            width: "100%", duration: 0.8, ease: "power2.inOut",
+            onComplete: () => {
+                gsap.to(".reveal-box", { left: "100%", duration: 0.8, ease: "power2.inOut" });
+            }
+        });
+
+        gsap.to(".img-parallax", {
+            scrollTrigger: {
+                trigger: "#projects",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            },
+            yPercent: -20,
+            scale: 1
+        });
+
+        // Fondo cambia de color al bajar
+        gsap.to("body", {
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top center",
+                end: "bottom center",
+                scrub: true
+            },
+            backgroundColor: "#f0f0f0",
+            color: "#0a0a0a"
+        });
+
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

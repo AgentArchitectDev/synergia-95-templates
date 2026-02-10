@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.71 | Analog Core Fixed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Inter:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff6600; --bg: #0f1012; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow: hidden; }
+
+        /* Fondo Líquido */
+        .liquid-bg {
+            position: fixed; inset: 0; z-index: -1;
+            background: linear-gradient(45deg, #0f1012, #1a1c20);
+        }
+        .blob {
+            position: absolute; width: 500px; height: 500px;
+            background: var(--accent); filter: blur(150px);
+            opacity: 0.1; animation: float 20s infinite alternate;
+        }
+        @keyframes float { from { transform: translate(-10%, -10%); } to { transform: translate(100%, 50%); } }
+
+        /* Controles Táctiles */
+        .control-strip {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.3);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none; width: 100%; background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%;
+            background: var(--accent); cursor: pointer; margin-top: -10px;
+            box-shadow: 0 0 15px var(--accent);
+        }
+    </style>
+</head>
+<body class="p-8 flex items-center justify-center min-h-screen">
+
+    <div class="liquid-bg"><div class="blob"></div></div>
+
+    <main class="max-w-4xl w-full">
+        <header class="mb-12 text-center">
+            <h1 class="text-5xl font-black italic font-[Aldrich] tracking-tighter mb-2">ANALOG_CORE_V71</h1>
+            <p class="text-[10px] uppercase tracking-[1em] opacity-40">Gestión de Modelos Individualizados</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="control-strip">
+                <h3 class="text-[10px] font-bold opacity-40 mb-6 uppercase tracking-widest">Configuración de Modelo</h3>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-xs block mb-4">ALUCINACIÓN: <span id="val1" class="text-[var(--accent)]">0.3</span></label>
+                        <input type="range" min="0" max="1" step="0.1" value="0.3" oninput="updateVal('val1', this.value)">
+                    </div>
+                    <div>
+                        <label class="text-xs block mb-4">TOKENS: <span id="val2" class="text-[var(--accent)]">32K</span></label>
+                        <input type="range" min="8" max="128" step="8" value="32" oninput="updateVal('val2', this.value + 'K')">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-strip border-l-4 border-[var(--accent)]">
+                <h3 class="text-[10px] font-bold opacity-40 mb-6 uppercase tracking-widest">Estado del Motor</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between border-b border-white/5 pb-2">
+                        <span class="text-xs">EMPRESA:</span>
+                        <span class="text-xs font-bold text-[var(--accent)]">SYNAPSIS_CORE</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-2">
+                        <span class="text-xs">LATENCIA:</span>
+                        <span class="text-xs font-bold">12ms</span>
+                    </div>
+                    <button onclick="confirmAction()" class="w-full mt-4 py-4 bg-white text-black font-black text-[10px] uppercase rounded-lg hover:bg-[var(--accent)] transition-all">Sincronizar Parámetros</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #ff6600; color: #000; text-decoration: none; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; text-transform: uppercase;">[ VOLVER ]</a>
+
+    <script>
+        function updateVal(id, val) {
+            document.getElementById(id).innerText = val;
+            // Efecto sensorial sutil (Consola)
+            console.log("Ajustando parámetro a: " + val);
+        }
+
+        function confirmAction() {
+            if (navigator.vibrate) navigator.vibrate(100); // Vibración háptica
+            alert("Sincronizando con el servidor central...");
+        }
+    </script>
+</body>
+</html>

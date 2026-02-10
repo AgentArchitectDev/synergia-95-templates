@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia PRO_EXECUTION | 43</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&family=Inter:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #000; --secondary: #fff; --accent: #ff3e00; } /* Naranja estilo Awwwards */
+        body { 
+            background: var(--secondary); color: var(--primary); 
+            font-family: 'Space Grotesk', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* FUENTE VARIABLE HIPEREXPRESIVA */
+        .variable-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            transform-origin: left;
+        }
+
+        .tool-card {
+            border-top: 1px solid #000;
+            padding-top: 2rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .tool-card:hover { color: var(--accent); padding-left: 20px; }
+
+        .tag {
+            font-size: 10px; font-weight: bold; border: 1px solid #000;
+            padding: 2px 8px; border-radius: 20px; margin-right: 10px;
+        }
+
+        .scroll-container { padding: 0 5vw; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference text-white">
+        <div class="font-bold tracking-tighter text-xl">SYNERGIA_LABS</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest">Awwwards_Selection_2026</div>
+    </nav>
+
+    <main class="scroll-container">
+        
+        <section class="h-[150vh] flex flex-col justify-center">
+            <div class="overflow-hidden">
+                <h1 class="variable-text text-[15vw]" id="hero-text">EJECUCIÓN</h1>
+            </div>
+            <div class="flex justify-end mt-10">
+                <p class="max-w-md text-xl leading-snug">
+                    La tipografía no es lectura, es la estructura misma de la <span class="text-stone-400 italic">experiencia hiperexpresiva</span>.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-32 grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-6xl font-bold tracking-tighter mb-10">Toolkit_Pro</h2>
+                <p class="opacity-60 mb-20 max-w-sm">Seleccionamos las herramientas que definen el estándar de oro en la industria del diseño interactivo actual.</p>
+            </div>
+            
+            <div class="space-y-20">
+                <div class="tool-card">
+                    <div class="flex items-center mb-4"><span class="tag">01</span><span class="text-xs font-black">MOTION_KING</span></div>
+                    <h3 class="text-4xl font-bold mb-4 italic">Framer</h3>
+                    <p class="text-sm opacity-60 leading-relaxed">
+                        Nuestra base para animaciones de alta fidelidad. Permite que el diseño respire con efectos de scroll que antes solo eran posibles con meses de código a medida.
+                    </p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="flex items-center mb-4"><span class="tag">02</span><span class="text-xs font-black">3D_NATIVE</span></div>
+                    <h3 class="text-4xl font-bold mb-4 italic">Spline</h3>
+                    <p class="text-sm opacity-60 leading-relaxed">
+                        Inyectamos objetos tridimensionales que reaccionan al mouse. No es un video, es una realidad interactiva viviendo en tu navegador.
+                    </p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="flex items-center mb-4"><span class="tag">03</span><span class="text-xs font-black">VECTOR_FLOW</span></div>
+                    <h3 class="text-4xl font-bold mb-4 italic">LottieFiles</h3>
+                    <p class="text-sm opacity-60 leading-relaxed">
+                        La ligereza del vector con la potencia de la animación cinematográfica. Micro-interacciones que no sacrifican la velocidad de carga.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="h-screen flex flex-col items-center justify-center text-center">
+            <div class="text-[10px] uppercase tracking-[0.5em] mb-10">Inspiración_Continua</div>
+            <div class="flex gap-10 text-4xl font-bold italic opacity-20">
+                <span>Awwwards</span>
+                <span>Coolsites</span>
+                <span>Dribbble</span>
+            </div>
+            <button class="mt-20 bg-black text-white px-12 py-5 rounded-full font-bold hover:bg-[#ff3e00] transition-colors duration-500">
+                Iniciar Proyecto_Alpha
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Efecto de Tipografía Hiperexpresiva
+        // Mientras el usuario hace scroll, el texto se estira y cambia de peso
+        gsap.to("#hero-text", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "50% top",
+                scrub: 1
+            },
+            scaleX: 1.5,
+            fontWeight: 100,
+            color: "#ff3e00",
+            ease: "none"
+        });
+
+        // 2. Animación de las cartas de herramientas
+        gsap.utils.toArray(".tool-card").forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 90%"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

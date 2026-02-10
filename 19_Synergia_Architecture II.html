@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Space | Ultraviolet Architecture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;900&family=Syne:wght@400;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root { 
+            --bg: #030303; 
+            --accent: #a855f7; /* Violeta Neón */
+            --chrome: #e2e8f0; 
+            --card: #0a0a0a; 
+            --border: #1a1a1a; 
+        }
+        body { background-color: var(--bg); color: white; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        .syne { font-family: 'Syne', sans-serif; }
+
+        /* Efecto B&N a Color Ultravioleta */
+        .img-reveal { 
+            filter: grayscale(100%) contrast(1.1); 
+            transition: 1.2s cubic-bezier(0.2, 1, 0.2, 1); 
+        }
+        .bento-item:hover .img-reveal { 
+            filter: grayscale(0%) contrast(1); 
+            transform: scale(1.1) rotate(-1deg); 
+        }
+
+        /* Bento Grid Master */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 220px;
+            gap: 1.5rem;
+        }
+        .bento-item { 
+            background: var(--card); border: 1px solid var(--border); 
+            border-radius: 3rem; overflow: hidden; position: relative;
+            transition: 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+        }
+        .bento-item:hover { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+        }
+
+        /* Anti-Grid: Formas que flotan */
+        .floating-orb {
+            position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            border-radius: 50%; filter: blur(60px); z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+        @keyframes pulse { 
+            0% { transform: scale(1) translate(0,0); } 
+            100% { transform: scale(1.3) translate(50px, 50px); } 
+        }
+
+        .marquee-ultra { 
+            overflow: hidden; display: flex; white-space: nowrap; 
+            background: var(--accent); color: black; padding: 10px 0;
+            font-weight: 900; transform: rotate(-1deg) translateY(20px);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="floating-orb" style="top: 0; right: 0;"></div>
+    <div class="floating-orb" style="bottom: 0; left: 0;"></div>
+
+    <nav class="flex justify-between items-center mb-16 p-6 rounded-[2.5rem] border border-white/5 bg-white/5 backdrop-blur-3xl sticky top-6 z-[100]">
+        <div class="syne font-black text-2xl tracking-tighter flex items-center gap-2">
+            <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                <i class="fas fa-cube text-xs"></i>
+            </div>
+            SYNERGIA<span class="text-purple-500 italic">SPACE</span>
+        </div>
+        <div class="hidden lg:flex gap-10 text-[10px] font-bold uppercase tracking-[4px] text-gray-400">
+            <a href="#" class="hover:text-purple-400">Conceptos</a>
+            <a href="#" class="hover:text-purple-400">Obra Civil</a>
+            <a href="#" class="hover:text-purple-400">Staff</a>
+        </div>
+        <button class="border border-purple-500 text-purple-500 px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-purple-500 hover:text-white transition duration-500">
+            Iniciar Proyecto
+        </button>
+    </nav>
+
+    <section class="max-w-7xl mx-auto mb-32 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 reveal">
+                <h1 class="syne text-7xl md:text-[10rem] font-black leading-[0.8] mb-10 tracking-tighter">
+                    VIVIR EL <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-600">FUTURO.</span>
+                </h1>
+                <p class="text-gray-400 text-xl max-w-lg mb-12 italic border-l-2 border-purple-600 pl-6">
+                    Estudio de arquitectura disruptiva. Convertimos m2 en experiencias sensoriales mediante tecnología de inmersión.
+                </p>
+            </div>
+            <div class="lg:col-span-5 relative reveal" style="transition-delay: 200ms;">
+                <div class="rounded-[4rem] overflow-hidden border border-white/10 group">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070" class="img-reveal w-full h-[600px] object-cover">
+                </div>
+                <div class="absolute -top-10 -right-10 bg-white text-black p-10 rounded-full w-40 h-40 flex flex-col items-center justify-center shadow-2xl rotate-12">
+                    <span class="text-xs font-bold uppercase text-center leading-none">Design <br> Lab <br> 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bento-grid max-w-7xl mx-auto mb-40">
+        
+        <div class="bento-item col-span-4 md:col-span-2 row-span-2 group reveal">
+            <img src="https://images.unsplash.com/photo-1600210491892-03d94c0abe81?q=80&w=2000" class="img-reveal absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-10 left-10">
+                <p class="text-purple-400 text-[10px] font-bold uppercase mb-2 tracking-[4px]">Featured Project</p>
+                <h3 class="text-5xl font-black syne uppercase leading-none">Sky Tower <br> Cba</h3>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-2 md:col-span-1 row-span-1 p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+            <i class="fas fa-layer-group text-3xl text-purple-500"></i>
+            <div>
+                <p class="text-4xl font-black syne">45k</p>
+                <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Metros Construidos</p>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-2 md:col-span-1 row-span-2 p-10 reveal" style="transition-delay: 200ms;">
+            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-10 text-center">Top Minds</h4>
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition duration-500 object-cover border border-purple-500">
+                    <div>
+                        <p class="text-sm font-bold">Arq. Rossi</p>
+                        <p class="text-[8px] text-purple-500 font-bold uppercase">Director</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1567532939604-b6c5b0ad2e01" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition duration-500 object-cover">
+                    <div>
+                        <p class="text-sm font-bold">Dra. Viale</p>
+                        <p class="text-[8px] text-purple-500 font-bold uppercase">Estructuras</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-item col-span-4 md:col-span-2 row-span-1 p-10 flex items-center justify-between reveal" style="transition-delay: 300ms;">
+            <div class="max-w-[200px]">
+                <h4 class="text-2xl font-bold italic mb-2">BIM 4.0</h4>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">Modelado inteligente con integración de costos en tiempo real.</p>
+            </div>
+            <div class="text-purple-500 text-6xl opacity-20"><i class="fas fa-project-diagram"></i></div>
+        </div>
+
+        <div class="bento-item col-span-4 md:col-span-1 row-span-1 grid grid-cols-2 gap-2 p-2 reveal" style="transition-delay: 400ms;">
+            <div class="rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition duration-700">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition duration-700">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+    </section>
+
+    <div class="marquee-ultra">
+        <span class="mx-10 uppercase tracking-widest">Architecture • Córdoba • World • Design • Innovation • Digital Twin • BIM • Architecture • Córdoba • World • Design • Innovation • Digital Twin • BIM</span>
+    </div>
+
+    <section class="max-w-7xl mx-auto py-40">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <span class="text-purple-500 font-black text-xs uppercase tracking-[5px]">Global Reach</span>
+                <h2 class="text-6xl font-black syne mt-6 mb-8 uppercase">Desde el corazón <br>de Argentina.</h2>
+                <p class="text-gray-500 text-lg leading-loose mb-10">
+                    Nacidos en Córdoba, exportando diseño a 12 países. La arquitectura ya no tiene fronteras cuando se diseña desde la nube.
+                </p>
+                <div class="flex gap-10">
+                    <div class="text-center">
+                        <p class="text-4xl font-bold">12</p>
+                        <p class="text-[10px] text-purple-500 uppercase font-bold tracking-widest">Países</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-4xl font-bold">142</p>
+                        <p class="text-[10px] text-purple-500 uppercase font-bold tracking-widest">Obras</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bento-item h-[400px] reveal" style="transition-delay: 200ms;">
+                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108930.56942468729!2d-64.27110996113884!3d-31.403649512398514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432985f478f5b69%3A0xbb2f5c93cf023774!2zQ8OzcmRvYmEsIEFyZ2VudGluYQ!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" width="100%" height="100%" style="border:0; filter: invert(100%) hue-rotate(250deg) brightness(80%);" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 pt-20 pb-10 flex flex-col md:flex-row justify-between items-center text-gray-600 text-[10px] font-bold uppercase tracking-widest">
+        <p>© 2026 SYNERGIA SPACE - ULTRAVIOLET EDITION</p>
+        <div class="flex gap-10 mt-6 md:mt-0">
+            <a href="#" class="hover:text-purple-500">Instagram</a>
+            <a href="#" class="hover:text-purple-500">LinkedIn</a>
+            <a href="#" class="hover:text-purple-500">WhatsApp</a>
+        </div>
+    </footer>
+
+    <script>
+        ScrollReveal().reveal('.reveal', { delay: 300, distance: '40px', duration: 1000, origin: 'bottom', interval: 100, easing: 'cubic-bezier(0.2, 1, 0.2, 1)' });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.80 | Safe Guard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --safety-red: #ff3b30;
+            --safety-orange: #ff9500;
+            --bg-neutral: #0a0a0b;
+        }
+
+        body {
+            background-color: var(--bg-neutral);
+            color: #fff;
+            font-family: 'Public Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Estructura de Bunker Digital */
+        .bunker-panel {
+            background: #151517;
+            border: 2px solid #2a2a2e;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 4px; /* Rígido para dar seguridad */
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        .mono { font-family: 'Space Mono', monospace; text-transform: uppercase; font-size: 11px; }
+
+        /* El Interruptor de Emergencia */
+        .kill-switch {
+            background: linear-gradient(145deg, #1a1a1c, #0a0a0b);
+            border: 4px solid #2a2a2e;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kill-switch:active {
+            transform: scale(0.98);
+            border-color: var(--safety-red);
+        }
+
+        .kill-switch::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,59,48,0.1), transparent);
+            animation: scan-red 3s infinite;
+        }
+
+        @keyframes scan-red { 100% { left: 100%; } }
+
+        .line-stat {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 0;
+        }
+
+        .lock-icon { font-size: 20px; color: var(--safety-orange); }
+    </style>
+</head>
+<body>
+
+    <div class="bunker-panel">
+        <header class="flex justify-between items-start mb-12">
+            <div>
+                <p class="mono text-[var(--safety-orange)] mb-2 tracking-widest">Protocolo de Soberanía_v.80</p>
+                <h1 class="text-5xl font-black uppercase italic leading-none">SAFE_GUARD</h1>
+            </div>
+            <div class="lock-icon">🔒</div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="mono opacity-40 mb-6">Módulos de Control</h3>
+                <div class="space-y-4">
+                    <div class="line-stat">
+                        <span class="mono">Acceso a Datos</span>
+                        <span class="text-[var(--safety-orange)] font-bold">SOLO LECTURA</span>
+                    </div>
+                    <div class="line-stat">
+                        <span class="mono">Autonomía</span>
+                        <span class="font-bold">RESTRINGIDA</span>
+                    </div>
+                    <div class="line-stat">
+                        <span class="mono">Capa Ética</span>
+                        <span class="text-green-500 font-bold">ACTIVA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/5 p-6 rounded">
+                <p class="text-sm leading-relaxed opacity-60 italic">
+                    "Ninguna acción del agente puede ser ejecutada sin la validación consciente del usuario. Este es el muro de contención entre la herramienta y la voluntad."
+                </p>
+            </div>
+        </section>
+
+        <div class="kill-switch group" onclick="emergencyStop()">
+            <span class="mono text-[var(--safety-red)] group-hover:tracking-[0.5em] transition-all duration-500 block mb-2">Emergency Core Stop</span>
+            <p class="text-3xl font-black uppercase text-white">Desconectar Sistema</p>
+        </div>
+
+        <footer class="mt-8 text-center">
+            <p class="mono text-[9px] opacity-20">Certificado por Synergia Ethics Foundation 2026</p>
+        </footer>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #fff; color: #000; text-decoration: none; font-weight: 900; font-size: 10px; padding: 15px 30px; border-radius: 4px; z-index: 9999; text-transform: uppercase;">[ VOLVER_A_LA_SÍNTESIS ]</a>
+
+    <script>
+        function emergencyStop() {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]);
+            const btn = document.querySelector('.kill-switch p');
+            btn.innerText = "SISTEMA CORTADO";
+            btn.style.color = "#ff3b30";
+            alert("PROTOCOLO DE EMERGENCIA: El agente ha sido congelado. Todas las APIs han sido desconectadas.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.58 | Immersive Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Plus+Jakarta+Sans:wght@200;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #050505; }
+        body { background: var(--bg); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        
+        /* Efecto de fondo en movimiento */
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #102025 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Interfaz Híbrida Flotante */
+        .hybrid-interface {
+            position: fixed; top: 30px; right: 30px; width: 280px;
+            background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 242, 255, 0.2); border-radius: 25px;
+            padding: 20px; z-index: 1000;
+        }
+
+        .video-avatar {
+            width: 100%; height: 150px; background: #111; border-radius: 15px;
+            margin-bottom: 15px; overflow: hidden; position: relative;
+        }
+        .audio-wave {
+            display: flex; gap: 3px; align-items: center; justify-content: center; height: 20px;
+        }
+        .wave-bar { width: 3px; height: 100%; background: var(--neon); animation: wave 1s infinite alternate; }
+        @keyframes wave { from { height: 20%; } to { height: 100%; } }
+
+        .section-height { min-height: 100vh; display: flex; align-items: center; padding: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow" id="glow"></div>
+
+    <div class="hybrid-interface" data-aos="fade-left">
+        <div class="video-avatar">
+            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+            <div class="absolute bottom-2 left-3 text-[10px] font-bold text-[var(--neon)] tracking-widest">IA_AVATAR_ACTIVE</div>
+            <div class="w-full h-full flex items-center justify-center">
+                <div class="w-16 h-16 border-2 border-[var(--neon)] rounded-full animate-ping opacity-20"></div>
+            </div>
+        </div>
+        <div class="audio-wave mb-4">
+            <div class="wave-bar" style="animation-delay: 0.1s"></div>
+            <div class="wave-bar" style="animation-delay: 0.3s"></div>
+            <div class="wave-bar" style="animation-delay: 0.2s"></div>
+            <div class="wave-bar" style="animation-delay: 0.5s"></div>
+        </div>
+        <p class="text-[10px] opacity-70 leading-tight">"Analizando el flujo de scroll... personalizando narrativa visual para Gerardo_A."</p>
+    </div>
+
+    <main class="max-w-5xl mx-auto">
+        
+        <section class="section-height">
+            <div data-aos="fade-up">
+                <span class="text-[var(--neon)] font-bold tracking-[1em] text-xs uppercase">Evolución_58</span>
+                <h1 class="text-7xl md:text-9xl font-black italic font-[Orbitron] mt-4 tracking-tighter">SCROLL_ <br>STORY</h1>
+                <p class="mt-8 text-2xl opacity-40 max-w-xl font-light italic">Baja para iniciar el viaje inmersivo por el ecosistema híbrido.</p>
+            </div>
+        </section>
+
+        <section class="section-height">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-5xl font-bold mb-8">Nodos de <br><span class="text-[var(--neon)]">Conectividad</span></h2>
+                    <p class="text-xl opacity-60 mb-10 leading-loose">
+                        La integración de redes sociales ya no es un link externo. Es un flujo de datos que alimenta la interfaz en tiempo real.
+                    </p>
+                    <div class="flex gap-6">
+                        <div class="p-6 bg-white/5 rounded-2xl border border-white/10 w-full text-center hover:border-[var(--neon)] transition-all">
+                            <div class="text-3xl font-bold">1.2M</div>
+                            <div class="text-[10px] opacity-30 uppercase mt-2">Reach_Global</div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-2xl border border-white/10 w-full text-center hover:border-[var(--neon)] transition-all">
+                            <div class="text-3xl font-bold">98%</div>
+                            <div class="text-[10px] opacity-30 uppercase mt-2">Sentiment_AI</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4" data-aos="zoom-in-up">
+                    <div class="h-64 bg-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=500&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="h-64 bg-white/10 rounded-3xl mt-12 overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=500&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-height flex-col justify-center text-center">
+            <div data-aos="flip-up">
+                <h3 class="text-xs tracking-[1.5em] opacity-30 mb-8 uppercase">Arquitectura_de_Fricción_Cero</h3>
+                <h2 class="text-6xl font-black italic mb-10">Desarrollo Multi-Capa</h2>
+                <div class="max-w-2xl mx-auto p-12 glass border border-white/5 rounded-[50px] bg-white/5 backdrop-blur-3xl">
+                    <p class="text-2xl leading-relaxed italic font-light">
+                        "La IA optimiza la carga de assets pesados mediante predicción de scroll, permitiendo experiencias de 8K sin latencia."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false });
+
+        // Seguimiento del mouse para el fondo dinámico
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.getElementById('glow').style.setProperty('--x', x + '%');
+            document.getElementById('glow').style.setProperty('--y', y + '%');
+        });
+    </script>
+
+</body>
+</html>

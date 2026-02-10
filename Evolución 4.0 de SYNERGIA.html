@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERGIA | Hex-Matrix Sales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Mono&family=Inter:wght@300;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --bg: #020204; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; }
+
+        /* 08: PUNTERO MEJORADO */
+        #cursor {
+            position: fixed; width: 10px; height: 10px; background: var(--accent);
+            border-radius: 50%; pointer-events: none; z-index: 10000;
+            transition: transform 0.1s, box-shadow 0.3s;
+        }
+
+        /* HEXÁGONO 3D DINÁMICO */
+        .hex-container {
+            perspective: 1000px; width: 300px; height: 300px;
+            cursor: pointer; position: relative;
+        }
+        .hex-cube {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: float 6s infinite ease-in-out;
+        }
+        .hex-container:hover .hex-cube { transform: rotateY(180deg) scale(1.1); }
+        
+        .face {
+            position: absolute; width: 250px; height: 250px;
+            background: rgba(0, 242, 255, 0.02); border: 1px solid rgba(0, 242, 255, 0.2);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            backface-visibility: hidden;
+        }
+        .face.back { transform: rotateY(180deg); background: rgba(0, 242, 255, 0.1); border-color: var(--accent); box-shadow: 0 0 50px rgba(0, 242, 255, 0.2); }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0) rotateX(10deg); } 50% { transform: translateY(-20px) rotateX(-10deg); } }
+
+        /* BLOQUES EXPANSIVOS */
+        .expand-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden; cursor: pointer; height: 120px;
+        }
+        .expand-card.active { height: 400px; border-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+        .mono { font-family: 'Space Mono', monospace; font-size: 10px; }
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div class="fixed top-0 w-full bg-[var(--accent)] text-black py-2 font-black text-[9px] font-sync overflow-hidden whitespace-nowrap z-50">
+        <div class="inline-block animate-pulse">DEPLOYING SYNERGIA CORE // 85 STATIONS ACTIVE // JSON TEMPLATES READY // HTML AI ARCHITECTURE // LOCATION SYNC // </div>
+    </div>
+
+    <section class="min-h-screen flex flex-col items-center justify-center pt-20">
+        <div class="hex-container" onclick="window.location.hash='#services'">
+            <div class="hex-cube">
+                <div class="face front">
+                    <div class="text-[4rem]">⬢</div>
+                    <p class="font-sync text-[10px] tracking-widest">ENTRAR AL CORE</p>
+                </div>
+                <div class="face back">
+                    <h3 class="font-sync text-accent mb-4">ACCESO TOTAL</h3>
+                    <p class="mono opacity-80 px-10">Click para desplegar servicios de IA, Staff y Edición</p>
+                </div>
+            </div>
+        </div>
+        <h1 class="text-4xl font-sync mt-10 tracking-tighter">SYNERGIA <span class="text-[var(--accent)] italic">MATRIX</span></h1>
+    </section>
+
+    <section id="services" class="max-w-6xl mx-auto px-6 py-24 space-y-6">
+        
+        <div class="expand-card border border-white/10 p-8 rounded-2xl glass" onclick="this.classList.toggle('active')">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-sync text-sm">01 // PLANTILLAS_JSON_STRUCTURE</h3>
+                <span class="text-[var(--accent)] mono">[ TOCAR PARA EXPANDIR ]</span>
+            </div>
+            <div class="grid grid-cols-2 gap-8 mt-10 opacity-0 transition-opacity duration-500 delay-200 card-content">
+                <div class="mono bg-black/50 p-4 border border-white/5 rounded">
+                    <p class="text-[var(--accent)]">// Datos Crudos de IA</p>
+                    {<br>
+                    &nbsp;&nbsp;"station": 85,<br>
+                    &nbsp;&nbsp;"type": "Neural_Asset",<br>
+                    &nbsp;&nbsp;"logic": "Autonomous"<br>
+                    }
+                </div>
+                <div>
+                    <p class="text-sm opacity-60">Nuestras plantillas JSON permiten la integración directa con n8n, Make y Python. Automatiza el flujo de datos de tus redes sociales con estructuras pre-configuradas para cada nicho.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="expand-card border border-white/10 p-8 rounded-2xl glass" onclick="this.classList.toggle('active')">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-sync text-sm">02 // ESTRUCTURAS_HTML_VISUAL</h3>
+                <span class="text-[var(--accent)] mono">[ TOCAR PARA EXPANDIR ]</span>
+            </div>
+            <div class="grid grid-cols-2 gap-8 mt-10 opacity-0 transition-opacity duration-500 delay-200 card-content">
+                <div>
+                    <p class="text-sm opacity-60 mb-4">85 Landing Pages diseñadas específicamente para agentes de IA. Estética de 2026, optimizada para conversión y velocidad de carga extrema.</p>
+                    <ul class="mono text-[var(--accent)] space-y-1">
+                        <li>> Neumorfismo Dinámico</li>
+                        <li>> Agentic UI Layouts</li>
+                        <li>> Responsive Neuro-Design</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-cyan-900/20 to-black p-4 rounded border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=400" class="opacity-40 grayscale hover:grayscale-0 transition" alt="HTML Preview">
+                </div>
+            </div>
+        </div>
+
+        <div class="expand-card border border-white/10 p-8 rounded-2xl glass" onclick="this.classList.toggle('active')">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-sync text-sm">03 // MAPA_IA_&_STAFF_SINTÉTICO</h3>
+                <span class="text-[var(--accent)] mono">[ TOCAR PARA EXPANDIR ]</span>
+            </div>
+            <div class="mt-10 opacity-0 transition-opacity duration-500 delay-200 card-content text-center">
+                <p class="text-sm opacity-60 mb-8 mx-auto max-w-2xl">Mapeamos todo el ecosistema de tu negocio para que el staff de IA sepa exactamente dónde actuar. Desde edición de video corto hasta cierre de ventas por WhatsApp.</p>
+                <div class="flex justify-around items-center h-20 bg-white/5 rounded-full px-10">
+                    <span class="mono">PLANIFICACIÓN</span>
+                    <span class="text-[var(--accent)]">⟶</span>
+                    <span class="mono">EJECUCIÓN_IA</span>
+                    <span class="text-[var(--accent)]">⟶</span>
+                    <span class="mono">MONETIZACIÓN</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        // Lógica del Puntero 08
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Estilo de tarjetas al expandir
+        document.querySelectorAll('.expand-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const content = card.querySelector('.card-content');
+                if (card.classList.contains('active')) {
+                    content.style.opacity = '1';
+                } else {
+                    content.style.opacity = '0';
+                }
+            });
+        });
+
+        // Hover efecto del cursor
+        document.querySelectorAll('button, .expand-card, .hex-container').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(6)';
+                cursor.style.boxShadow = '0 0 20px var(--accent)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

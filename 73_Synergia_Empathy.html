@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.73 | Empathy Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;800&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mood-color: #6366f1; /* Indigo por defecto */
+            --bg-color: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #1e293b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 1s ease;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empathy-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Slider de Ánimo */
+        .mood-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            outline: none;
+            margin: 2rem 0;
+        }
+        .mood-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            background: var(--mood-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--mood-color);
+            transition: all 0.3s;
+        }
+
+        /* Metáforas Visuales */
+        .metaphor-box {
+            display: grid;
+            grid-cols: 3;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .metaphor-btn {
+            padding: 20px;
+            border: 2px solid #f1f5f9;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 2rem;
+        }
+        .metaphor-btn:hover {
+            transform: translateY(-5px);
+            background: #f8fafc;
+        }
+        .metaphor-btn.active {
+            border-color: var(--mood-color);
+            background: white;
+        }
+
+        .ai-response {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #f1f5f9;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--mood-color);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="empathy-card" id="main-card">
+        <span class="text-[10px] uppercase tracking-[0.5em] opacity-40">Synergia // Conexión Humana 73</span>
+        
+        <h1 class="text-4xl font-extrabold mt-6 mb-2">¿Cómo te sientes hoy?</h1>
+        <p class="text-sm opacity-60">Desliza para ajustar mi energía a la tuya.</p>
+
+        <div class="mt-8">
+            <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest opacity-50">
+                <span>Necesito Calma</span>
+                <span>Busco Energía</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="mood-slider" id="moodRange">
+        </div>
+
+        <div class="flex justify-center gap-4 mt-8">
+            <button class="metaphor-btn" onclick="selectMetaphor(this, 'tormenta')">⛈️</button>
+            <button class="metaphor-btn" onclick="selectMetaphor(this, 'amanecer')">🌅</button>
+            <button class="metaphor-btn" onclick="selectMetaphor(this, 'hoja')">🍃</button>
+        </div>
+
+        <div class="ai-response" id="ai-text">
+            "Estoy aquí para escucharte. Ajusta los controles y te daré lo mejor de mí."
+        </div>
+
+        <div class="mt-8 flex items-center justify-center gap-2 text-[9px] opacity-40">
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span>ANALIZANDO TONO DE VOZ (API ACTIVA)</span>
+        </div>
+    </main>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: white; color: black; border: 1px solid black; text-decoration: none; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; text-transform: uppercase;">[ CERRAR_CONEXIÓN ]</a>
+
+    <script>
+        const slider = document.getElementById('moodRange');
+        const body = document.body;
+        const aiText = document.getElementById('ai-text');
+
+        slider.oninput = function() {
+            const val = this.value;
+            // Interpolar colores: Azul (199, 210, 254) a Naranja (253, 186, 116)
+            let r = Math.floor(199 + (val / 100) * (253 - 199));
+            let g = Math.floor(210 + (val / 100) * (186 - 210));
+            let b = Math.floor(254 + (val / 100) * (116 - 254));
+            
+            const colorStr = `rgb(${r}, ${g}, ${b})`;
+            body.style.setProperty('--mood-color', colorStr);
+            
+            if(val < 30) {
+                aiText.innerText = '"Bajaré las luces y silenciaré las notificaciones. Es momento de paz."';
+            } else if(val > 70) {
+                aiText.innerText = '"¡Entendido! Vamos a maximizar el rendimiento. ¿Qué proyecto conquistamos hoy?"';
+            } else {
+                aiText.innerText = '"Mantendré un equilibrio productivo. Estoy a tu ritmo."';
+            }
+        }
+
+        function selectMetaphor(btn, type) {
+            document.querySelectorAll('.metaphor-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const responses = {
+                'tormenta': '"Entiendo el caos. Déjame organizar tus tareas pendientes para despejar el cielo."',
+                'amanecer': '"Nueva energía detectada. He preparado tus prioridades del día."',
+                'hoja': '"Levedad y fluidez. Hoy dejaremos que la creatividad guíe el proceso."'
+            };
+            aiText.innerText = responses[type];
+            
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.81 | Profit Oracle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Inter:wght@300;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --bg-rich: #0a0b0d;
+        }
+
+        body {
+            background-color: var(--bg-rich);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Vidrio Líquido de Lujo */
+        .oracle-container {
+            background: linear-gradient(145deg, #16181d, #050608);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            border-radius: 2px;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+        }
+
+        .gold-text {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 4rem;
+            line-height: 1;
+        }
+
+        /* Gráfico de Oportunidades */
+        .market-pulse {
+            height: 150px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            margin: 2rem 0;
+        }
+
+        .pulse-bar {
+            flex: 1;
+            background: var(--gold);
+            opacity: 0.3;
+            transition: all 0.5s;
+            animation: bar-grow 2s infinite alternate;
+        }
+
+        @keyframes bar-grow {
+            from { height: 20%; opacity: 0.1; }
+            to { height: 80%; opacity: 0.6; }
+        }
+
+        .asset-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 12px;
+        }
+
+        .status-active {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-weight: 900;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="oracle-container">
+        <header class="flex justify-between items-start mb-12">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.6em] opacity-40">Financial_Agent // Protocol_81</span>
+                <h1 class="gold-text mt-4">Profit Oracle</h1>
+            </div>
+            <div class="text-right">
+                <p class="status-active">● ESCANEANDO MERCADOS</p>
+                <p class="text-[10px] opacity-40">LATENCIA: 0.002ms</p>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <p class="text-xs opacity-50 uppercase tracking-widest mb-4">Análisis de Oportunidad</p>
+                <div class="market-pulse">
+                    <div class="pulse-bar" style="animation-delay: 0.1s"></div>
+                    <div class="pulse-bar" style="animation-delay: 0.3s"></div>
+                    <div class="pulse-bar" style="animation-delay: 0.2s"></div>
+                    <div class="pulse-bar" style="animation-delay: 0.5s"></div>
+                    <div class="pulse-bar" style="animation-delay: 0.4s"></div>
+                </div>
+                <p class="text-sm italic opacity-80">"Se detectó un arbitraje de valor en activos digitales. El agente propone una ejecución autónoma de +4.2%."</p>
+            </div>
+
+            <div class="space-y-2">
+                <p class="text-xs opacity-50 uppercase tracking-widest mb-4">Activos Bajo Gestión</p>
+                <div class="asset-row">
+                    <span>CAPITALIZACIÓN</span>
+                    <span class="font-black">$24.502,00</span>
+                </div>
+                <div class="asset-row">
+                    <span>RENDIMIENTO 24H</span>
+                    <span class="text-green-400 font-black">+1.85%</span>
+                </div>
+                <div class="asset-row">
+                    <span>ACCIONES IA</span>
+                    <span class="font-black">12 EJECUTADAS</span>
+                </div>
+                <button class="w-full mt-6 py-4 bg-[var(--gold)] text-black font-black text-[10px] uppercase hover:bg-white transition-all">Autorizar Transacciones</button>
+            </div>
+        </section>
+
+        <footer class="mt-12 pt-8 border-t border-white/5 flex justify-between items-end">
+            <p class="text-[9px] opacity-30 max-w-xs uppercase">
+                Este agente opera bajo parámetros de riesgo conservadores definidos en el protocolo Safe Guard N°80.
+            </p>
+            <div class="text-right">
+                <span class="text-2xl">⚖️</span>
+            </div>
+        </footer>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: var(--gold); color: #000; text-decoration: none; font-weight: 900; font-size: 10px; padding: 15px 30px; border-radius: 2px; z-index: 9999; text-transform: uppercase;">[ CERRAR_ORÁCULO ]</a>
+
+</body>
+</html>

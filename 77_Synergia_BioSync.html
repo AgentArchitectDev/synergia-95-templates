@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.77 | Bio-Sync UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bio-bg: #fdfcf9; /* Cloud Dancer (Blanco roto/crema) */
+            --bio-text: #1a1a1a;
+            --bio-accent: #d4a373;
+            --blue-light-filter: 0deg;
+        }
+
+        body {
+            background-color: var(--bio-bg);
+            color: var(--bio-text);
+            font-family: 'Instrument Sans', sans-serif;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            filter: sepia(var(--blue-light-filter));
+        }
+
+        /* Estética "Naturaleza Destilada" */
+        .bio-header {
+            padding: 10vh 5vw;
+        }
+
+        .clock-display {
+            font-size: 12rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 0.8;
+            opacity: 0.05;
+            position: absolute;
+            top: 0; left: -20px;
+            pointer-events: none;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Modo Nocturno Automático */
+        .night-mode {
+            --bio-bg: #0d0d0d;
+            --bio-text: #e0e0e0;
+            --bio-accent: #5e60ce;
+            --blue-light-filter: 0.4;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 5vw;
+        }
+
+        .bio-card {
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 40px;
+            border-radius: 4px; /* Minimalismo rígido pero suave */
+        }
+
+        .night-mode .bio-card {
+            background: rgba(255,255,255,0.02);
+            border-color: rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body id="bio-body">
+
+    <div class="clock-display" id="big-clock">17:58</div>
+
+    <header class="bio-header relative z-10">
+        <div class="status-pill mb-8" id="mode-status">
+            <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+            Sincronización Circadiana Activa
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter">
+            Tu interfaz se adapta <br> a tu descanso.
+        </h1>
+        <p class="max-w-xl text-xl opacity-60">
+            La IA detecta el ciclo solar en tu ubicación y ajusta la temperatura cromática para proteger tu producción de melatonina.
+        </p>
+    </header>
+
+    <main class="card-container z-10">
+        <div class="bio-card">
+            <h3 class="text-xs font-bold uppercase tracking-widest mb-4 opacity-40">Enfoque Actual</h3>
+            <p class="text-2xl">Modo "Deep Work" activado. Notificaciones en espera hasta las 09:00 AM.</p>
+        </div>
+        <div class="bio-card">
+            <h3 class="text-xs font-bold uppercase tracking-widest mb-4 opacity-40">Salud Visual</h3>
+            <p class="text-2xl" id="filter-label">Filtro de luz azul: 0%</p>
+            <input type="range" class="w-full mt-6" min="0" max="80" value="0" oninput="adjustFilter(this.value)">
+        </div>
+    </main>
+
+    <div class="fixed bottom-10 left-10 z-20 flex gap-4">
+        <button onclick="setMode('day')" class="px-4 py-2 bg-white border text-black text-[10px] font-bold rounded">SOLAR_DAY</button>
+        <button onclick="setMode('night')" class="px-4 py-2 bg-black text-white text-[10px] font-bold rounded">DEEP_NIGHT</button>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: var(--bio-text); color: var(--bio-bg); text-decoration: none; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 2px; text-transform: uppercase; z-index: 100;">[ VOLVER ]</a>
+
+    <script>
+        function setMode(mode) {
+            const body = document.getElementById('bio-body');
+            const status = document.getElementById('mode-status');
+            const bigClock = document.getElementById('big-clock');
+            
+            if (mode === 'night') {
+                body.classList.add('night-mode');
+                status.innerHTML = '<span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span> Modo Descanso Activo';
+                bigClock.innerText = "23:15";
+                adjustFilter(40);
+            } else {
+                body.classList.remove('night-mode');
+                status.innerHTML = '<span class="w-2 h-2 rounded-full bg-orange-400"></span> Modo Productivo Activo';
+                bigClock.innerText = "11:20";
+                adjustFilter(0);
+            }
+        }
+
+        function adjustFilter(val) {
+            document.body.style.setProperty('--blue-light-filter', (val/100));
+            document.getElementById('filter-label').innerText = `Filtro de luz azul: ${val}%`;
+        }
+    </script>
+</body>
+</html>

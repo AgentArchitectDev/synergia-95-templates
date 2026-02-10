@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia Night | Retro-Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #000; color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .retro { font-family: 'Bungee', cursive; }
+        .neon-border { border: 2px solid #111; transition: 0.4s; position: relative; overflow: hidden; }
+        .neon-border:hover { border-color: #00ff41; box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); }
+        .img-reveal { filter: grayscale(100%) contrast(1.2); transition: 0.6s; }
+        .neon-border:hover .img-reveal { filter: grayscale(0%) contrast(1); transform: scale(1.05); }
+        @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .marquee { background: #00ff41; color: #000; display: flex; animation: slide 10s linear infinite; }
+    </style>
+</head>
+<body>
+    <nav class="p-6 border-b border-white/10 flex justify-between bg-black sticky top-0 z-50">
+        <div class="retro text-2xl">SYNERGIA_<span class="text-[#00ff41]">NIGHT</span></div>
+        <button class="bg-white text-black px-6 py-1 text-[10px] font-black uppercase">Reservar</button>
+    </nav>
+    <section class="h-screen flex flex-col justify-center px-10">
+        <h1 class="retro text-6xl md:text-[10rem] leading-none text-[#00ff41]">GASTRO<br><span class="text-white">HACKING</span></h1>
+        <p class="text-xl italic text-gray-500 mt-4">Sabores que no deberían existir. De Córdoba al mundo.</p>
+    </section>
+    <section class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="neon-border p-4 bg-[#0a0a0a]">
+            <div class="h-80 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" class="img-reveal w-full h-full object-cover"></div>
+            <div class="flex justify-between"><span class="retro text-lg">PROTO_MEAT</span><span class="text-[#00ff41]">$12.500</span></div>
+        </div>
+        <div class="neon-border p-4 bg-[#0a0a0a]">
+            <div class="h-80 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800" class="img-reveal w-full h-full object-cover"></div>
+            <div class="flex justify-between"><span class="retro text-lg text-[#00f3ff]">DATA_FISH</span><span class="text-[#00ff41]">$14.200</span></div>
+        </div>
+        <div class="neon-border p-4 bg-[#0a0a0a]">
+            <div class="h-80 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800" class="img-reveal w-full h-full object-cover"></div>
+            <div class="flex justify-between"><span class="retro text-lg">VOID_SWEET</span><span class="text-[#00ff41]">$8.900</span></div>
+        </div>
+    </section>
+    <div class="overflow-hidden py-10">
+        <div class="marquee text-4xl font-black py-4 uppercase">
+            <span>● SYNERGIA NIGHT ● GÜEMES CORDOBA ● TECH DINING ● SYNERGIA NIGHT ● GÜEMES CORDOBA ● TECH DINING ●</span>
+        </div>
+    </div>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

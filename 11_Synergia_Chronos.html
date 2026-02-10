@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Chronos | 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body { background: #000; color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .sync { font-family: 'Syncopate', sans-serif; text-transform: uppercase; }
+        
+        #canvas-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1;
+        }
+
+        .custom-cursor {
+            width: 20px; height: 20px; border: 1px solid #fff; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 999;
+            transition: transform 0.1s ease-out;
+        }
+
+        .scroll-section {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 0 10%; position: relative;
+        }
+
+        .reveal-text { opacity: 0; transform: translateY(50px); filter: blur(10px); }
+        
+        .nav-link { position: relative; padding: 5px 0; overflow: hidden; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+            background: #fff; transform: translateX(-101%); transition: 0.3s;
+        }
+        .nav-link:hover::after { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div id="canvas-container"></div>
+
+    <nav class="fixed w-full p-10 flex justify-between items-center z-50">
+        <div class="sync text-xl tracking-[10px] font-bold">Chronos</div>
+        <div class="hidden md:flex gap-12 text-[9px] tracking-[4px] font-bold uppercase">
+            <a href="#" class="nav-link">Génesis</a>
+            <a href="#" class="nav-link">Mecánica</a>
+            <a href="#" class="nav-link">Reserva</a>
+        </div>
+    </nav>
+
+    <section class="scroll-section">
+        <div class="text-center">
+            <h1 class="sync text-[8vw] leading-none mb-6 reveal-text" id="hero-title">Engineering<br>Time_</h1>
+            <p class="reveal-text text-gray-400 tracking-[10px] uppercase text-xs">Synergia Luxury Division</p>
+        </div>
+    </section>
+
+    <section class="scroll-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 w-full">
+            <div class="space-y-10">
+                <h2 class="sync text-4xl reveal-text">La Precisión<br>como Arte.</h2>
+                <p class="reveal-text text-gray-500 leading-relaxed max-w-sm">
+                    Cada componente es tallado en titanio de grado 5. No fabricamos relojes, encapsulamos el presente en una estructura eterna.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="scroll-section">
+        <div class="text-right w-full">
+            <h2 class="sync text-[6vw] leading-none reveal-text text-white/20">Interactúa_</h2>
+            <p class="reveal-text text-xs tracking-widest text-white/40 uppercase mt-4">Usa el mouse para rotar el núcleo</p>
+        </div>
+    </section>
+
+    <footer class="p-20 text-center">
+        <div class="w-px h-20 bg-white/20 mx-auto mb-10"></div>
+        <p class="sync text-[10px] tracking-[8px] opacity-40">Córdoba // 2026</p>
+    </footer>
+
+    <script>
+        // --- MOTOR 3D (THREE.JS) ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Geometría 3D (Un núcleo tecnológico)
+        const geometry = new THREE.IcosahedronGeometry(2, 0);
+        const material = new THREE.MeshPhongMaterial({ 
+            color: 0xffffff, 
+            wireframe: true,
+            emissive: 0x222222
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        const light = new THREE.PointLight(0xffffff, 1, 100);
+        light.position.set(10, 10, 10);
+        scene.add(light);
+        camera.position.z = 5;
+
+        // Mouse Interaction
+        let mouseX = 0; let mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+            
+            // Mover Cursor Custom
+            gsap.to("#cursor", { x: e.clientX - 10, y: e.clientY - 10, duration: 0.1 });
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            mesh.rotation.x += 0.005;
+            mesh.rotation.y += 0.005;
+            
+            // Microinteracción con el mouse
+            gsap.to(mesh.rotation, { y: mouseX * 2, x: mouseY * 2, duration: 2 });
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // --- STORYTELLING (GSAP + SCROLLTRIGGER) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        const sections = document.querySelectorAll(".reveal-text");
+        sections.forEach((text) => {
+            gsap.to(text, {
+                scrollTrigger: {
+                    trigger: text,
+                    start: "top 85%",
+                    end: "bottom 20%",
+                    toggleActions: "play reverse play reverse"
+                },
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 1.5,
+                ease: "power4.out"
+            });
+        });
+
+        // Cambiar escala del objeto 3D al bajar
+        gsap.to(mesh.scale, {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 2
+            },
+            x: 2.5, y: 2.5, z: 2.5
+        });
+
+        // Responsive
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.59 | Omni-Sense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=JetBrains+Mono:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --bg: #020203; --text: #ffffff; }
+        body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; transition: all 0.5s ease; }
+        
+        /* Simulación de Radar de Voz */
+        .voice-ring {
+            width: 200px; height: 200px; border-radius: 50%;
+            border: 2px solid var(--accent); position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pulse {
+            position: absolute; width: 100%; height: 100%;
+            border: 1px solid var(--accent); border-radius: 50%;
+            animation: ripple 2s infinite; opacity: 0;
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Accesibilidad Proactiva */
+        .high-contrast { 
+            --bg: #ffffff !important; 
+            --text: #000000 !important; 
+            --accent: #ff0000 !important; 
+        }
+        .high-contrast .glass { background: #eee; border: 2px solid #000; color: #000; }
+    </style>
+</head>
+<body class="p-8 md:p-20">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-start mb-20">
+            <div>
+                <h1 class="text-4xl font-black italic font-[Orbitron] tracking-tighter uppercase">Omni_Sense</h1>
+                <p class="text-[10px] opacity-40 tracking-[0.5em] mt-2 italic">Interaction_Protocol: VUI + GESTURE</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="toggleAccessibility()" class="px-4 py-2 border border-white/20 rounded-full text-[10px] font-bold hover:bg-white hover:text-black transition-all uppercase tracking-widest">
+                    Accesibilidad: <span id="acc-status">Estándar</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            
+            <div class="flex flex-col items-center">
+                <div class="voice-ring" id="mic-node">
+                    <div class="pulse" style="animation-delay: 0s"></div>
+                    <div class="pulse" style="animation-delay: 0.6s"></div>
+                    <div class="pulse" style="animation-delay: 1.2s"></div>
+                    <div class="text-center">
+                        <span class="text-[var(--accent)] text-xs font-bold tracking-widest animate-pulse">LISTENING</span>
+                    </div>
+                </div>
+                <div class="mt-12 p-6 bg-white/5 border border-white/10 rounded-2xl w-full text-center italic opacity-60">
+                    <p id="voice-transcript">"Synergia, activa el modo de alta visibilidad..."</p>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="p-8 bg-white/5 border border-white/10 rounded-3xl glass">
+                    <span class="text-[var(--accent)] text-[10px] font-bold uppercase tracking-widest">EU_Accessibility_Act_2025</span>
+                    <h2 class="text-3xl font-bold mt-4 mb-4">Inclusión Inteligente</h2>
+                    <p class="text-lg leading-relaxed opacity-70" id="main-desc">
+                        La interfaz detecta automáticamente si el usuario necesita un mayor contraste o tamaños de fuente escalados, ajustando el DOM sin intervención manual.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 border border-white/10 rounded-2xl">
+                        <div class="text-[var(--accent)] font-bold mb-2">GESTURE_CTRL</div>
+                        <div class="text-[10px] opacity-40">Seguimiento ocular activo para scroll manos libres.</div>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-2xl">
+                        <div class="text-[var(--accent)] font-bold mb-2">VOICE_NAV</div>
+                        <div class="text-[10px] opacity-40">Navegación por comandos de lenguaje natural.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+    <script>
+        function toggleAccessibility() {
+            const body = document.body;
+            const status = document.getElementById('acc-status');
+            body.classList.toggle('high-contrast');
+            
+            if(body.classList.contains('high-contrast')) {
+                status.innerText = "Modo Inclusivo";
+                document.getElementById('voice-transcript').innerText = "Voz reconocida: 'Modo inclusivo activado'.";
+            } else {
+                status.innerText = "Estándar";
+                document.getElementById('voice-transcript').innerText = "Esperando comando de voz...";
+            }
+        }
+    </script>
+
+</body>
+</html>

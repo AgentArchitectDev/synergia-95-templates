@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia AI_Flow | 29</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=JetBrains+Mono:wght@100;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --ai-blue: #00f2ff; --ai-purple: #7000ff; --bg: #020205; }
+        
+        body { 
+            background: var(--bg); color: #fff; 
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden; /* Para simular una App OS */
+        }
+
+        /* NÚCLEO IA (ESTILO SPLINE / LOTTIE) */
+        .ai-orb {
+            position: absolute; top: 50%; left: 50%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--ai-blue) 0%, transparent 70%);
+            filter: blur(40px); border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3; mix-blend-mode: screen;
+            animation: pulse-orb 4s infinite alternate;
+        }
+
+        @keyframes pulse-orb {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+            100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; }
+        }
+
+        .ai-grid {
+            position: fixed; inset: 0;
+            background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* INTERFAZ DE ESCANEO */
+        .scan-line {
+            position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--ai-blue); box-shadow: 0 0 20px var(--ai-blue);
+            z-index: 100; pointer-events: none;
+        }
+
+        .mode-button {
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 10px 20px; border-radius: 4px;
+            transition: all 0.3s; cursor: pointer;
+            text-transform: uppercase; font-size: 10px;
+        }
+        .mode-button.active { background: var(--ai-blue); color: #000; font-weight: bold; }
+
+        .layout-97 { width: 97vw; margin: 0 auto; position: relative; z-index: 10; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <div class="ai-grid"></div>
+    <div class="scan-line" id="scanner"></div>
+    <div class="ai-orb" id="orb"></div>
+
+    <header class="layout-97 py-8 flex justify-between items-start">
+        <div class="space-y-1">
+            <h1 class="text-2xl font-black font-[Orbitron] tracking-tighter">SYNERGIA_AI_FLOW</h1>
+            <p class="text-[10px] opacity-50 uppercase tracking-[4px]">Neural System v.29.0</p>
+        </div>
+        <div class="flex gap-4">
+            <div id="btn-creative" class="mode-button active" onclick="switchMode('creative')">MODO_CREATIVO</div>
+            <div id="btn-raw" class="mode-button" onclick="switchMode('raw')">MODO_ESTRUCTURAL</div>
+        </div>
+    </header>
+
+    <main class="layout-97 flex-1 flex flex-col justify-center">
+        
+        <div id="content-area" class="grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div class="md:col-span-6">
+                <div id="ai-status" class="text-[10px] text-cyan-400 mb-4 mono">ANALIZANDO INTENCIONES... [OK]</div>
+                <h2 id="main-text" class="text-6xl md:text-8xl font-black leading-none mb-10 font-[Orbitron]">
+                    TU DISEÑO,<br><span class="text-cyan-400">EVOLUCIONADO_</span>
+                </h2>
+                <div id="sub-text" class="max-w-md text-gray-400 text-sm leading-relaxed border-l-2 border-cyan-400 pl-6">
+                    Esta interfaz ha detectado un perfil de diseñador. El sistema ha ajustado el contraste, las fuentes y el orden de los proyectos para maximizar tu flujo creativo.
+                </div>
+            </div>
+
+            <div class="md:col-span-6 grid grid-cols-2 gap-4">
+                <div class="p-8 bg-white/5 border border-white/10 backdrop-blur-xl">
+                    <span class="text-[9px] opacity-40">PERSONALIZACIÓN</span>
+                    <div class="text-3xl font-bold mt-2">98.4%</div>
+                    <p class="text-[9px] mt-4">MATCH CON TU PERFIL</p>
+                </div>
+                <div class="p-8 bg-cyan-500/10 border border-cyan-500/20 backdrop-blur-xl">
+                    <span class="text-[9px] opacity-40">LATENCIA IA</span>
+                    <div class="text-3xl font-bold mt-2">12ms</div>
+                    <p class="text-[9px] mt-4">TIEMPO REAL</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="layout-97 py-10 border-t border-white/5 flex justify-between items-center opacity-40 text-[9px]">
+        <div class="flex gap-10">
+            <span>TEMP_SISTEMA: 32°C</span>
+            <span>MEMORIA: 4.2TB_AVAIL</span>
+        </div>
+        <p>CONECTADO A SYNERGIA_NEURAL_NETWORK // 2026</p>
+    </footer>
+
+    <script>
+        // --- 1. ANIMACIÓN DE ESCANEO INICIAL ---
+        gsap.to("#scanner", {
+            top: "100%",
+            duration: 2.5,
+            ease: "power2.inOut",
+            repeat: -1,
+            yoyo: true
+        });
+
+        // --- 2. PERSONALIZACIÓN POR IA (Lógica de cambio de modo) ---
+        function switchMode(mode) {
+            const orb = document.getElementById('orb');
+            const mainText = document.getElementById('main-text');
+            const subText = document.getElementById('sub-text');
+            const aiStatus = document.getElementById('ai-status');
+
+            // Actualizar botones
+            document.querySelectorAll('.mode-button').forEach(b => b.classList.remove('active'));
+
+            if(mode === 'creative') {
+                document.getElementById('btn-creative').classList.add('active');
+                gsap.to(orb, { background: 'radial-gradient(circle, #00f2ff 0%, transparent 70%)', duration: 1 });
+                mainText.innerHTML = "TU DISEÑO,<br><span class='text-cyan-400'>EVOLUCIONADO_</span>";
+                subText.innerText = "Esta interfaz ha detectado un perfil de diseñador. El sistema ha ajustado el contraste y las fuentes para maximizar tu flujo creativo.";
+                aiStatus.innerText = "MODO CREATIVO ACTIVO / ESTÉTICA DINÁMICA";
+            } else {
+                document.getElementById('btn-raw').classList.add('active');
+                gsap.to(orb, { background: 'radial-gradient(circle, #ff0055 0%, transparent 70%)', duration: 1 });
+                mainText.innerHTML = "DATOS_CRUDS<br><span class='text-red-500'>SISTEMA_V3</span>";
+                subText.innerText = "Modo Estructural activado. Se han eliminado las decoraciones visuales para priorizar la visualización de datos y rendimiento técnico.";
+                aiStatus.innerText = "MODO RAW ACTIVO / PRIORIDAD RENDIMIENTO";
+            }
+
+            // Efecto de parpadeo de sistema
+            gsap.fromTo("main", { opacity: 0.3 }, { opacity: 1, duration: 0.4 });
+        }
+
+        // --- 3. REACCIÓN AL MOUSE (Interacción Neural) ---
+        window.addEventListener('mousemove', (e) => {
+            const xPercent = (e.clientX / window.innerWidth - 0.5) * 40;
+            const yPercent = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            gsap.to("#orb", {
+                x: xPercent * 5,
+                y: yPercent * 5,
+                duration: 2,
+                ease: "power2.out"
+            });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

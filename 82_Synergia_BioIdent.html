@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.82 | Bio-Ident</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Urbanist:wght@100;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bio-cyan: #00f2ff; --bio-bg: #03080a; }
+        body { background: var(--bio-bg); color: #fff; font-family: 'Urbanist', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        
+        .scanner-frame { position: relative; width: 300px; height: 300px; border: 1px solid rgba(0, 242, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .scan-line { position: absolute; width: 100%; height: 2px; background: var(--bio-cyan); box-shadow: 0 0 20px var(--bio-cyan); top: 50%; animation: move-scan 4s infinite ease-in-out; }
+        @keyframes move-scan { 0%, 100% { top: 10%; } 50% { top: 90%; } }
+
+        .data-stream { font-family: 'Space Mono', monospace; font-size: 8px; color: var(--bio-cyan); opacity: 0.5; position: absolute; }
+        .id-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 40px; border-radius: 20px; text-align: left; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+    <div class="id-card relative">
+        <div class="mb-8">
+            <span class="text-[10px] uppercase tracking-[0.5em] text-[var(--bio-cyan)]">Identity_Sovereignty // 82</span>
+            <h1 class="text-4xl font-black uppercase tracking-tighter mt-2">Bio_Ident</h1>
+        </div>
+
+        <div class="scanner-frame mx-auto mb-8">
+            <div class="scan-line"></div>
+            <div class="text-6xl">👁️</div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between border-b border-white/10 pb-2">
+                <span class="text-[10px] opacity-40">USUARIO</span>
+                <span class="text-[10px] font-bold">GERARDO_CORE_ALPHA</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2">
+                <span class="text-[10px] opacity-40">ESTADO</span>
+                <span class="text-[10px] font-bold text-green-400">VERIFICADO</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2">
+                <span class="text-[10px] opacity-40">HASH_ID</span>
+                <span class="text-[10px] font-bold truncate ml-4">0x71C...9B2E</span>
+            </div>
+        </div>
+
+        <button class="w-full mt-8 py-3 border border-[var(--bio-cyan)] text-[var(--bio-cyan)] text-[10px] font-black uppercase hover:bg-[var(--bio-cyan)] hover:text-black transition-all">Firmar Acceso Universal</button>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: white; color: black; font-weight: 900; font-size: 10px; padding: 12px 24px; border-radius: 50px; text-transform: uppercase;">[ REGRESAR ]</a>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia TACTILE_HERITAGE | 41</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --cloud-dancer: #f0eee9; /* Pantone 2026 Vibes */
+            --stone: #2c2c2a;
+            --brushed-metal: linear-gradient(145deg, #e6e6e6, #ffffff);
+        }
+
+        body { 
+            background-color: var(--cloud-dancer); 
+            color: var(--stone);
+            font-family: 'JetBrains Mono', monospace;
+            /* TEXTURA DE PAPEL RUGOSO */
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* BOTÓN METAL CEPILLADO CON SOMBRA TÁCTIL */
+        .tactile-btn {
+            background: var(--brushed-metal);
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.05), -4px -4px 8px rgba(255,255,255,0.8);
+            padding: 12px 30px;
+            border-radius: 2px;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .tactile-btn:active {
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1), inset -2px -2px 5px rgba(255,255,255,0.8);
+            transform: scale(0.98);
+        }
+
+        /* VIDRIO ESMERILADO SOBRE TEXTURA ORGÁNICA */
+        .glass-stone {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .serif-title { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+        
+        /* Efecto de sombra para dar "peso" físico */
+        .physical-shadow { filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-10">
+
+    <div class="max-w-4xl w-full">
+        <header class="mb-20 flex justify-between items-baseline border-b border-stone-300 pb-4">
+            <h1 class="text-4xl serif-title font-bold">Synergia_Heritage</h1>
+            <span class="text-[10px] uppercase tracking-widest opacity-60">Digital_Craftsmanship // 2026</span>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8">
+                <span class="text-[11px] text-stone-400 font-bold tracking-[0.3em]">01_CONCEPT</span>
+                <h2 class="text-6xl serif-title leading-tight">Naturaleza <br> <span class="text-stone-400">Destilada.</span></h2>
+                <p class="text-sm opacity-80 leading-loose max-w-sm">
+                    En la era de la saturación digital, el lujo es lo táctil. Volvemos al papel, a la piedra y al metal para recordarnos que el código es una extensión de la mano humana.
+                </p>
+                <div class="flex gap-4">
+                    <button class="tactile-btn text-[10px] uppercase">Explorar Catálogo</button>
+                    <button class="p-3 border border-stone-300 hover:bg-stone-100 transition">
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center items-center">
+                <div class="w-80 h-96 bg-[#2c2c2a] physical-shadow rotate-3 transform transition-transform hover:rotate-0 duration-700">
+                    <div class="absolute inset-0 opacity-20" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+                </div>
+                <div class="absolute w-64 h-80 glass-stone -left-10 top-10 flex flex-col justify-end p-8">
+                    <h3 class="serif-title text-2xl italic">Efecto Heritage</h3>
+                    <p class="text-[9px] mt-4 opacity-60 uppercase tracking-widest">Textura: Granito Mate // Pantone: 11-4201</p>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="mt-24 pt-8 border-t border-stone-300 flex justify-between text-[9px] opacity-40 uppercase tracking-widest">
+            <div>Gestión Táctica // Material_System_V1</div>
+            <div>Arquitectura de Sentidos</div>
+        </footer>
+    </div>
+
+    <script>
+        // Animación de entrada suave
+        gsap.from(".serif-title", {
+            opacity: 0,
+            y: 30,
+            duration: 1.5,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // Efecto de luz siguiendo al mouse para resaltar el "metal"
+        document.addEventListener('mousemove', (e) => {
+            const btns = document.querySelectorAll('.tactile-btn');
+            btns.forEach(btn => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                btn.style.background = `radial-gradient(circle at ${x}px ${y}px, #ffffff 0%, #e6e6e6 70%)`;
+            });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

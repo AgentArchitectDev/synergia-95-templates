@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Adaptive | 15</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;800&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #6366f1; --bg: #ffffff; --text: #000000; }
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; transition: background 1s, color 1s; }
+        .kinetic-text { font-family: 'Inter', sans-serif; font-weight: 900; line-height: 0.8; }
+        
+        /* Modo Noche Dinámico */
+        body.dark-mode { --bg: #0a0a0f; --text: #ffffff; --primary: #818cf8; }
+
+        .ai-blob {
+            position: fixed; width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            filter: blur(60px); opacity: 0.15; pointer-events: none; z-index: -1;
+        }
+
+        .scroll-pill {
+            background: var(--primary); color: white; padding: 4px 12px;
+            border-radius: 50px; font-size: 10px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ai-blob" id="blob"></div>
+
+    <div id="ai-notif" class="fixed bottom-10 right-10 z-[100] bg-white text-black p-6 rounded-2xl shadow-2xl border border-gray-100 max-w-xs translate-y-40 opacity-0 transition-all duration-700 dark:bg-zinc-900 dark:text-white dark:border-zinc-800">
+        <p class="text-[10px] uppercase tracking-widest font-bold text-indigo-500 mb-2">IA Insights_</p>
+        <p id="ai-message" class="text-sm font-medium">Veo que te interesa la tecnología. ¿Hablamos?</p>
+    </div>
+
+    <nav class="p-10 flex justify-between items-center sticky top-0 z-50 mix-blend-difference">
+        <div class="kinetic-text text-2xl tracking-tighter">SYNERGIA_ADAPTIVE</div>
+        <div id="greeting" class="text-[10px] font-black uppercase tracking-[3px] opacity-60">Sincronizando...</div>
+    </nav>
+
+    <section class="h-screen flex flex-col justify-center px-10 md:px-20">
+        <h1 class="kinetic-text text-[15vw] md:text-[12vw] uppercase italic" id="hero-title">
+            HYPER<br><span class="text-indigo-600 italic">PERSONAL</span>
+        </h1>
+        <div class="mt-10 flex items-center gap-6">
+            <div class="scroll-pill">VERSIÓN 15.0</div>
+            <p class="text-sm max-w-md opacity-60">Una interfaz que aprende de tu comportamiento en tiempo real.</p>
+        </div>
+    </section>
+
+    <section class="py-40 px-10 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-20">
+        <div class="space-y-32">
+            <div class="reveal">
+                <h2 class="text-5xl font-extrabold mb-6">Analítica de Intención_</h2>
+                <p class="opacity-50">No solo rastreamos clics, entendemos la velocidad de tu scroll para predecir qué información necesitas leer a continuación.</p>
+            </div>
+            <div class="reveal">
+                <h2 class="text-5xl font-extrabold mb-6">Diseño Generativo_</h2>
+                <p class="opacity-50">La paleta de colores actual fue seleccionada basándose en la hora de tu sistema para reducir la fatiga visual.</p>
+            </div>
+        </div>
+        <div class="relative hidden md:block">
+            <div class="sticky top-40 aspect-square bg-indigo-500/10 rounded-full flex items-center justify-center overflow-hidden border border-indigo-500/20">
+                <span id="scroll-percent" class="kinetic-text text-8xl text-indigo-500/30">00</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-20 text-center border-t border-gray-100 dark:border-zinc-800">
+        <p class="text-[10px] tracking-[10px] uppercase opacity-40">Synergia Systems // 2026</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. LÓGICA DE PERSONALIZACIÓN POR HORA ---
+        const greeting = document.getElementById('greeting');
+        const hour = new Date().getHours();
+        
+        if (hour >= 20 || hour <= 6) {
+            document.body.classList.add('dark-mode');
+            greeting.innerText = "BUENAS NOCHES, GERARDO_";
+            document.getElementById('ai-message').innerText = "Es tarde. He activado el modo lectura para proteger tu vista.";
+        } else if (hour >= 12) {
+            greeting.innerText = "BUENAS TARDES, BIENVENIDO_";
+            document.getElementById('ai-message').innerText = "Día productivo. ¿Cómo puedo ayudarte con tus datos hoy?";
+        } else {
+            greeting.innerText = "BUEN DÍA, EXPLORADOR_";
+            document.getElementById('ai-message').innerText = "¡Energía matutina! Analicemos el mercado juntos.";
+        }
+
+        // --- 2. MICROINTERACCIONES (BLOB SIGUE AL MOUSE) ---
+        window.addEventListener('mousemove', (e) => {
+            gsap.to("#blob", { x: e.clientX - 200, y: e.clientY - 200, duration: 1.5, ease: "power2.out" });
+        });
+
+        // --- 3. SCROLLYTELLING Y TIPOGRAFÍA ---
+        gsap.to("#hero-title", {
+            scrollTrigger: { trigger: "body", start: "top top", end: "50% top", scrub: 1 },
+            scale: 0.8, x: -50, opacity: 0.2, filter: "blur(20px)"
+        });
+
+        // Revelado de secciones
+        document.querySelectorAll('.reveal').forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: { trigger: el, start: "top 80%" },
+                y: 50, opacity: 0, duration: 1, ease: "power4.out"
+            });
+        });
+
+        // Contador de scroll dinámico
+        ScrollTrigger.create({
+            trigger: "body",
+            start: "top top",
+            end: "bottom bottom",
+            onUpdate: (self) => {
+                const p = Math.round(self.progress * 100);
+                document.getElementById('scroll-percent').innerText = p < 10 ? "0" + p : p;
+                
+                // Mostrar notificación IA al llegar al 50%
+                if (p > 50) {
+                    gsap.to("#ai-notif", { y: 0, opacity: 1, duration: 1 });
+                }
+            }
+        });
+
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

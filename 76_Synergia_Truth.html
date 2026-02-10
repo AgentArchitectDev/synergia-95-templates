@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.76 | Truth Layer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --truth-green: #00ff41;
+            --ai-purple: #bc13fe;
+            --raw-bg: #0f0f0f;
+        }
+
+        body {
+            background-color: var(--raw-bg);
+            color: #fff;
+            font-family: 'Archivo', sans-serif;
+            padding: 2rem;
+        }
+
+        /* Brutalismo: Rejillas Visibles */
+        .grid-debug {
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .header-raw {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 15vw, 10rem);
+            line-height: 0.8;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            border-bottom: 10px solid #fff;
+            margin-bottom: 2rem;
+        }
+
+        /* Etiquetas de Procedencia */
+        .origin-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 1px solid currentColor;
+            margin-bottom: 1rem;
+        }
+
+        .tag-human { color: var(--truth-green); }
+        .tag-ai { color: var(--ai-purple); }
+
+        /* Contenido Analizado */
+        .content-block {
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .content-block:hover {
+            background: rgba(255,255,255,0.02);
+            border-color: #fff;
+        }
+
+        /* Escaneo de Verdad (Scanline) */
+        .scanner {
+            position: absolute;
+            left: 0; width: 100%; height: 2px;
+            background: var(--truth-green);
+            opacity: 0.5;
+            animation: scan-truth 3s infinite linear;
+        }
+
+        @keyframes scan-truth {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="mb-10">
+        <div class="flex justify-between items-center text-[10px] font-bold tracking-[0.5em] opacity-50 mb-4">
+            <span>SYNERGIA_ETHICS_CORE</span>
+            <span>PROTOC_V.76</span>
+        </div>
+        <h1 class="header-raw">Real or <br>Render?</h1>
+    </header>
+
+    <main class="max-w-5xl mx-auto">
+        
+        <div class="content-block">
+            <div class="scanner"></div>
+            <span class="origin-tag tag-human">Autoría Humana Certificada</span>
+            <h2 class="text-3xl font-bold mb-4">El Manifiesto de la Verdad</h2>
+            <p class="text-xl opacity-80 leading-snug">
+                En un mundo saturado de píxeles sintéticos, la imperfección es nuestra mayor prueba de vida. Este texto fue escrito por impulsos neuronales biológicos.
+            </p>
+        </div>
+
+        <div class="content-block">
+            <span class="origin-tag tag-ai">Generado por IA (Quantum_Genesis)</span>
+            <h2 class="text-3xl font-bold mb-4 italic opacity-60">Visualización de Datos Éticos</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                <div class="p-4 bg-white/5 border border-white/10 text-center">
+                    <span class="text-[10px] block opacity-40">SESGO</span>
+                    <span class="text-xl font-black">0.02%</span>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 text-center">
+                    <span class="text-[10px] block opacity-40">ALUCINACIÓN</span>
+                    <span class="text-xl font-black">NULA</span>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 text-center">
+                    <span class="text-[10px] block opacity-40">PROCEDENCIA</span>
+                    <span class="text-xl font-black">BLOCKCHAIN</span>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 text-center">
+                    <span class="text-[10px] block opacity-40">ENERGÍA</span>
+                    <span class="text-xl font-black text-green-400">OFFSET</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-20 border-t border-white/20 pt-10 flex justify-between items-center opacity-40 text-[10px] font-bold">
+        <span>TRANSPARENCIA TOTAL POR DISEÑO</span>
+        <span>2026 // SYNERGIA</span>
+    </footer>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #fff; color: #000; text-decoration: none; font-family: 'Archivo Black', sans-serif; font-size: 10px; padding: 15px 30px; z-index: 9999; text-transform: uppercase;">[ VOLVER_A_LA_RED ]</a>
+
+</body>
+</html>

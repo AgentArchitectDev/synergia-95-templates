@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Artisan | 27_Materia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --linen: #e8e4df;
+            --wood-dark: #2a1b0e;
+            --stone-grey: #4a4a4a;
+            --gold-leaf: #c5a059;
+        }
+
+        body {
+            background-color: var(--linen);
+            color: var(--wood-dark);
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            /* TEXTURA DE PAPEL PRENSADO (SIN IMAGEN) */
+            background-image: radial-gradient(#000 0.5px, transparent 0.5px);
+            background-size: 15px 15px;
+            background-position: 0 0;
+            opacity: 0.9;
+        }
+
+        .title-huge {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 15vw, 18rem);
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            font-style: italic;
+        }
+
+        /* TEXTURA DE MADERA GENERADA POR CSS */
+        .wood-texture {
+            background: linear-gradient(90deg, #3d2b1f 0%, #2a1b0e 50%, #3d2b1f 100%);
+            background-size: 40px 100%;
+            border-bottom: 8px solid #1a1008;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* TEXTURA DE PIEDRA GENERADA POR CSS */
+        .stone-texture {
+            background: #4a4a4a;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #5a5a5a 1%, transparent 10%),
+                radial-gradient(circle at 70% 60%, #3a3a3a 2%, transparent 15%);
+            border: 2px solid #222;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.4);
+        }
+
+        /* LAYOUT 97% */
+        .layout-97 { width: 97vw; margin: 0 auto; }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .carved-box {
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05), 5px 5px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="py-10">
+
+    <nav class="layout-97 flex justify-between items-start mb-20">
+        <div class="text-xs font-bold border-l-4 border-black pl-4">
+            SYNERGIA_ARTISAN<br>ESTUDIO DE MATERIA
+        </div>
+        <div class="text-[10px] opacity-40 uppercase text-right">
+            DOC_NO_27 / SERIE_BLACK<br>©2026_CORDOBA_ARG
+        </div>
+    </nav>
+
+    <main class="layout-97">
+        
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-32">
+            <div class="md:col-span-12">
+                <h1 class="title-huge mb-10">EL ORIGEN<br>DE LA_VETA</h1>
+            </div>
+            <div class="md:col-span-5 carved-box p-10">
+                <p class="text-xs uppercase tracking-widest mb-6 text-amber-900 font-bold">Historia 27.A: El Roble Blanco</p>
+                <p class="text-lg leading-relaxed italic">
+                    "No buscamos la perfección en la línea, sino en la cicatriz de la madera. Cada nudo es un invierno que el árbol sobrevivió."
+                </p>
+                <p class="mt-8 text-xs opacity-50">
+                    Nuestros procesos de forja comienzan en la selección del tronco caído, respetando el ciclo natural del bosque alto. Sin barnices sintéticos, solo aceites que permiten al mueble seguir respirando en tu casa.
+                </p>
+            </div>
+            <div class="md:col-span-7 h-[400px] wood-texture rounded-tr-[100px] relative overflow-hidden group">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700"></div>
+                <div class="absolute bottom-10 left-10 text-white">
+                    <span class="text-[10px] mono">MATERIA_ID: WD_027</span>
+                    <h3 class="text-4xl font-black">NOGAL_CRUDO</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
+            
+            <div class="stone-texture h-[500px] p-8 flex flex-col justify-between text-white">
+                <span class="mono text-[10px] opacity-50">PROYECTO_CARRARA</span>
+                <div>
+                    <h4 class="text-3xl font-bold mb-4">La Mesa del Silencio</h4>
+                    <p class="text-xs leading-relaxed opacity-70 italic">
+                        Una sola pieza de granito negro de 400kg suspendida sobre una estructura de acero invisible. La historia de cómo la gravedad se vuelve elegante.
+                    </p>
+                </div>
+            </div>
+
+            <div class="carved-box h-[500px] flex items-center justify-center relative overflow-hidden">
+                <div class="vertical-text text-[10vh] font-black opacity-5">TEXTURAS</div>
+                <div class="absolute p-10 text-center">
+                    <h4 class="text-xl font-bold mb-4 uppercase">Refugio Orgánico</h4>
+                    <p class="text-xs">Uso de fibras textiles y barro cocido para crear una acústica perfecta en bibliotecas privadas.</p>
+                </div>
+            </div>
+
+            <div class="wood-texture h-[500px] p-8 flex flex-col justify-end text-white">
+                <div class="bg-black/40 backdrop-blur-md p-6">
+                    <span class="mono text-[10px] text-amber-500">PROYECTO_ALTOS</span>
+                    <h4 class="text-2xl font-bold">Escalinata de Ébano</h4>
+                    <p class="text-[10px] mt-2">12 peldaños tallados a mano que conectan el pasado con el futuro de la arquitectura interior.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="border-t border-black/10 pt-20 pb-10">
+            <div class="flex flex-col md:flex-row justify-between items-end">
+                <div class="max-w-xl">
+                    <h2 class="text-5xl font-black mb-6 italic">Siente el peso del diseño_</h2>
+                    <p class="text-sm opacity-60">
+                        Synergia Artisan no vende objetos, vende herencia. En un mundo de plástico, elegimos lo que dura para siempre.
+                    </p>
+                </div>
+                <div class="mt-10 md:mt-0 text-right">
+                    <button class="bg-black text-white px-12 py-5 text-xs font-bold uppercase tracking-[5px] hover:bg-amber-900 transition-all">
+                        Solicitar Dossier
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animación de los bloques de madera y piedra
+        gsap.from(".wood-texture, .stone-texture, .carved-box", {
+            scrollTrigger: {
+                trigger: "main",
+                start: "top 80%"
+            },
+            opacity: 0,
+            y: 100,
+            stagger: 0.2,
+            duration: 1.5,
+            ease: "power4.out"
+        });
+
+        // Parallax suave en el título gigante
+        gsap.to(".title-huge", {
+            scrollTrigger: {
+                trigger: ".title-huge",
+                scrub: true
+            },
+            x: -50,
+            opacity: 0.1
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

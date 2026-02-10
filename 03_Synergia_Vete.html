@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Córdoba | Ciencia y Alma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root { --bio-green: #2d5a27; --soft-green: #e8f5e8; --deep: #0a1a0a; }
+        body { background-color: var(--soft-green); color: var(--deep); font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .serif { font-family: 'Instrument Serif', serif; }
+
+        /* EFECTO EMOCIONAL: B&N Triste -> Color Feliz */
+        .animal-card { position: relative; overflow: hidden; border-radius: 40px; cursor: pointer; transition: 0.5s; }
+        .animal-img { 
+            filter: grayscale(100%) brightness(0.7) contrast(1.2); 
+            transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.1);
+        }
+        .animal-card:hover .animal-img { 
+            filter: grayscale(0%) brightness(1) contrast(1); 
+            transform: scale(1);
+        }
+        
+        /* Overlay de texto que cambia */
+        .status-text::before { content: "ESTADO: CRÍTICO / APAGADO"; color: #888; }
+        .animal-card:hover .status-text::before { content: "ESTADO: VITAL / RECUPERADO"; color: #4caf50; }
+
+        /* Scrolling de fondo */
+        .marquee-bg {
+            position: absolute; font-size: 20vh; font-weight: 900; opacity: 0.03;
+            white-space: nowrap; pointer-events: none; z-index: -1;
+        }
+
+        .glass-tag {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(45, 90, 39, 0.1);
+        }
+
+        /* Animación de grano para nostalgia */
+        .grain::before {
+            content: ""; position: fixed; inset: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.15; pointer-events: none; z-index: 50;
+        }
+    </style>
+</head>
+<body class="grain">
+
+    <nav class="fixed top-0 w-full z-[100] p-8 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter uppercase">VET<span class="text-green-600">.CBA</span></div>
+        <div class="glass-tag px-6 py-2 rounded-full text-[10px] font-bold tracking-[4px] uppercase">
+            Ciencia • Nostalgia • Futuro
+        </div>
+        <a href="https://wa.me/5493510000000" class="bg-green-700 text-white px-6 py-2 rounded-full text-xs font-bold hover:bg-black transition">URGENCIAS 24H</a>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center relative pt-20">
+        <div class="marquee-bg">BIO-TECH NOSTALGIA BIO-TECH NOSTALGIA</div>
+        
+        <div class="reveal text-center px-6">
+            <h1 class="text-6xl md:text-[10rem] font-black leading-[0.8] tracking-tighter mb-8">
+                EL COLOR DE LA <br><span class="serif italic font-light text-green-700">SANACIÓN.</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-gray-500 text-lg md:text-xl leading-relaxed">
+                Mezclamos Inteligencia Artificial de diagnóstico con el amor más puro. De Córdoba, para los que nos dan todo sin pedir nada.
+            </p>
+        </div>
+
+        <div class="w-full mt-20 px-6 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl">
+            <div class="animal-card reveal h-[500px] border-2 border-white/50 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2069&auto=format&fit=crop" class="animal-img w-full h-full object-cover">
+                <div class="absolute bottom-10 left-10 right-10">
+                    <div class="glass-tag p-6 rounded-2xl">
+                        <p class="status-text text-[10px] font-bold mb-1 code-font tracking-widest"></p>
+                        <h3 class="text-2xl font-bold">Protocolo Recuperación</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="animal-card reveal h-[500px] border-2 border-white/50 shadow-2xl" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=2043&auto=format&fit=crop" class="animal-img w-full h-full object-cover">
+                <div class="absolute bottom-10 left-10 right-10">
+                    <div class="glass-tag p-6 rounded-2xl">
+                        <p class="status-text text-[10px] font-bold mb-1 code-font tracking-widest"></p>
+                        <h3 class="text-2xl font-bold">Diagnóstico por IA</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="animal-card reveal h-[500px] border-2 border-white/50 shadow-2xl" style="transition-delay: 400ms;">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=1988&auto=format&fit=crop" class="animal-img w-full h-full object-cover">
+                <div class="absolute bottom-10 left-10 right-10">
+                    <div class="glass-tag p-6 rounded-2xl">
+                        <p class="status-text text-[10px] font-bold mb-1 code-font tracking-widest"></p>
+                        <h3 class="text-2xl font-bold">Monitoreo 24/7</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-20 items-center">
+            <div class="w-full md:w-1/2 reveal">
+                <span class="text-green-600 font-bold text-xs tracking-[5px] uppercase">Vanguardia Médica</span>
+                <h2 class="text-5xl md:text-7xl font-black mt-6 mb-8 leading-tight">Rayos X con <br><span class="text-gray-400">Visión Neuronal.</span></h2>
+                <p class="text-gray-600 text-lg leading-loose mb-10">
+                    Implementamos un sistema de **Gemelos Digitales 3D** para planificar cirugías complejas antes de entrar al quirófano. Tu mascota recibe medicina del año 2030, hoy en Córdoba.
+                </p>
+                <div class="flex gap-4">
+                    <div class="p-6 bg-white rounded-3xl border border-green-100 flex-1">
+                        <i class="fas fa-microscope text-3xl text-green-700 mb-4"></i>
+                        <p class="font-bold">Laboratorio IA</p>
+                        <p class="text-xs text-gray-400">Resultados en 15 min</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-3xl border border-green-100 flex-1">
+                        <i class="fas fa-vr-cardboard text-3xl text-green-700 mb-4"></i>
+                        <p class="font-bold">Cirugía 3D</p>
+                        <p class="text-xs text-gray-400">Mínima invasión</p>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 reveal relative">
+                <div class="rounded-[60px] overflow-hidden rotate-2 shadow-2xl border-8 border-white">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=2070&auto=format&fit=crop" class="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition duration-1000">
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-green-600 rounded-full flex items-center justify-center text-white text-center p-4 animate-bounce">
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Tecnología de Exportación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white pt-32 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 mb-20">
+            <div>
+                <h2 class="text-5xl font-black serif italic text-green-500 mb-10">Conectando el alma <br>con la ciencia.</h2>
+                <div class="space-y-4">
+                    <p class="text-gray-400"><i class="fas fa-map-marker-alt text-green-500 mr-3"></i> Córdoba Capital, Argentina (Hacia el mundo)</p>
+                    <p class="text-gray-400"><i class="fas fa-phone-alt text-green-500 mr-3"></i> 0351 156-000000</p>
+                    <p class="text-gray-400"><i class="fas fa-envelope text-green-500 mr-3"></i> guardia@vetcba.com</p>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden h-80 grayscale contrast-125 opacity-50 hover:opacity-100 transition duration-1000">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108930.56942468729!2d-64.27110996113884!3d-31.403649512398514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432985f478f5b69%3A0xbb2f5c93cf023774!2zQ8OzcmRvYmEsIEFyZ2VudGluYQ!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-10 flex justify-between items-center text-[10px] text-gray-600 tracking-[3px] uppercase">
+            <p>© 2026 SYNERGIA BLACK EDITION - VET CÓRDOBA</p>
+            <div class="flex gap-6">
+                <i class="fab fa-instagram text-lg"></i>
+                <i class="fab fa-facebook text-lg"></i>
+                <i class="fab fa-whatsapp text-lg text-green-500"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        ScrollReveal().reveal('.reveal', { 
+            delay: 200, 
+            distance: '60px', 
+            duration: 1000, 
+            origin: 'bottom', 
+            interval: 150 
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

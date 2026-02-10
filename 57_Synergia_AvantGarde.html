@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.57 | Avant-Garde</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; }
+        body { 
+            background: #0d0d0f; 
+            color: #fff; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1f 0%, #0d0d0f 100%);
+        }
+
+        /* GLASSMORPHISM 2.0 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease-out;
+        }
+
+        /* NEUMORFISMO DINÁMICO (Inner Shadows) */
+        .neu-button {
+            background: #151518;
+            box-shadow: 8px 8px 16px #0a0a0c, -8px -8px 16px #202024;
+            border-radius: 20px;
+            padding: 20px 40px;
+            transition: all 0.3s ease;
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .neu-button:active {
+            box-shadow: inset 6px 6px 12px #0a0a0c, inset -6px -6px 12px #202024;
+            transform: scale(0.98);
+        }
+
+        /* TIPOGRAFÍA VARIABLE DINÁMICA */
+        .variable-text {
+            font-variation-settings: 'wght' 200;
+            transition: font-variation-settings 0.1s ease;
+            line-height: 0.9;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 30px;
+            filter: saturate(1.2) contrast(1.1);
+            mask-image: linear-gradient(to bottom, black 80%, transparent);
+        }
+    </style>
+</head>
+<body class="p-6 md:p-20">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-20 text-center">
+            <h1 class="variable-text text-[12vw] font-black uppercase tracking-tighter" id="v-title">
+                Avant_Garde
+            </h1>
+            <p class="text-xs tracking-[1em] opacity-40 mt-4 uppercase">Sistemas Visuales Generativos // V.57</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="glass-panel p-12" id="glass-card">
+                <div class="w-12 h-1 bg-[var(--accent)] mb-8 shadow-[0_0_15px_var(--accent)]"></div>
+                <h2 class="text-4xl font-bold mb-6">Glassmorphism <br><span class="opacity-30">Evolution</span></h2>
+                <p class="text-lg opacity-60 leading-relaxed mb-10">
+                    Las superficies ahora no solo son translúcidas, sino que refractan la luz basándose en el contenido generativo que hay detrás.
+                </p>
+                <div class="flex gap-4">
+                    <button class="neu-button">Interactuar</button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Generative Art" class="hero-image shadow-2xl">
+                <div class="absolute -bottom-6 -left-6 glass-panel p-6 py-4">
+                    <span class="text-[10px] font-bold text-[var(--accent)] uppercase tracking-widest">AI_GENERATED_ASSET_057</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-32 border-t border-white/5 pt-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <span class="text-5xl font-thin variable-text" id="v-1">Peso</span>
+                    <p class="text-[10px] opacity-30 mt-4">VARIABLE_WGHT</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-black italic">Sombra</span>
+                    <p class="text-[10px] opacity-30 mt-4">NEUMORPHIC_SHADOW</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-light opacity-50">Reflejo</span>
+                    <p class="text-[10px] opacity-30 mt-4">BLUR_REFRACTION</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+    <script>
+        // INTERACCIÓN DINÁMICA CON EL MOUSE
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            // 1. Tipografía Variable (Cambia peso según posición X)
+            const weight = 200 + (x * 700);
+            document.getElementById('v-title').style.fontVariationSettings = `'wght' ${weight}`;
+            document.getElementById('v-1').style.fontVariationSettings = `'wght' ${weight}`;
+
+            // 2. Efecto de inclinación en el Glassmorphism
+            const card = document.getElementById('glass-card');
+            const rotateY = (x - 0.5) * 20;
+            const rotateX = (y - 0.5) * -20;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Aviation | 10 Retro-Futurism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --cyan: #00f2ff; --pink: #ff00ff; --dark: #050508; }
+        body { background: var(--dark); color: #fff; font-family: 'Space Mono', monospace; overflow-x: hidden; }
+        .retro-title { font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 4px; }
+        
+        /* Efecto Grano de Película */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.07; pointer-events: none; z-index: 100;
+        }
+
+        /* Contenedor de Imagen Retro */
+        .retro-img {
+            position: relative; overflow: hidden; border: 1px solid rgba(0, 242, 255, 0.3);
+            filter: sepia(100%) hue-rotate(140deg) contrast(1.2) brightness(0.8);
+            transition: 0.5s;
+        }
+        .retro-img:hover { filter: none; }
+        .retro-img::after {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(transparent 50%, rgba(0,0,0,0.2) 50%);
+            background-size: 100% 4px; pointer-events: none;
+        }
+
+        .glow-cyan { text-shadow: 0 0 10px var(--cyan); }
+        .grid-bg { background-image: linear-gradient(rgba(0,242,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,242,255,0.05) 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+</head>
+<body class="grid-bg">
+
+    <nav class="fixed w-full p-6 flex justify-between items-center z-[110] bg-black/80 backdrop-blur-sm border-b border-cyan-500/20">
+        <div class="retro-title text-xl font-black italic text-cyan-400">SYNERGIA_AVN</div>
+        <div class="hidden md:flex gap-8 text-[9px] font-bold tracking-[3px]">
+            <a href="#about" class="hover:text-pink-500 transition">HISTORY</a>
+            <a href="#services" class="hover:text-pink-500 transition">PROTOCOLS</a>
+            <a href="#staff" class="hover:text-pink-500 transition">OPERATORS</a>
+            <a href="#map" class="hover:text-pink-500 transition">BASE_LOCATION</a>
+        </div>
+        <button class="bg-cyan-500 text-black px-4 py-2 text-[9px] font-black uppercase tracking-tighter hover:bg-pink-500 transition">Book_Flight</button>
+    </nav>
+
+    <section id="about" class="h-screen flex items-center justify-center relative px-6">
+        <div class="text-center z-10">
+            <h1 class="retro-title text-[10vw] md:text-[7vw] leading-none glow-cyan">AERO_LUXE</h1>
+            <p class="text-cyan-400 text-xs md:text-sm tracking-[12px] mt-4 uppercase italic">Vanguardia en el Aire</p>
+            <div class="max-w-2xl mx-auto mt-12 bg-black/60 p-6 border border-white/10 backdrop-blur-md">
+                <p class="text-[11px] leading-relaxed text-gray-400">
+                    Synergia Aviation no es una aerolínea, es un protocolo de transporte de elite nacido en 2026. Fusionamos la ingeniería de aviación comercial con la discreción de la inteligencia privada. Nuestra flota Mach 0.92 redefine el tiempo.
+                </p>
+            </div>
+        </div>
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1600" class="w-full h-full object-cover grayscale">
+        </div>
+    </section>
+
+    <section id="services" class="py-32 px-6 md:px-20 bg-black/40 border-y border-white/5">
+        <h2 class="retro-title text-4xl mb-16 text-center italic text-pink-500">Service_Modules</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div class="border border-cyan-500/30 p-8 hover:bg-cyan-500/5 transition group">
+                <div class="text-cyan-400 mb-4 font-bold text-xl">01 //</div>
+                <h3 class="retro-title text-lg mb-4">Charter Privado</h3>
+                <p class="text-[10px] text-gray-500">Vuelos directos a cualquier punto del globo sin manifiesto público.</p>
+            </div>
+            <div class="border border-cyan-500/30 p-8 hover:bg-cyan-500/5 transition">
+                <div class="text-cyan-400 mb-4 font-bold text-xl">02 //</div>
+                <h3 class="retro-title text-lg mb-4">Jet Concierge</h3>
+                <p class="text-[10px] text-gray-500">Transporte terrestre blindado en destino y catering de autor.</p>
+            </div>
+            <div class="border border-cyan-500/30 p-8 hover:bg-cyan-500/5 transition">
+                <div class="text-cyan-400 mb-4 font-bold text-xl">03 //</div>
+                <h3 class="retro-title text-lg mb-4">MedEvac Pro</h3>
+                <p class="text-[10px] text-gray-500">Evacuación médica de alta complejidad con soporte vital avanzado.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="staff" class="py-32 px-6">
+        <h2 class="retro-title text-4xl mb-16 text-center italic">Flight_Operators</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            <div class="text-center">
+                <div class="retro-img aspect-square mb-4">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600" class="w-full h-full object-cover">
+                </div>
+                <p class="retro-title text-sm text-cyan-400">Capt. Viale</p>
+                <p class="text-[8px] opacity-50 uppercase tracking-widest mt-1">Head of Operations</p>
+            </div>
+            <div class="text-center">
+                <div class="retro-img aspect-square mb-4">
+                    <img src="https://images.unsplash.com/photo-1517059224940-d4af9eec41b7?q=80&w=600" class="w-full h-full object-cover">
+                </div>
+                <p class="retro-title text-sm text-cyan-400">M. Font</p>
+                <p class="text-[8px] opacity-50 uppercase tracking-widest mt-1">Cabin Director</p>
+            </div>
+            <div class="text-center">
+                <div class="retro-img aspect-square mb-4">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600" class="w-full h-full object-cover">
+                </div>
+                <p class="retro-title text-sm text-cyan-400">S. Rossi</p>
+                <p class="text-[8px] opacity-50 uppercase tracking-widest mt-1">Logistics Chief</p>
+            </div>
+            <div class="text-center">
+                <div class="retro-img aspect-square mb-4">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600" class="w-full h-full object-cover">
+                </div>
+                <p class="retro-title text-sm text-cyan-400">C. Paz</p>
+                <p class="text-[8px] opacity-50 uppercase tracking-widest mt-1">Security Officer</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="map" class="py-32 bg-black/60 px-6">
+        <div class="max-w-7xl mx-auto border border-cyan-500/20 p-4">
+            <h2 class="retro-title text-2xl mb-8 italic">Terminal_Base_Location</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+                <div class="md:col-span-2 bg-[#0a0a0f] h-[400px] relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute w-[300px] h-[300px] border border-cyan-500/20 rounded-full animate-pulse"></div>
+                    <div class="absolute w-[150px] h-[150px] border border-cyan-500/10 rounded-full"></div>
+                    <div class="absolute text-pink-500 font-black text-xl animate-bounce">X</div>
+                    <div class="text-cyan-500 text-[10px] z-10 bg-black px-4 py-2 border border-cyan-500 italic">
+                        LAT: -31.311 // LONG: -64.212 [COR]
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="retro-title text-sm text-pink-500 tracking-widest">Hangar HQ</h3>
+                    <p class="text-[10px] text-gray-400">Aeropuerto Internacional Córdoba<br>Camino a Pajas Blancas, Km 8.5<br>X5008 Córdoba, Argentina.</p>
+                    <p class="text-[10px] text-cyan-400 font-bold">CONTACT: 0-800-SYNERGIA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-30 text-[9px] tracking-[5px] uppercase">
+        System_v10.0 // Encrypted_Connection // 2026
+    </footer>
+
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

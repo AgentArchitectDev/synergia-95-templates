@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia GLYPH_MATRIX | 37 Terrenal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Contenedor del Título */
+        .title-container {
+            display: flex;
+            gap: 10px;
+            perspective: 1000px;
+        }
+
+        /* Cada letra es un objeto independiente */
+        .char {
+            display: inline-block;
+            font-size: 8vw;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: #00f2ff;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            opacity: 0;
+        }
+
+        /* Estética No-Code: Líneas de guía de diseño */
+        .guide-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+
+        .hud-info {
+            position: absolute;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="guide-line w-full h-[1px] top-1/2"></div>
+    <div class="guide-line h-full w-[1px] left-1/2"></div>
+    
+    <div class="hud-info top-10 left-10">System_Status: Decodificando_Frecuencia</div>
+    <div class="hud-info bottom-10 right-10">Synergia_37 // Estilo_Terrenal</div>
+
+    <div class="title-container" id="target-title">
+        </div>
+
+    <script>
+        const phrase = "SYNERGIA";
+        const container = document.getElementById('target-title');
+
+        // 1. Inyectar letras individualmente
+        phrase.split('').forEach((char) => {
+            const span = document.createElement('span');
+            span.textContent = char;
+            span.className = 'char';
+            container.appendChild(span);
+        });
+
+        const chars = document.querySelectorAll('.char');
+
+        // 2. Animación de "Juan Terrenal" / Ensamblaje Cinético
+        function assembleTitle() {
+            chars.forEach((char, index) => {
+                // Definir origen aleatorio (fuera de pantalla)
+                const startX = (Math.random() - 0.5) * window.innerWidth * 2;
+                const startY = (Math.random() - 0.5) * window.innerHeight * 2;
+                const startRotation = Math.random() * 720 - 360;
+
+                // Animación GSAP
+                gsap.fromTo(char, 
+                    { 
+                        x: startX, 
+                        y: startY, 
+                        rotation: startRotation,
+                        scale: 5,
+                        opacity: 0 
+                    }, 
+                    { 
+                        x: 0, 
+                        y: 0, 
+                        rotation: 0,
+                        scale: 1,
+                        opacity: 1,
+                        duration: 1.5,
+                        delay: index * 0.1,
+                        ease: "expo.out",
+                        onComplete: () => {
+                            // Efecto glitch al terminar
+                            gsap.to(char, {
+                                x: "+=2",
+                                repeat: 5,
+                                yoyo: true,
+                                duration: 0.05,
+                                color: "#ff007a", // Cambia a rosa fugazmente
+                                onComplete: () => {
+                                    gsap.to(char, { color: "#00f2ff", x: 0 });
+                                }
+                            });
+                        }
+                    }
+                );
+            });
+        }
+
+        // Iniciar al cargar
+        window.onload = assembleTitle;
+
+        // Re-ensamblar al hacer click (interacción)
+        document.body.onclick = assembleTitle;
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

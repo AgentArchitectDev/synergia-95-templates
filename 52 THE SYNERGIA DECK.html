@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Deck | 52 Master Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #030305; --card: #0a0a0c; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; padding: 40px; }
+        
+        .deck-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .synergia-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .synergia-card:hover {
+            border-color: var(--neon);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .card-num { font-family: 'Orbitron', sans-serif; color: var(--neon); font-size: 10px; }
+        .card-tech { font-size: 8px; opacity: 0.3; text-transform: uppercase; margin-top: 10px; }
+        
+        /* Badge por categoría */
+        .badge { font-size: 7px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
+        .cat-gestion { background: rgba(0, 242, 255, 0.1); color: var(--neon); }
+        .cat-estetica { background: rgba(255, 0, 122, 0.1); color: #ff007a; }
+        .cat-vision { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+        .scanline {
+            width: 100%; height: 1px; background: var(--neon); opacity: 0.1;
+            position: absolute; top: 0; left: 0; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="mb-16 border-b border-white/10 pb-10 flex justify-between items-end">
+        <div>
+            <h1 class="text-4xl font-black italic font-[Orbitron]">SYNERGIA_DECK</h1>
+            <p class="text-[10px] opacity-40 mt-2">INDEX_SISTEMA_V.01-52 // COMPILACIÓN TÁCTICA 2026</p>
+        </div>
+        <div class="text-right text-[10px]">
+            TOTAL_CARDS: 52<br>
+            USER: GERARDO_A
+        </div>
+    </header>
+
+    <div class="deck-grid" id="deck">
+        </div>
+
+    <script>
+        const cardsData = [
+            { id: 40, cat: "Gestión", title: "Tactical Dashboard", tech: "Netlify + GSAP" },
+            { id: 41, cat: "Estética", title: "Tactile Heritage", tech: "Paper Texture + Serif" },
+            { id: 42, cat: "Estética", title: "Omni Canvas", tech: "Infinite Scroll + Parallax" },
+            { id: 43, cat: "Visión", title: "Pro Execution", tech: "Framer + Spline" },
+            { id: 44, cat: "Gestión", title: "Bento Core", tech: "Grid System + Apple Style" },
+            { id: 45, cat: "Visión", title: "Value Engine", tech: "Pricing + ROI Dynamics" },
+            { id: 46, cat: "Visión", title: "Onboarding Flow", tech: "Guided Scroll" },
+            { id: 47, cat: "Visión", title: "Trust Nodes", tech: "Social Proof + API" },
+            { id: 48, cat: "Visión", title: "System Failure", tech: "Interactive 404" },
+            { id: 49, cat: "Estética", title: "Deep Dive", tech: "Whitepaper Aesthetic" },
+            { id: 50, cat: "Visión", title: "Sentient Form", tech: "Mad Libs Capture" },
+            { id: 51, cat: "Visión", title: "Master Vision", tech: "Omni Viewer" },
+            { id: 52, cat: "Visión", title: "The Deck", tech: "Master Index" }
+        ];
+
+        // Simulamos las anteriores para llegar a 52
+        for(let i = 1; i < 40; i++) {
+            cardsData.unshift({ 
+                id: i, 
+                cat: i < 20 ? "Gestión" : "Estética", 
+                title: `Evolución_Alpha_${i}`, 
+                tech: "Legacy_System" 
+            });
+        }
+
+        const deck = document.getElementById('deck');
+
+        cardsData.forEach((data, index) => {
+            const card = document.createElement('div');
+            card.className = 'synergia-card';
+            const catClass = data.cat === 'Gestión' ? 'cat-gestion' : data.cat === 'Estética' ? 'cat-estetica' : 'cat-vision';
+            
+            card.innerHTML = `
+                <div class="scanline"></div>
+                <div class="badge ${catClass}">${data.cat.toUpperCase()}</div>
+                <div class="card-num">N°${data.id < 10 ? '0'+data.id : data.id}</div>
+                <div class="text-sm font-bold mt-2 h-10">${data.title}</div>
+                <div class="card-tech">${data.tech}</div>
+            `;
+            deck.appendChild(card);
+
+            // Animación de entrada
+            gsap.from(card, {
+                opacity: 0,
+                scale: 0.8,
+                y: 20,
+                duration: 0.5,
+                delay: index * 0.02,
+                ease: "power2.out"
+            });
+        });
+
+        // Efecto scanline móvil
+        gsap.to(".scanline", {
+            top: "100%",
+            duration: 2,
+            repeat: -1,
+            ease: "linear",
+            stagger: 0.1
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

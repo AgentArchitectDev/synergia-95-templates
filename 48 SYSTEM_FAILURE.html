@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>404 | System Failure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-[#050505] text-white font-mono h-screen flex flex-col items-center justify-center overflow-hidden">
+    <div id="glitch-container" class="relative group cursor-none">
+        <h1 id="big-404" class="text-[25vw] font-black opacity-10 tracking-tighter transition-all duration-700 group-hover:opacity-100 group-hover:blur-sm">404</h1>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <h2 class="text-4xl font-black italic mb-2">FALLA_EN_EL_SISTEMA</h2>
+            <p class="text-[10px] tracking-[1em] opacity-40 uppercase">...Pero no en la visión</p>
+        </div>
+    </div>
+    
+    <button onclick="location.href='/'" class="mt-12 px-10 py-4 border border-white/20 hover:bg-white hover:text-black transition-all font-bold uppercase text-xs tracking-widest">
+        Reiniciar_Protocolo
+    </button>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            gsap.to("#big-404", { x: x, y: y, duration: 0.5 });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

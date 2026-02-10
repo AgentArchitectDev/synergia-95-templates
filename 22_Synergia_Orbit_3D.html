@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Orbit | 22</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --orbit-blue: #00f2ff; --deep-space: #050508; }
+        body { background: var(--deep-space); color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Contenedor del Objeto 3D (Spline Style) */
+        #canvas-3d {
+            position: fixed; top: 50%; right: -10%; transform: translateY(-50%);
+            width: 600px; height: 600px; z-index: 1; pointer-events: none;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .sat-model {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            font-size: 300px; filter: drop-shadow(0 0 30px var(--orbit-blue));
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Microinteracciones Lottie Style */
+        .lottie-icon {
+            width: 60px; height: 60px; background: rgba(255,255,255,0.05);
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; position: relative;
+        }
+        .lottie-icon:hover {
+            background: var(--orbit-blue); color: #000; transform: scale(1.1) rotate(5deg);
+        }
+        
+        .status-dot { width: 8px; height: 8px; background: #00ff00; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 10px #00ff00; }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-3d">
+        <div class="sat-model" id="sat-obj">🛰️</div>
+    </div>
+
+    <nav class="fixed w-full p-10 flex justify-between items-center z-50 mix-blend-difference">
+        <div class="font-bold text-2xl tracking-tighter italic">ORBIT_SYSTEMS</div>
+        <div class="mono text-[10px] hidden md:flex gap-10 opacity-50">
+            <span>ALT: 35,786 KM</span>
+            <span>SPEED: 3.07 KM/S</span>
+            <span class="text-white opacity-100"><span class="status-dot"></span> LIVE_UPLINK</span>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center px-10 md:px-24 relative z-10">
+        <div class="max-w-2xl">
+            <span class="mono text-xs text-[#00f2ff] tracking-[8px] uppercase mb-4 block">Next-Gen Connectivity</span>
+            <h1 class="text-[10vw] md:text-[7vw] font-bold leading-none mb-8 tracking-tighter">
+                COBERTURA<br>TOTAL_
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-10 border-l-2 border-[#00f2ff] pl-8">
+                Desplegamos la red de satélites de baja órbita más avanzada para conectar los puntos más remotos de la Tierra con latencia menor a 20ms.
+            </p>
+            <div class="flex gap-4">
+                <button class="bg-[#00f2ff] text-black font-bold px-10 py-4 rounded-full hover:shadow-[0_0_30px_rgba(0,242,255,0.5)] transition">Explorar Red</button>
+                <button class="border border-white/20 px-10 py-4 rounded-full hover:bg-white/5 transition">Documentación</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-10 md:px-24 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+            
+            <div class="space-y-8">
+                <h2 class="text-3xl font-bold">Tecnología de Enlace</h2>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="lottie-icon group" title="Antena">
+                        <span class="text-2xl group-hover:animate-pulse">📡</span>
+                    </div>
+                    <div class="lottie-icon group" title="Seguridad">
+                        <span class="text-2xl group-hover:scale-150 transition-transform">🔒</span>
+                    </div>
+                    <div class="lottie-icon group" title="Velocidad">
+                        <span class="text-2xl group-hover:translate-x-2 transition-transform">🚀</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="mono text-xs font-bold uppercase tracking-widest text-gray-500">Live_Telemetry</h3>
+                    <span class="mono text-[10px] text-[#00f2ff]">X: 142.42 | Y: -64.12</span>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-xs mb-2"><span>Signal Strength</span><span>98%</span></div>
+                        <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#00f2ff] w-[98%]" id="bar-1"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-2"><span>Data Throughput</span><span>2.4 TB/S</span></div>
+                        <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#00f2ff] w-[75%]" id="bar-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="p-20 text-center border-t border-white/5 mt-20 opacity-30 mono text-[10px]">
+        SYNERGIA_ORBIT // GLOBAL_MESH_NETWORK // 2026
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. INTERACCIÓN 3D (Simulación de Spline) ---
+        // El objeto sigue el scroll y el mouse
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            gsap.to("#sat-obj", {
+                x: x,
+                y: y,
+                rotation: x * 0.2,
+                duration: 2,
+                ease: "power2.out"
+            });
+        });
+
+        // Al hacer scroll el satélite se aleja o acerca
+        gsap.to("#sat-obj", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 2
+            },
+            scale: 0.5,
+            xPercent: -100,
+            opacity: 0.2
+        });
+
+        // --- 2. MICROINTERACCIONES DE DATOS ---
+        // Animamos las barras de telemetría al entrar
+        gsap.from("#bar-1, #bar-2", {
+            scrollTrigger: { trigger: "#bar-1", start: "top 90%" },
+            width: "0%",
+            duration: 1.5,
+            ease: "expo.out",
+            stagger: 0.2
+        });
+
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

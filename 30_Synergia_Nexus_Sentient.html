@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Nexus | 30</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #00f2ff; --secondary-color: #7000ff; --bg-dark: #121212; --text-light: #e0e0e0; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            /* Textura de metal desgastado o papel técnico */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+                              repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 4px),
+                              linear-gradient(135deg, #181818 0%, #0d0d0d 100%);
+        }
+
+        /* Títulos estilo HUD */
+        .hud-title {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0,242,255,0.3));
+        }
+
+        /* Bloques de contenido reactivos */
+        .interactive-block {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .interactive-block::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0,242,255,0.1) 0%, transparent 40%);
+            opacity: 0; transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .interactive-block:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 40px rgba(0,242,255,0.2);
+            transform: translateY(-5px);
+        }
+        .interactive-block:hover::before { opacity: 1; }
+
+        /* Efecto de 'glitch' sutil para el footer */
+        .glitch-footer {
+            position: relative;
+            text-shadow: 1px 0 0 var(--primary-color), -1px 0 0 var(--secondary-color);
+            transition: text-shadow 0.2s;
+        }
+        .glitch-footer:hover {
+            text-shadow: 2px 0 0 var(--secondary-color), -2px 0 0 var(--primary-color);
+        }
+
+        /* Elemento tipo Orb de Lottie/Spline */
+        .ai-core-orb {
+            position: absolute; width: 80px; height: 80px; border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-color), var(--secondary-color));
+            filter: blur(20px); opacity: 0.6; mix-blend-mode: screen;
+            animation: pulse-orb 3s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes pulse-orb {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .layout-padded { padding: 4vw; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full p-8 flex justify-between items-center z-50 bg-bg-dark/80 backdrop-blur-sm border-b border-white/5">
+        <div class="text-xl font-bold tracking-tight hud-title">SYNERGIA_NEXUS</div>
+        <div class="flex gap-8 text-[10px] uppercase opacity-70">
+            <a href="#" class="hover:text-primary-color transition">Ingeniería</a>
+            <a href="#" class="hover:text-primary-color transition">Bio-Diseño</a>
+            <a href="#" class="hover:text-primary-color transition">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="min-h-screen flex flex-col justify-center layout-padded pt-32 pb-20">
+        
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-8">
+                <p class="text-[10px] uppercase text-primary-color mb-4 tracking-widest">Sentient UX v.3.0 // 2026</p>
+                <h1 class="text-6xl md:text-8xl font-black leading-none hud-title mb-10">
+                    CONSTRUYENDO<br><span class="text-white">LO POSIBLE_</span>
+                </h1>
+                <p class="max-w-2xl text-lg text-gray-400 leading-relaxed mb-10">
+                    NEXUS detecta patrones de intención. Esta interfaz se ha calibrado en tiempo real para optimizar tu flujo de exploración.
+                </p>
+                <div class="relative w-full h-10 bg-gradient-to-r from-primary-color/30 to-secondary-color/30 flex items-center p-2">
+                    <div class="w-1/2 h-full bg-primary-color animate-pulse-slow"></div>
+                    <span class="absolute right-4 text-xs font-bold text-white">IA_STATUS: OPTIMAL</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 relative flex flex-col items-center justify-center p-8 bg-black/20 border border-primary-color/30">
+                <div class="ai-core-orb" style="top: 20%; left: 30%;"></div>
+                <div class="ai-core-orb" style="top: 70%; left: 80%; width: 60px; height: 60px;"></div>
+                <p class="text-xl font-bold text-center z-10">SISTEMA_NEURAL</p>
+                <p class="text-[9px] text-gray-500 mt-2 z-10">CONEXIÓN ESTABLE</p>
+                <span class="absolute bottom-4 right-4 text-[8px] text-primary-color">PING: 3ms</span>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="layout-padded py-20">
+        <h2 class="text-4xl font-black hud-title text-center mb-16">PROYECTOS ADAPTATIVOS_</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            
+            <div class="interactive-block p-8 rounded-lg" data-target="bio-design">
+                <span class="text-[10px] text-primary-color uppercase mb-2 block">BIO-DISEÑO</span>
+                <h3 class="text-3xl font-bold mb-4">Arquitectura Viva_</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Edificios que crecen, se auto-reparan y se adaptan al entorno climático. Un futuro orgánico impulsado por IA.
+                </p>
+                <div class="mt-6 text-[9px] uppercase opacity-60 flex gap-4">
+                    <span>STATUS: ACTIVO</span>
+                    <span>NEXT: FASE_BETA</span>
+                </div>
+            </div>
+
+            <div class="interactive-block p-8 rounded-lg" data-target="ingenieria-cuantica">
+                <span class="text-[10px] text-secondary-color uppercase mb-2 block">INGENIERÍA CUÁNTICA</span>
+                <h3 class="text-3xl font-bold mb-4">Materiales Sentientes_</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Aleaciones inteligentes que cambian su densidad o conductividad en respuesta a estímulos externos.
+                </p>
+                <div class="mt-6 text-[9px] uppercase opacity-60 flex gap-4">
+                    <span>STATUS: DESARROLLO</span>
+                    <span>NEXT: ENSAYO_LAB</span>
+                </div>
+            </div>
+
+            <div class="interactive-block p-8 rounded-lg md:col-span-2" data-target="interaccion-neural">
+                <span class="text-[10px] text-primary-color uppercase mb-2 block">INTERACCIÓN NEURAL</span>
+                <h3 class="text-3xl font-bold mb-4">Interfaces Intuitivas_</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Desde comandos neuronales hasta feedback háptico adaptativo. Redefiniendo la conexión entre humano y máquina.
+                </p>
+                <div class="mt-6 text-[9px] uppercase opacity-60 flex gap-4">
+                    <span>STATUS: VALIDACIÓN</span>
+                    <span>NEXT: INTEGRACIÓN_AR</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="layout-padded py-10 border-t border-white/5 text-center text-[10px] opacity-50 glitch-footer">
+        SYNERGIA_NEXUS // CONECTADO A LA RED NEURAL GLOBAL // 2026
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. Sentient UX: Reacción del mouse en los bloques interactivos ---
+        document.querySelectorAll('.interactive-block').forEach(block => {
+            block.addEventListener('mousemove', (e) => {
+                const rect = block.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                block.style.setProperty('--mouse-x', `${x}px`);
+                block.style.setProperty('--mouse-y', `${y}px`);
+            });
+
+            // Animación para revelar contenido al hacer hover
+            block.addEventListener('mouseenter', () => {
+                gsap.to(block.querySelector('p'), { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+                gsap.to(block.querySelectorAll('span'), { color: '#00f2ff', duration: 0.3 });
+            });
+            block.addEventListener('mouseleave', () => {
+                gsap.to(block.querySelector('p'), { opacity: 0.7, y: 5, duration: 0.4, ease: "power2.out" });
+                gsap.to(block.querySelectorAll('span'), { color: '', duration: 0.3 });
+            });
+        });
+
+        // --- 2. Animación de entrada general ---
+        gsap.from("h1, p, .interactive-block", {
+            opacity: 0,
+            y: 50,
+            stagger: 0.1,
+            duration: 1.2,
+            ease: "power3.out"
+        });
+
+        // --- 3. Scroll adaptativo (simulado, pero preparado para IA real) ---
+        // Aquí se podría integrar lógica de IA para precargar o animar la siguiente sección
+        // basándose en el tiempo que el usuario pasa en cada bloque.
+        // Por ejemplo: si el usuario pasa mucho tiempo en "Bio-Diseño", el siguiente bloque se hace más prominente.
+        document.querySelectorAll('.interactive-block').forEach(block => {
+            ScrollTrigger.create({
+                trigger: block,
+                start: "top center",
+                onEnter: () => {
+                    console.log(`Usuario interesado en: ${block.dataset.target}`);
+                    // Aquí la IA real tomaría esta señal.
+                    // Podríamos, por ejemplo, cambiar el color del orbe principal según el interés.
+                    // gsap.to(".ai-core-orb", { background: block.dataset.target === 'bio-design' ? 'green' : 'purple' });
+                }
+            });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Omni-Core | V.55</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@400;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #030305; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; margin: 0; overflow-x: hidden; }
+        
+        /* GRID PRINCIPAL */
+        .mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px; padding: 40px;
+        }
+
+        .tactic-card {
+            background: #0a0a0c; border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; padding: 15px; cursor: pointer; height: 150px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .tactic-card:hover { 
+            border-color: var(--neon); transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+        }
+
+        /* MODAL DE DESPLIEGUE FULL */
+        #omni-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 1000; display: none; flex-direction: column;
+        }
+
+        .omni-header {
+            padding: 15px 40px; background: #000; border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .omni-body { flex: 1; width: 100%; overflow-y: auto; position: relative; }
+
+        /* ESTILOS INTERNOS DE LAS PÁGINAS */
+        .page-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 60px; }
+        .bento-item { background: #111; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); padding: 30px; }
+        
+        .close-trigger { 
+            background: var(--neon); color: #000; padding: 6px 15px; 
+            border-radius: 4px; font-weight: 800; font-size: 10px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="omni-overlay">
+        <div class="omni-header">
+            <div>
+                <span id="sys-id" class="text-cyan-400 font-black mr-4 font-[Orbitron]"></span>
+                <span id="sys-title" class="text-[10px] uppercase tracking-[0.4em]"></span>
+            </div>
+            <div class="close-trigger" onclick="closeOmni()">CERRAR_SISTEMA [ESC]</div>
+        </div>
+        <div id="omni-content" class="omni-body"></div>
+    </div>
+
+    <header class="p-12">
+        <h1 class="text-4xl font-black italic font-[Orbitron] tracking-tighter">SYNERGIA_OMNI_CORE</h1>
+        <p class="text-[10px] opacity-30 tracking-[0.8em] mt-4 uppercase font-bold text-cyan-400">Despliegue de Evoluciones 01-52</p>
+    </header>
+
+    <div class="mosaic-grid" id="main-grid"></div>
+
+    <script>
+        const contentLib = {
+            44: {
+                title: "Bento Grid Evolution",
+                html: `<div class="page-bento">
+                    <div class="bento-item col-span-2 row-span-2 bg-gradient-to-br from-zinc-900 to-black p-10 flex flex-col justify-end min-h-[400px]">
+                        <h2 class="text-4xl font-bold">Main Dashboard</h2>
+                        <p class="opacity-40">Gestión de datos masivos con estética Apple.</p>
+                    </div>
+                    <div class="bento-item col-span-2 bg-zinc-900"><h3>Revenue 2026: $1.2M</h3></div>
+                    <div class="bento-item bg-zinc-900"><h3>Staff: 12 Nodes</h3></div>
+                    <div class="bento-item bg-zinc-900"><h3>Status: Active</h3></div>
+                </div>`
+            },
+            48: {
+                title: "System Failure 404",
+                html: `<div class="h-full flex flex-col items-center justify-center bg-black text-white">
+                    <h1 class="text-[20vw] font-black opacity-10">404</h1>
+                    <div class="absolute text-center">
+                        <h2 class="text-5xl font-black italic text-cyan-400">FALLA_CRÍTICA</h2>
+                        <p class="tracking-[1em] mt-4">SISTEMA OPERATIVO PERO FUERA DE RANGO</p>
+                    </div>
+                </div>`
+            },
+            49: {
+                title: "Deep Dive Research",
+                html: `<div class="p-20 bg-[#f0eee9] text-black min-h-full font-serif" style="background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');">
+                    <div class="max-w-3xl mx-auto">
+                        <span class="font-mono text-[10px] font-bold border-b border-black">ARCH_093</span>
+                        <h1 class="text-7xl italic my-12">La Neurociencia de Synergia.</h1>
+                        <p class="text-2xl leading-relaxed mb-8">El diseño no es una capa visual; es el lenguaje con el que la IA se comunica con el instinto humano...</p>
+                        <p class="text-2xl leading-relaxed">Investigamos cómo las Bento Grids reducen el cortisol del usuario al organizar el caos en contenedores de confianza.</p>
+                    </div>
+                </div>`
+            },
+            50: {
+                title: "Sentient Lead Capture",
+                html: `<div class="h-full bg-black flex flex-col justify-center p-20">
+                    <div class="text-5xl font-light text-white leading-tight max-w-4xl">
+                        Hola, soy <span class="text-cyan-400 font-bold underline">_________</span> 
+                        y busco <span class="text-cyan-400 font-bold underline">_________</span> 
+                        para mi marca. Pueden contactarme en <span class="text-cyan-400 font-bold underline">_________</span>.
+                    </div>
+                    <div class="mt-20 text-cyan-400 animate-pulse font-bold">>>> ESPERANDO ENTRADA DE DATOS...</div>
+                </div>`
+            }
+        };
+
+        const grid = document.getElementById('main-grid');
+
+        for(let i=1; i<=52; i++) {
+            const cardData = contentLib[i] || { title: `Evolución_Alpha_${i}`, html: `<div class="p-20 text-center"><h1 class="text-4xl font-bold opacity-10">HISTORIAL_V.${i}</h1><p class="mt-10 opacity-30">Contenido de archivo histórico Synergia. Esta fase sentó las bases de la arquitectura actual.</p></div>` };
+            
+            const card = document.createElement('div');
+            card.className = 'tactic-card';
+            card.innerHTML = `
+                <div class="text-[9px] text-cyan-400 font-bold">N°${i < 10 ? '0'+i : i}</div>
+                <div class="text-[11px] font-bold uppercase leading-tight">${cardData.title}</div>
+                <div class="text-[7px] opacity-20 uppercase">Click para Desplegar</div>
+            `;
+            card.onclick = () => openOmni(i, cardData);
+            grid.appendChild(card);
+        }
+
+        function openOmni(num, data) {
+            const overlay = document.getElementById('omni-overlay');
+            const content = document.getElementById('omni-content');
+            document.getElementById('sys-id').innerText = `SYS_V.${num}`;
+            document.getElementById('sys-title').innerText = data.title;
+            
+            content.innerHTML = data.html;
+            overlay.style.display = 'flex';
+            
+            gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+            gsap.from(content, { y: 30, opacity: 0, duration: 0.5, delay: 0.2 });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOmni() {
+            gsap.to("#omni-overlay", { opacity: 0, duration: 0.3, onComplete: () => {
+                document.getElementById('omni-overlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }});
+        }
+
+        window.addEventListener('keydown', (e) => { if(e.key === "Escape") closeOmni(); });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Urban Pulse | 21 EXPANDED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { background: #050505; color: #fff; font-family: 'Outfit', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Contenedor del Bento */
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+            grid-template-rows: repeat(4, 180px); /* 4 filas de 180px */
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Estilo de cada Celda */
+        .cell {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 32px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+        .cell:hover { border-color: #facc15; background: #151515; }
+
+        /* Colores y Variantes */
+        .bg-yellow { background: #facc15; color: #000; }
+        .bg-blue { background: #0062ff; }
+
+        /* Iconos de adorno */
+        .data-label { font-size: 10px; font-weight: bold; text-transform: uppercase; opacity: 0.5; letter-spacing: 2px; }
+    </style>
+</head>
+<body class="p-10">
+
+    <header class="max-w-[1200px] mx-auto mb-12 flex justify-between items-end">
+        <div>
+            <h1 class="text-4xl font-black uppercase tracking-tighter">Bento_System v2.1</h1>
+            <p class="opacity-50 text-sm">Organización asimétrica de datos críticos.</p>
+        </div>
+        <div class="text-right mono text-[10px]">
+            <p>SYNC_STATUS: <span class="text-green-500">ACTIVE</span></p>
+            <p>LOCAL_TIME: 16:54:12</p>
+        </div>
+    </header>
+
+    <div class="bento-container">
+        
+        <div class="cell col-span-2 row-span-2 flex flex-col justify-between">
+            <span class="data-label">Core_Identity</span>
+            <div>
+                <h2 class="text-6xl font-black leading-none mb-4">URBAN<br>PULSE_</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Somos una red de infraestructura distribuida en Córdoba. Creamos espacios donde la alta tecnología se encuentra con el diseño humano para potenciar el flujo de trabajo global.
+                </p>
+            </div>
+        </div>
+
+        <div class="cell col-span-2 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+                <span class="data-label">Primary_Location</span>
+                <span class="mono text-[10px] bg-white/10 px-2 py-1 rounded">ARGENTINA</span>
+            </div>
+            <div>
+                <p class="text-2xl font-bold">Nueva Córdoba HQ</p>
+                <p class="text-[10px] opacity-40">Av. Hipólito Yrigoyen 400, X5000 Córdoba.</p>
+            </div>
+        </div>
+
+        <div class="cell flex flex-col justify-between text-center border-white/10">
+            <span class="data-label">Units</span>
+            <p class="text-5xl font-black">450+</p>
+            <p class="text-[9px] opacity-40">Estaciones Activas</p>
+        </div>
+
+        <div class="cell bg-yellow flex flex-col justify-center items-center cursor-pointer">
+            <p class="font-black text-center uppercase leading-none">Reservar<br>Espacio</p>
+            <div class="mt-4 text-2xl">→</div>
+        </div>
+
+        <div class="cell row-span-2 bg-blue flex flex-col justify-between">
+            <span class="data-label text-white/50">Services_List</span>
+            <ul class="text-xs font-bold space-y-4">
+                <li class="border-b border-white/20 pb-2">01. Fibra 2Gbps</li>
+                <li class="border-b border-white/20 pb-2">02. Labs 3D</li>
+                <li class="border-b border-white/20 pb-2">03. Café de Autor</li>
+                <li class="border-b border-white/20 pb-2">04. Salas VR</li>
+            </ul>
+            <p class="text-[9px] font-black uppercase">Full_Access</p>
+        </div>
+
+        <div class="cell col-span-2 flex items-center gap-6">
+            <div class="w-20 h-20 rounded-full border-4 border-dashed border-white/10 flex items-center justify-center animate-spin-slow">
+                <span class="text-xl">🌐</span>
+            </div>
+            <div>
+                <span class="data-label">Global_Network</span>
+                <p class="text-lg font-bold">Conexión Latam-Europa</p>
+                <p class="text-[10px] opacity-40">Túnel dedicado de baja latencia.</p>
+            </div>
+        </div>
+
+        <div class="cell flex flex-col justify-between">
+            <span class="data-label">Environment</span>
+            <div class="flex items-end gap-2">
+                <p class="text-3xl font-black">24°</p>
+                <p class="text-xs opacity-40 mb-1">Indoor</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Animación simple para que el Grid se ensamble al cargar
+        gsap.from(".cell", {
+            opacity: 0,
+            scale: 0.9,
+            y: 20,
+            stagger: 0.1,
+            duration: 1,
+            ease: "power3.out"
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

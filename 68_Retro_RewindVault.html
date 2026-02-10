@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.68 | Retro Rewind Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a2e; /* Azul oscuro retro */
+            --accent-purple: #e000ff; /* Púrpura neón */
+            --accent-cyan: #00ffff; /* Cian neón */
+            --text-light: #e0e0e0;
+            --tape-gray: #3a3a4c;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Roboto Mono', monospace;
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Textura retro */
+        }
+
+        /* Título pixelado */
+        .pixel-title {
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 4px 4px 0px var(--accent-purple), 8px 8px 0px var(--accent-cyan);
+            line-height: 1;
+        }
+
+        /* Estilo de tarjeta VHS */
+        .vhs-card {
+            background-color: var(--tape-gray);
+            border: 4px solid #2a2a3e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0px #111, 12px 12px 0px #080808;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+        .vhs-card:hover {
+            transform: translateY(-5px) rotateZ(-2deg);
+            box-shadow: 12px 12px 0px #111, 16px 16px 0px #080808;
+        }
+        .vhs-label {
+            position: absolute;
+            top: 10px; left: -20px;
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+            padding: 4px 25px;
+            font-size: 10px;
+            font-weight: bold;
+            transform: rotateZ(-20deg);
+            z-index: 10;
+        }
+        .vhs-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: saturate(1.2) contrast(1.1); /* Efecto de color VHS */
+            border-bottom: 2px solid #1a1a2e;
+        }
+        .vhs-title {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            font-family: 'Press Start 2P', cursive;
+            letter-spacing: -1px;
+        }
+        .vhs-year {
+            color: var(--accent-purple);
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Botón estilo arcade */
+        .arcade-button {
+            font-family: 'Press Start 2P', cursive;
+            background: linear-gradient(180deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+            color: var(--bg-dark);
+            padding: 15px 30px;
+            border-radius: 8px;
+            border: 4px solid #3a3a4c;
+            box-shadow: 0 5px 0px #111, 0 8px 0px var(--accent-purple);
+            transition: all 0.1s ease;
+        }
+        .arcade-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0px #111, 0 5px 0px var(--accent-purple);
+        }
+
+        /* Sección de filtro VHS */
+        .vhs-filter-section {
+            background-color: rgba(0,0,0,0.4);
+            border: 2px solid var(--accent-purple);
+            border-radius: 15px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body class="p-8 md:p-16">
+
+    <header class="mb-20 text-center">
+        <p class="text-[10px] uppercase tracking-[0.5em] text-white/50 mb-4">Synergia V.68 // El Archivo Perdido</p>
+        <h1 class="pixel-title text-5xl md:text-7xl uppercase text-white mb-6">Retro Rewind Vault</h1>
+        <p class="text-lg text-white/70">Tu portal a las videotecas de los 80s, 90s y 2000s.</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        
+        <section class="mb-16 vhs-filter-section">
+            <h2 class="text-2xl font-bold mb-6 text-white/80">Filtrar por Década:</h2>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="arcade-button text-sm">📺 80s</button>
+                <button class="arcade-button text-sm">📼 90s</button>
+                <button class="arcade-button text-sm">💿 2000s</button>
+                <button class="arcade-button text-sm">💾 Todos</button>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            
+            <div class="vhs-card">
+                <span class="vhs-label">VHS</span>
+                <img src="https://images.unsplash.com/photo-1579294246101-5e7e9b0b6d27?q=80&w=400&auto=format&fit=crop" alt="The Goonies Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">PELÍCULA // CULT CLASSIC</p>
+                    <h3 class="vhs-title">THE GOONIES</h3>
+                    <p class="vhs-year">1985</p>
+                </div>
+            </div>
+
+            <div class="vhs-card">
+                <span class="vhs-label">SERIE</span>
+                <img src="https://images.unsplash.com/photo-1542204165-65bf2616f494?q=80&w=400&auto=format&fit=crop" alt="Friends Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">TV SHOW // COMEDY</p>
+                    <h3 class="vhs-title">F.R.I.E.N.D.S.</h3>
+                    <p class="vhs-year">1994-2004</p>
+                </div>
+            </div>
+
+            <div class="vhs-card">
+                <span class="vhs-label">FILM</span>
+                <img src="https://images.unsplash.com/photo-1540224871927-1517a2685741?q=80&w=400&auto=format&fit=crop" alt="Matrix Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">BLOCKBUSTER // SCI-FI</p>
+                    <h3 class="vhs-title">THE MATRIX</h3>
+                    <p class="vhs-year">1999</p>
+                </div>
+            </div>
+
+            <div class="vhs-card">
+                <span class="vhs-label">SERIE</span>
+                <img src="https://images.unsplash.com/photo-1629807572719-756ef24e7511?q=80&w=400&auto=format&fit=crop" alt="Stranger Things Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">HOMENAJE // SCI-FI</p>
+                    <h3 class="vhs-title">STRANGER THINGS</h3>
+                    <p class="vhs-year">2016 (80s vibe)</p>
+                </div>
+            </div>
+
+            <div class="vhs-card">
+                <span class="vhs-label">PELÍCULA</span>
+                <img src="https://images.unsplash.com/photo-1533665799307-a36c8413693e?q=80&w=400&auto=format&fit=crop" alt="Back to the Future Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">CLASSIC // SCI-FI</p>
+                    <h3 class="vhs-title">BACK TO FUTURE</h3>
+                    <p class="vhs-year">1985</p>
+                </div>
+            </div>
+
+            <div class="vhs-card">
+                <span class="vhs-label">DRAMA</span>
+                <img src="https://images.unsplash.com/photo-1589945147575-b6d36e2f11c7?q=80&w=400&auto=format&fit=crop" alt="Goodfellas Cover">
+                <div class="p-4">
+                    <p class="text-[8px] opacity-70">CRIME // THRILLER</p>
+                    <h3 class="vhs-title">GOODFELLAS</h3>
+                    <p class="vhs-year">1990</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="mt-20 text-center text-[10px] opacity-40 uppercase tracking-[0.2em]">
+            <p>SYNERGIA // V.68 // RETRO_VAULT_PROTOCOL // 1980 - 2009 ARCHIVE</p>
+        </footer>
+    </main>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #e000ff; color: #1a1a2e; text-decoration: none; font-family: 'Press Start 2P', cursive; font-weight: 400; font-size: 11px; padding: 12px 24px; border-radius: 8px; box-shadow: 0 5px 0px #111, 0 8px 0px #00ffff; z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+</body>
+</html>

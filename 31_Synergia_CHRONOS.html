@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia CHRONOS | 31 ACTIVATED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --retro-pink: #ff007a; }
+        body { 
+            background: #050507; color: #fff; font-family: 'Space Mono', monospace; 
+            overflow: hidden; height: 100vh;
+        }
+
+        /* FONDO NOSTÁLGICO: Grano de película + Grid */
+        .film-grain {
+            position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0.05;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        /* NODO VIVO */
+        .node {
+            position: absolute; width: 12px; height: 12px; border-radius: 50%;
+            background: var(--neon); box-shadow: 0 0 20px var(--neon);
+            cursor: pointer; transform: scale(0); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .node.active { transform: scale(1); }
+        .node::after {
+            content: ''; position: absolute; inset: -10px; border: 1px solid var(--neon);
+            border-radius: 50%; animation: pulse 2s infinite; opacity: 0;
+        }
+        .node.active::after { opacity: 1; }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* VIDRIO ESMERILADO (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        line { stroke: var(--neon); stroke-width: 1; stroke-dasharray: 1000; stroke-dashoffset: 1000; opacity: 0.3; }
+
+        .layout-97 { width: 97vw; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+
+    <nav class="layout-97 py-6 flex justify-between items-center relative z-[110]">
+        <div class="text-xl font-black tracking-tighter text-[var(--neon)]">CHRONOS_SYSTEM</div>
+        <div id="ai-status" class="text-[9px] uppercase tracking-widest text-pink-500 animate-pulse">Buscando señales temporales...</div>
+    </nav>
+
+    <main class="relative h-[80vh] flex items-center justify-center">
+        <div id="map" class="relative w-[90vw] h-[60vh] border border-white/5 bg-black/20">
+            <svg id="connections"></svg>
+            
+            <div class="node" id="n1" data-year="2030" style="left: 20%; top: 40%;"></div>
+            <div class="node" id="n2" data-year="2045" style="left: 40%; top: 70%;"></div>
+            <div class="node" id="n3" data-year="2060" style="left: 60%; top: 30%;"></div>
+            <div class="node" id="n4" data-year="2090" style="left: 85%; top: 50%;"></div>
+        </div>
+
+        <div id="info-box" class="glass-card fixed right-10 top-1/2 -translate-y-1/2 p-8 w-80 opacity-0 translate-x-10 transition-all duration-500">
+            <span id="data-year" class="text-pink-500 font-bold text-xs">AÑO_DATOS</span>
+            <h2 id="data-title" class="text-2xl font-black font-[Orbitron] my-2">--</h2>
+            <p id="data-desc" class="text-[10px] leading-relaxed text-gray-400">Pasa el mouse sobre un nodo activo para decodificar la historia.</p>
+        </div>
+    </main>
+
+    <div class="fixed bottom-10 layout-97 flex flex-col items-center">
+        <div class="text-4xl font-black mb-4 font-[Orbitron]" id="display-year">2026</div>
+        <input type="range" id="time-slider" min="2026" max="2100" value="2026" class="w-full h-1 bg-white/10 appearance-none cursor-pointer accent-[var(--neon)]">
+        <div class="w-full flex justify-between text-[8px] opacity-30 mt-2 tracking-widest uppercase">
+            <span>Presente</span>
+            <span>Singularidad 2100</span>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('time-slider');
+        const displayYear = document.getElementById('display-year');
+        const nodes = document.querySelectorAll('.node');
+        const infoBox = document.getElementById('info-box');
+        const aiStatus = document.getElementById('ai-status');
+
+        const stories = {
+            n1: { title: "BIO_SENSING", desc: "Primeros implantes de piel táctil digital. La ropa empieza a sentir.", year: 2030 },
+            n2: { title: "DEEP_COLD", desc: "Arquitectura submarina en el Atlántico Sur. Ciudades de cristal.", year: 2045 },
+            n3: { title: "NEURAL_NET", desc: "La IA se vuelve biológica. El código se escribe en ADN.", year: 2060 },
+            n4: { title: "VOID_ERA", desc: "Desconexión total. La humanidad elige el silencio analógico.", year: 2090 }
+        };
+
+        // 1. ACTIVACIÓN POR SLIDER
+        slider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            displayYear.innerText = val;
+
+            nodes.forEach(node => {
+                const nodeYear = parseInt(node.dataset.year);
+                if (val >= nodeYear) {
+                    node.classList.add('active');
+                    aiStatus.innerText = "Sincronizando: " + stories[node.id].title;
+                } else {
+                    node.classList.remove('active');
+                }
+            });
+        });
+
+        // 2. INTERACTIVIDAD TÁCTIL (Hover)
+        nodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                if(node.classList.contains('active')) {
+                    const data = stories[node.id];
+                    document.getElementById('data-title').innerText = data.title;
+                    document.getElementById('data-desc').innerText = data.desc;
+                    document.getElementById('data-year').innerText = "DATA_POINT_" + data.year;
+                    
+                    gsap.to(infoBox, { opacity: 1, x: 0, duration: 0.5 });
+                }
+            });
+
+            node.addEventListener('mouseleave', () => {
+                gsap.to(infoBox, { opacity: 0, x: 10, duration: 0.5 });
+            });
+        });
+
+        // 3. EFECTO PARALLAX NOSTÁLGICO
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            gsap.to("#map", { x: x, y: y, duration: 2, ease: "power2.out" });
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

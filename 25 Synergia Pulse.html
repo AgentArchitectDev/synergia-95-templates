@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Pulse | 25</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --glitch-main: #00ff00; --glitch-secondary: #ff00ff; --glitch-bg: #0d0d12; }
+        body {
+            background: var(--glitch-bg);
+            color: #fff;
+            font-family: 'Oxanium', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Ocultamos el cursor del sistema */
+        }
+        .mono { font-family: 'Space Mono', monospace; }
+
+        /* Cursor Interactivo de Escaneo */
+        #custom-scan-cursor {
+            position: fixed; width: 30px; height: 30px; border: 1px solid var(--glitch-main);
+            border-radius: 50%; pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px var(--glitch-main), inset 0 0 5px var(--glitch-main);
+            transition: width 0.2s, height 0.2s, box-shadow 0.2s;
+        }
+        #custom-scan-cursor::after {
+            content: ''; position: absolute; width: 100%; height: 100%; border: 1px solid var(--glitch-secondary);
+            border-radius: 50%; animation: scan-wave 1.5s infinite ease-out; opacity: 0;
+        }
+        @keyframes scan-wave {
+            0% { transform: scale(0); opacity: 0.7; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Efecto Glitch en texto */
+        .glitch-text {
+            position: relative;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0); /* Inicialmente oculto */
+            text-shadow: 0 0 5px currentColor;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 var(--glitch-main);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 1px 0 var(--glitch-secondary);
+            animation: glitch-anim-2 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 80px, 0); }
+            10% { clip: rect(100px, 9999px, 40px, 0); }
+            20% { clip: rect(60px, 9999px, 120px, 0); }
+            30% { clip: rect(10px, 9999px, 70px, 0); }
+            40% { clip: rect(90px, 9999px, 30px, 0); }
+            50% { clip: rect(50px, 9999px, 110px, 0); }
+            60% { clip: rect(130px, 9999px, 10px, 0); }
+            70% { clip: rect(0px, 9999px, 90px, 0); }
+            80% { clip: rect(40px, 9999px, 100px, 0); }
+            90% { clip: rect(70px, 9999px, 20px, 0); }
+            100% { clip: rect(110px, 9999px, 60px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(80px, 9999px, 30px, 0); }
+            10% { clip: rect(120px, 9999px, 60px, 0); }
+            20% { clip: rect(30px, 9999px, 90px, 0); }
+            30% { clip: rect(70px, 9999px, 10px, 0); }
+            40% { clip: rect(110px, 9999px, 50px, 0); }
+            50% { clip: rect(20px, 9999px, 100px, 0); }
+            60% { clip: rect(90px, 9999px, 0px, 0); }
+            70% { clip: rect(10px, 9999px, 130px, 0); }
+            80% { clip: rect(100px, 9999px, 40px, 0); }
+            90% { clip: rect(60px, 9999px, 120px, 0); }
+            100% { clip: rect(0px, 9999px, 70px, 0); }
+        }
+
+        /* Degradado de fondo con ruido */
+        .bg-noise {
+            position: fixed; inset: 0; z-index: -1;
+            background: linear-gradient(135deg, rgba(0,255,0,0.05), rgba(255,0,255,0.05));
+            animation: bg-shift 10s infinite alternate;
+        }
+        @keyframes bg-shift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        .bg-noise::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03; pointer-events: none;
+        }
+
+        /* Estilo de las tarjetas de datos */
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .data-card:hover {
+            border-color: var(--glitch-main);
+            box-shadow: 0 0 30px rgba(0,255,0,0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Gráfico de línea simulado */
+        .line-graph {
+            height: 80px; width: 100%;
+            background: linear-gradient(to top, rgba(0,255,0,0.5) 0%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .line-graph::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,15 L10,5 L20,10 L30,2 L40,18 L50,8 L60,12 L70,3 L80,16 L90,6 L100,10' stroke='%2300FF00' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 50% 100%;
+            animation: graph-scroll 10s infinite linear;
+        }
+        @keyframes graph-scroll {
+            0% { background-position: 0% 0; }
+            100% { background-position: -100% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-scan-cursor"></div>
+    <div class="bg-noise"></div>
+
+    <nav class="fixed w-full p-8 flex justify-between items-center z-50 bg-glitch-bg/70 backdrop-blur-md border-b border-white/5">
+        <div class="font-bold text-2xl tracking-tighter mono" data-text="SYNERGIA_PULSE">SYNERGIA_<span class="text-glitch-main">PULSE</span></div>
+        <div class="hidden md:flex gap-8 mono text-[10px] uppercase opacity-70">
+            <a href="#" class="hover:text-glitch-main transition glitch-text" data-text="Mercado">Mercado</a>
+            <a href="#" class="hover:text-glitch-main transition glitch-text" data-text="NFTs">NFTs</a>
+            <a href="#" class="hover:text-glitch-main transition glitch-text" data-text="Wallet">Wallet</a>
+        </div>
+        <button class="bg-glitch-main text-glitch-bg px-6 py-2 rounded-full font-bold text-sm hover:bg-white transition">Acceder</button>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center px-10 md:px-20 relative z-10">
+        <div class="max-w-4xl">
+            <h1 class="text-[12vw] md:text-[9vw] font-bold leading-none mb-6 glitch-text" data-text="DECODIFICA_">
+                DECODIFICA_<br>EL <span class="text-glitch-main">FUTURO_</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-10 border-l-2 border-glitch-main pl-8">
+                Trading algorítmico, NFTs dinámicos y análisis predictivo en la blockchain. Tu portal al ecosistema digital 2026.
+            </p>
+            <div class="flex gap-4">
+                <button class="bg-glitch-secondary text-glitch-bg px-8 py-3 rounded-full font-bold text-sm hover:shadow-[0_0_30px_rgba(255,0,255,0.5)] transition">Explorar Mercado</button>
+                <button class="border border-white/30 text-white px-8 py-3 rounded-full font-bold text-sm hover:border-glitch-main hover:text-glitch-main transition">Ver Gráficos</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-10 md:px-20 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            
+            <div class="data-card reveal-item">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">BTC/USD <span class="text-glitch-main text-sm mono">[LIVE]</span></h3>
+                <p class="text-4xl font-bold mb-4">$56,789.<span class="text-glitch-main">23</span></p>
+                <div class="line-graph mt-4"></div>
+                <div class="mono text-[10px] flex justify-between mt-4">
+                    <span class="text-green-400">+1.25%</span>
+                    <span class="text-gray-500">Vol: 1.2M</span>
+                </div>
+            </div>
+
+            <div class="data-card reveal-item">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">ETH/BTC <span class="text-glitch-secondary text-sm mono">[VOL]</span></h3>
+                <p class="text-4xl font-bold mb-4">0.034.<span class="text-glitch-secondary">87</span></p>
+                <div class="line-graph mt-4" style="background: linear-gradient(to top, rgba(255,0,255,0.5) 0%, transparent 100%);"></div>
+                <div class="mono text-[10px] flex justify-between mt-4">
+                    <span class="text-red-400">-0.87%</span>
+                    <span class="text-gray-500">Vol: 2.1M</span>
+                </div>
+            </div>
+
+            <div class="data-card reveal-item md:col-span-1">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">NFT <span class="text-white text-sm mono">[HOT]</span></h3>
+                <p class="text-xl font-bold mb-2">CryptoPunks #7804</p>
+                <p class="text-3xl font-bold text-glitch-main mb-4">600 ETH</p>
+                <div class="w-full h-32 bg-zinc-800 rounded-lg overflow-hidden flex items-center justify-center text-5xl">
+                    🖼️
+                </div>
+                <div class="mono text-[10px] flex justify-between mt-4">
+                    <span class="text-orange-400">🔥 +120% (7d)</span>
+                    <span class="text-gray-500">Rarity: A+</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-16 text-center mono text-[10px] opacity-40 uppercase border-t border-white/5 mt-20">
+        SYNERGIA_PULSE // QUANTUM_TRADING // 2026
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. CURSOR DE ESCANEO INTERACTIVO ---
+        const scanCursor = document.getElementById('custom-scan-cursor');
+        window.

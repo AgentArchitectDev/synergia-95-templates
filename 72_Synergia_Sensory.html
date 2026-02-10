@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.72 | Sensory Input</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;800&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --sense-cyan: #00f2ff; --sense-red: #ff004c; --bg: #020408; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; overflow: hidden; }
+
+        /* Escaneo de Retina / Visión */
+        .vision-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .scanning-line {
+            position: absolute; width: 100%; height: 2px;
+            background: var(--sense-cyan);
+            box-shadow: 0 0 20px var(--sense-cyan);
+            top: 0; animation: scan 4s linear infinite;
+        }
+        @keyframes scan { from { top: 0%; } to { top: 100%; } }
+
+        /* Nodos de Percepción */
+        .perception-node {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--sense-cyan);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            transition: all 0.3s;
+        }
+        .perception-node:hover { background: rgba(0, 242, 255, 0.1); transform: translateX(10px); }
+
+        /* Visualizador de Audio (Simulado) */
+        .audio-wave {
+            display: flex; gap: 3px; align-items: flex-end; height: 40px;
+        }
+        .bar { width: 4px; background: var(--sense-cyan); animation: bounce 0.5s infinite alternate; }
+        @keyframes bounce { from { height: 5px; } to { height: 100%; } }
+    </style>
+</head>
+<body class="p-8 flex flex-col justify-between min-h-screen">
+
+    <div class="vision-grid"></div>
+    <div class="scanning-line"></div>
+
+    <header class="z-10 flex justify-between items-start">
+        <div>
+            <span class="text-[var(--sense-cyan)] text-xs font-bold tracking-[0.8em] uppercase">Módulo_Sensorial_72</span>
+            <h1 class="text-6xl font-black italic font-[Orbitron] tracking-tighter mt-2 text-white">SENSORY_CORE</h1>
+        </div>
+        <div class="text-right">
+            <div class="text-[10px] opacity-40 mb-2 uppercase">Input: Real-Time Environment</div>
+            <div class="text-xs font-bold text-[var(--sense-red)] animate-pulse">● GRABANDO_CONTEXTO</div>
+        </div>
+    </header>
+
+    <main class="z-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="perception-node">
+            <h3 class="text-xs opacity-50 mb-4 uppercase">Visión Computacional</h3>
+            <div class="space-y-2 text-sm">
+                <p><span class="text-[var(--sense-cyan)]">[✓]</span> Usuario Detectado</p>
+                <p><span class="text-[var(--sense-cyan)]">[✓]</span> Frecuencia Parpadeo: Normal</p>
+                <p><span class="text-[var(--sense-red)]">[!]</span> Luz ambiental baja detectada</p>
+            </div>
+            <div class="mt-4 opacity-30 text-[10px]">RECOMENDACIÓN: Activar modo lectura</div>
+        </div>
+
+        <div class="perception-node">
+            <h3 class="text-xs opacity-50 mb-4 uppercase">Análisis Acústico</h3>
+            <div class="audio-wave mb-4">
+                <div class="bar" style="animation-delay: 0.1s"></div>
+                <div class="bar" style="animation-delay: 0.3s"></div>
+                <div class="bar" style="animation-delay: 0.2s"></div>
+                <div class="bar" style="animation-delay: 0.5s"></div>
+                <div class="bar" style="animation-delay: 0.4s"></div>
+            </div>
+            <p class="text-sm">Tono de voz: <span class="text-[var(--sense-cyan)]">Calmado</span></p>
+            <p class="text-sm">Ruido de fondo: <span class="opacity-50">20dB (Oficina)</span></p>
+        </div>
+
+        <div class="perception-node">
+            <h3 class="text-xs opacity-50 mb-4 uppercase">Orientación Espacial</h3>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 border-2 border-[var(--sense-cyan)] rounded-full flex items-center justify-center animate-spin-slow" style="animation-duration: 10s">
+                    <span class="text-[8px]">N</span>
+                </div>
+                <div class="text-sm">
+                    <p>Inclinación: 0.02°</p>
+                    <p>Latitud: -31.41</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="z-10 flex justify-between items-end border-t border-white/10 pt-6">
+        <div class="max-w-md">
+            <p class="text-[10px] leading-relaxed opacity-40 uppercase">
+                "El agente no solo procesa comandos; habita el espacio del usuario a través de flujos constantes de telemetría sensorial."
+            </p>
+        </div>
+        <div class="flex gap-4">
+            <button class="px-6 py-2 border border-[var(--sense-cyan)] text-[var(--sense-cyan)] text-[10px] font-bold uppercase rounded-full hover:bg-[var(--sense-cyan)] hover:text-black transition-all">Calibrar Sentidos</button>
+        </div>
+    </footer>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia AGENT_MESH | 32</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --bg: #030305; }
+        body { 
+            background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; 
+            overflow: hidden; height: 100vh;
+        }
+
+        /* TEXTURA PHYGITAL: Papel técnico + Ruido digital */
+        .phygital-overlay {
+            position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.03;
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+        }
+
+        /* AGENTES (Botones con profundidad) */
+        .agent-btn {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease; cursor: pointer;
+        }
+        .agent-btn.active {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* NODO DINÁMICO */
+        .node {
+            position: absolute; width: 14px; height: 14px; border-radius: 2px;
+            background: #333; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .node.discovered { background: var(--accent); box-shadow: 0 0 15px var(--accent); transform: rotate(45deg); }
+
+        /* TERMINAL DE DATOS */
+        .glass-panel {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(25px);
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .layout-97 { width: 97vw; margin: 0 auto; }
+    </style>
+</head>
+<body class="flex">
+
+    <div class="phygital-overlay"></div>
+
+    <aside class="w-24 border-r border-white/5 flex flex-col items-center py-10 gap-8 z-[60]">
+        <div class="agent-btn w-12 h-12 rounded-full flex items-center justify-center active" onclick="setAgent('arch')" title="IA Architect">🏗️</div>
+        <div class="agent-btn w-12 h-12 rounded-full flex items-center justify-center" onclick="setAgent('ora')" title="IA Oracle">🔮</div>
+        <div class="agent-btn w-12 h-12 rounded-full flex items-center justify-center" onclick="setAgent('cri')" title="IA Critic">⚖️</div>
+    </aside>
+
+    <main class="flex-1 relative flex items-center justify-center">
+        <div class="absolute top-10 left-10 opacity-30 text-[10px] tracking-[0.5em]">SYSTEM_MESH_READY</div>
+        
+        <div id="map" class="relative w-[70vw] h-[60vh]">
+            <div class="node discovered" id="n1" style="left: 20%; top: 30%;"></div>
+            <div class="node discovered" id="n2" style="left: 50%; top: 60%;"></div>
+            <div class="node discovered" id="n3" style="left: 80%; top: 40%;"></div>
+        </div>
+
+        <div class="absolute bottom-10 w-2/3">
+            <input type="range" class="w-full opacity-20 hover:opacity-100 transition" min="2026" max="2100" value="2026">
+        </div>
+    </main>
+
+    <section class="w-96 glass-panel p-10 flex flex-col z-[60]">
+        <div class="mb-10">
+            <span class="text-[10px] text-cyan-500 font-bold uppercase tracking-widest">Active_Agent</span>
+            <h2 id="agent-name" class="text-3xl font-black font-[Orbitron]">ARCHITECT</h2>
+        </div>
+
+        <div class="flex-1">
+            <div id="agent-output" class="text-xs leading-relaxed text-gray-400 space-y-6">
+                <p>Seleccioná un punto de la red para que el agente procese los datos estructurales.</p>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6">
+            <div class="flex justify-between text-[9px] opacity-40">
+                <span>INTELIGENCIA: 98%</span>
+                <span>LATENCIA: 4ms</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const agents = {
+            arch: {
+                name: "ARCHITECT",
+                color: "#00f2ff",
+                n1: "Domo de Carbono: Estructura finalizada en 2030. Resistencia sísmica nivel 10.",
+                n2: "Puente Bio-Sintético: Material autoreparable detectado en el sector 7.",
+                n3: "Cimientos Cuánticos: Estabilidad del terreno garantizada por 200 años."
+            },
+            ora: {
+                name: "ORACLE",
+                color: "#a855f7",
+                n1: "Vemos un renacimiento de la vida social bajo este domo. La gente vuelve a tocarse.",
+                n2: "El puente no solo une tierras, une conciencias. El flujo de datos es emocional.",
+                n3: "La tierra recuerda lo que construimos. El futuro es un eco del pasado."
+            },
+            cri: {
+                name: "CRITIC",
+                color: "#f43f5e",
+                n1: "Gasto excesivo en materiales. Eficiencia energética por debajo del 40%.",
+                n2: "Riesgo de degradación biológica en el puente si la humedad supera el 90%.",
+                n3: "Sobreconstrucción. ¿Realmente necesitamos cimientos para milenios?"
+            }
+        };
+
+        let currentAgent = 'arch';
+
+        function setAgent(type) {
+            currentAgent = type;
+            const data = agents[type];
+            
+            // Actualizar UI
+            document.getElementById('agent-name').innerText = data.name;
+            document.getElementById('agent-name').style.color = data.color;
+            document.documentElement.style.setProperty('--accent', data.color);
+            
+            // Animación de botones
+            document.querySelectorAll('.agent-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Reset Output
+            document.getElementById('agent-output').innerHTML = `<p class="animate-pulse">Cambiando de agente... Re-escaneando red.</p>`;
+        }
+
+        document.querySelectorAll('.node').forEach(node => {
+            node.addEventListener('click', () => {
+                const nodeId = node.id;
+                const text = agents[currentAgent][nodeId];
+                
+                gsap.fromTo("#agent-output", { opacity: 0, x: 20 }, { 
+                    opacity: 1, 
+                    x: 0, 
+                    duration: 0.5,
+                    innerHTML: `<p class="text-white font-bold">[${nodeId.toUpperCase()}_DECODED]</p><p>${text}</p>`
+                });
+            });
+        });
+
+        // Movimiento sutil de los nodos
+        gsap.to(".node", {
+            y: "random(-10, 10)",
+            x: "random(-10, 10)",
+            duration: 5,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

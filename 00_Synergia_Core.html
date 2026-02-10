@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERGIA CORE | Unión Estructural</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #050505; color: #fff; font-family: 'JetBrains Mono', monospace; overflow: hidden; height: 100vh; }
+        
+        /* Contenedor de la Unión */
+        .union-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            height: 100vh;
+        }
+
+        /* Menú de Estaciones (Las 85 cartas) */
+        .station-list {
+            border-right: 1px solid rgba(255,255,255,0.1);
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .station-item {
+            padding: 10px;
+            font-size: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.5;
+        }
+
+        .station-item:hover { opacity: 1; color: #00d4ff; background: rgba(0, 212, 255, 0.05); }
+
+        /* Pantalla de Ejecución Central */
+        .view-port {
+            position: relative;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .core-active-aura {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } }
+
+        .terminal-text { font-size: 12px; color: #00d4ff; z-index: 10; text-align: center; }
+
+        /* Panel de Estado Derecho */
+        .status-panel {
+            border-left: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            background: rgba(255,255,255,0.01);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="union-grid">
+        
+        <aside class="station-list">
+            <h2 class="text-white font-bold mb-6 text-xs tracking-widest uppercase">Estructura_Mazo</h2>
+            <div id="station-container">
+                </div>
+        </aside>
+
+        <main class="view-port">
+            <div class="core-active-aura"></div>
+            <div id="display-engine" class="terminal-text">
+                <h1 style="font-family: 'Outfit'; font-size: 4rem; color: white;">CORE_00</h1>
+                <p class="mt-4">SISTEMA OPERATIVO SYNERGIA ACTIVADO</p>
+                <p class="opacity-40 mt-2">Esperando selección de módulo...</p>
+            </div>
+        </main>
+
+        <section class="status-panel">
+            <h3 class="text-xs font-bold mb-8 opacity-40">ESTADO_AGENTE</h3>
+            <div class="space-y-6">
+                <div>
+                    <p class="text-[9px] opacity-40">COGNICIÓN</p>
+                    <p class="text-sm">Razonamiento o1</p>
+                </div>
+                <div>
+                    <p class="text-[9px] opacity-40">BIOMETRÍA</p>
+                    <p class="text-sm text-green-400">Gerardo_Auth: OK</p>
+                </div>
+                <div class="pt-10">
+                    <button class="w-full py-4 border border-red-500/50 text-red-500 text-[10px] font-bold uppercase hover:bg-red-500 hover:text-white transition-all">
+                        Kill_Switch
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Generador de la lista de las 85 estaciones
+        const container = document.getElementById('station-container');
+        const modules = [
+            { id: 69, name: "Logistic_Agent" },
+            { id: 71, name: "Analog_Core" },
+            { id: 76, name: "Truth_Layer" },
+            { id: 79, name: "Synthesis" },
+            { id: 81, name: "Profit_Oracle" },
+            { id: 85, name: "Reality_Bond" }
+        ];
+
+        // Llenamos con algunos ejemplos (en el futuro esto leerá tus archivos)
+        modules.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'station-item';
+            div.innerHTML = `[${m.id}] ${m.name}`;
+            div.onclick = () => loadModule(m.name, m.id);
+            container.appendChild(div);
+        });
+
+        function loadModule(name, id) {
+            const engine = document.getElementById('display-engine');
+            engine.innerHTML = `
+                <div class="animate-pulse">
+                    <p class="text-white text-xl font-bold uppercase">Uniendo Estructura...</p>
+                    <p class="text-[10px] mt-2">Cargando Módulo N°${id}: ${name}</p>
+                </div>
+            `;
+            
+            // Simulamos la carga del módulo
+            setTimeout(() => {
+                engine.innerHTML = `
+                    <h2 class="text-white text-3xl font-black uppercase tracking-tighter">${name}</h2>
+                    <p class="mt-4 opacity-70">Módulo ${id} integrado al Core exitosamente.</p>
+                    <button class="mt-8 px-6 py-2 bg-blue-500 text-black font-bold text-[10px]" onclick="location.reload()">VOLVER AL CORE</button>
+                `;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

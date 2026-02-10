@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERGIA CORE | MATRIZ 85</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #020203; color: #fff; font-family: 'JetBrains Mono', monospace; height: 100vh; overflow: hidden; }
+        
+        .union-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            height: 100vh;
+        }
+
+        /* Listado de las 85 Cartas */
+        .station-list {
+            border-right: 1px solid rgba(255,255,255,0.1);
+            overflow-y: scroll;
+            padding: 20px;
+            background: #08080a;
+            scrollbar-width: thin;
+            scrollbar-color: #333 #000;
+        }
+
+        .station-item {
+            padding: 8px 12px;
+            font-size: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: 0.2s;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .station-item:hover {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+            padding-left: 20px;
+        }
+
+        /* El Motor de Visualización */
+        .view-port {
+            position: relative;
+            background: radial-gradient(circle at center, #0a0a0f 0%, #020203 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .core-eye {
+            width: 150px; height: 150px;
+            border: 1px solid #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        /* Panel Lateral de Diagnóstico */
+        .diag-panel {
+            padding: 20px;
+            background: #08080a;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .status-tag {
+            font-size: 9px;
+            padding: 2px 6px;
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="union-grid">
+        
+        <aside class="station-list" id="sidebar-list">
+            <h2 class="text-[10px] font-bold mb-6 tracking-[0.3em] text-white uppercase border-b border-white/10 pb-2">
+                Inventory_Control [85]
+            </h2>
+            </aside>
+
+        <main class="view-port">
+            <div class="core-eye">
+                <div class="w-10 h-10 bg-blue-500 rounded-full animate-ping"></div>
+            </div>
+            <div id="display-content" class="text-center">
+                <h1 class="text-5xl font-black uppercase italic tracking-tighter" style="font-family: 'Outfit';">Synergia_Core</h1>
+                <p class="text-[10px] mt-4 tracking-[0.5em] text-blue-400">UNIÓ ESTRUCTURAL COMPLETA // 2026</p>
+                <p class="text-xs opacity-30 mt-8 max-w-sm mx-auto">Seleccioná cualquier módulo de la matriz lateral para integrarlo al proceso activo.</p>
+            </div>
+        </main>
+
+        <aside class="diag-panel">
+            <h3 class="text-[10px] font-bold mb-8 opacity-40 tracking-widest">SYSTEM_STATUS</h3>
+            <div class="space-y-6">
+                <div class="border-l-2 border-blue-500 pl-4">
+                    <p class="text-[9px] opacity-40 uppercase">Agente Activo</p>
+                    <p class="text-sm font-bold">SYNERGIA_ALPHA</p>
+                </div>
+                <div class="border-l-2 border-green-500 pl-4">
+                    <p class="text-[9px] opacity-40 uppercase">Soberanía</p>
+                    <span class="status-tag">USUARIO_AL_MANDO</span>
+                </div>
+                <div class="border-l-2 border-orange-500 pl-4">
+                    <p class="text-[9px] opacity-40 uppercase">Memoria</p>
+                    <p class="text-sm">Bases Vectoriales: OK</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar-list');
+        
+        // Generamos dinámicamente las 85 cartas
+        for(let i = 1; i <= 85; i++) {
+            const item = document.createElement('div');
+            item.className = 'station-item';
+            // Le ponemos nombres genéricos pero identificamos las claves que ya hicimos
+            let name = "Module_Routine";
+            if(i === 69) name = "Logistic_Agent";
+            if(i === 71) name = "Analog_Core";
+            if(i === 73) name = "Empathy_Flow";
+            if(i === 76) name = "Truth_Layer";
+            if(i === 79) name = "Synthesis";
+            if(i === 80) name = "Safe_Guard";
+            if(i === 81) name = "Profit_Oracle";
+            if(i === 85) name = "Reality_Bond";
+
+            item.innerHTML = `<span>STATION_${i.toString().padStart(2, '0')}</span> <span>${name}</span>`;
+            item.onclick = () => activateStation(i, name);
+            sidebar.appendChild(item);
+        }
+
+        function activateStation(id, name) {
+            const display = document.getElementById('display-content');
+            display.innerHTML = `
+                <div class="animate-pulse">
+                    <p class="text-blue-400 text-[10px] mb-2">CALLING_STATION_${id}...</p>
+                    <h2 class="text-4xl font-black uppercase text-white">${name}</h2>
+                    <div class="h-[1px] bg-blue-500/30 w-full my-6"></div>
+                    <p class="text-xs opacity-50 italic">Sincronizando cables neuronales...</p>
+                    <button onclick="location.reload()" class="mt-10 text-[10px] border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition-all">RESETEAR_CORE</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.56 | Adaptive Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=JetBrains+Mono:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --bg: #020203; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; transition: all 1s ease; overflow-x: hidden; }
+        
+        .interface-monitor {
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            background: rgba(0, 242, 255, 0.02);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .prediction-node {
+            height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;
+            position: relative; overflow: hidden;
+        }
+        .prediction-fill {
+            height: 100%; width: 0%; background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Variaciones de Perfil */
+        .mode-creative { --accent: #ff00ea; }
+        .mode-corporate { --accent: #0077ff; }
+        .mode-minimal { --accent: #ffffff; }
+    </style>
+</head>
+<body class="p-8 md:p-16">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-12">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="w-3 h-3 bg-[var(--accent)] rounded-full animate-pulse shadow-[0_0_10px_var(--accent)]"></div>
+                <span class="text-[10px] tracking-[0.6em] opacity-50 uppercase">Predictive Engine v.1.0</span>
+            </div>
+            <h1 class="text-5xl font-black italic font-[Orbitron] tracking-tighter" id="main-title">HIPER_PERSONALIZACIÓN</h1>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="interface-monitor col-span-1">
+                <h3 class="text-xs font-bold mb-6 opacity-40 uppercase">Detección de Intención</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 uppercase"><span>Perfil Creativo</span><span id="p1">0%</span></div>
+                        <div class="prediction-node"><div class="prediction-fill" id="b1"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 uppercase"><span>Perfil Técnico</span><span id="p2">0%</span></div>
+                        <div class="prediction-node"><div class="prediction-fill" id="b2"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 uppercase"><span>Conversión Alta</span><span id="p3">0%</span></div>
+                        <div class="prediction-node"><div class="prediction-fill" id="b3"></div></div>
+                    </div>
+                </div>
+                <div class="mt-10 p-4 border border-[var(--accent)]/20 rounded bg-[var(--accent)]/5">
+                    <p class="text-[9px] leading-relaxed italic opacity-70" id="prediction-text">Analizando comportamiento del cursor...</p>
+                </div>
+            </div>
+
+            <div class="col-span-2 space-y-8">
+                <div id="content-block" class="p-10 border border-white/10 rounded-3xl transition-all duration-1000">
+                    <h2 class="text-3xl font-bold mb-4" id="adaptive-h">Bienvenido al Ecosistema.</h2>
+                    <p class="text-lg opacity-40 leading-relaxed" id="adaptive-p">Esta interfaz se está ajustando a tus necesidades actuales basándose en la velocidad de lectura y puntos de fijación ocular detectados.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="p-4 border border-[var(--accent)] text-[var(--accent)] rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[var(--accent)] hover:text-black transition-colors" onclick="simulateProfile('creative')">Simular: Creativo</button>
+                    <button class="p-4 border border-[var(--accent)] text-[var(--accent)] rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[var(--accent)] hover:text-black transition-colors" onclick="simulateProfile('corporate')">Simular: Ejecutivo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function simulateProfile(type) {
+            const body = document.body;
+            const title = document.getElementById('adaptive-h');
+            const desc = document.getElementById('adaptive-p');
+            const pText = document.getElementById('prediction-text');
+
+            if (type === 'creative') {
+                body.className = 'p-8 md:p-16 mode-creative';
+                gsap.to("#b1", {width: "95%", duration: 1});
+                gsap.to("#b2", {width: "15%", duration: 1});
+                document.getElementById('p1').innerText = "95%";
+                title.innerText = "Explosión de Ideas.";
+                desc.innerText = "Modo de alto contraste y tipografía dinámica activado. La estructura se rompe para facilitar el pensamiento lateral.";
+                pText.innerText = "ALERTA: Usuario con alta afinidad visual. Priorizando media interactiva.";
+            } else {
+                body.className = 'p-8 md:p-16 mode-corporate';
+                gsap.to("#b1", {width: "10%", duration: 1});
+                gsap.to("#b2", {width: "92%", duration: 1});
+                document.getElementById('p2').innerText = "92%";
+                title.innerText = "Análisis de Resultados.";
+                desc.innerText = "Estructura Bento rígida activada. Priorizando métricas, ROI y datos estructurados para toma de decisiones rápida.";
+                pText.innerText = "ALERTA: Usuario busca eficiencia. Minimizando elementos decorativos.";
+            }
+        }
+    </script>
+    
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+</body>
+</html>

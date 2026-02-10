@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SYNERGIA CORE // VIBY LEVEL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Courier New', monospace; }
+        .neon-border { border: 2px solid #00f2ff; box-shadow: 0 0 15px rgba(0,242,255,0.4); }
+        .folder-list { font-size: 10px; color: #00f2ff; opacity: 0.7; }
+        .grid-container { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+        .node { height: 60px; background: rgba(0,255,255,0.05); border: 1px solid #0ff3; cursor: pointer; transition: 0.3s; }
+        .node:hover { background: #00f2ff; color: #000; transform: scale(1.1); }
+        #inspector { background: rgba(10,10,15,0.9); border-left: 2px solid #a855f7; padding: 20px; }
+    </style>
+</head>
+<body class="p-6">
+    <div class="flex justify-between items-center mb-6 neo-glass p-4 border-b-2 border-cyan-500">
+        <h1 class="text-4xl font-black italic">SYNERGIA BLACK <span class="text-purple-500">V.18</span></h1>
+        <div class="folder-list uppercase">
+            SISTEMA DE 18 DIRECTORIOS: [OK] | VIBY: STANDBY
+        </div>
+    </div>
+
+    <div class="flex gap-4">
+        <div class="w-3/4">
+            <div id="grid" class="grid-container mb-6"></div>
+            <input id="cmd" placeholder="COMANDO MAZO" class="w-full bg-transparent border-2 border-cyan-500 p-4 text-2xl outline-none text-cyan-400 font-bold uppercase">
+        </div>
+        <div id="inspector" class="w-1/4 min-h-[600px] neon-border rounded-lg">
+            <div id="view" class="text-sm">Seleccione un nodo para inspección...</div>
+        </div>
+    </div>
+
+    <script>
+        const store = {};
+        document.getElementById('cmd').addEventListener('keypress', async (e) => {
+            if (e.key === 'Enter' && e.target.value.toUpperCase() === 'MAZO') {
+                e.target.value = "";
+                const res = await fetch('http://127.0.0.1:5000/ejecutar', {method: 'POST'});
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                while (true) {
+                    const {done, value} = await reader.read();
+                    if (done) break;
+                    decoder.decode(value).split('\n').forEach(line => {
+                        if (line.startsWith('data: ')) {
+                            const d = JSON.parse(line.replace('data: ', ''));
+                            store[d.num] = d;
+                            const btn = document.createElement('div');
+                            btn.className = 'node flex items-center justify-center font-bold';
+                            btn.innerText = d.num;
+                            btn.onclick = () => {
+                                document.getElementById('view').innerHTML = `
+                                    <h2 class="text-2xl text-purple-400 mb-4">NODO ${d.num}</h2>
+                                    <p class="mb-4 text-cyan-300 font-bold">${d.data.replace('\n','<br>')}</p>
+                                    ${d.img ? `<img src="${d.img}" class="w-full border border-white">` : '<p class="italic text-gray-500">Sin Arte Visual</p>'}
+                                    <div class="mt-4 p-2 bg-purple-900/30 text-[10px]">RAZÓN: DIST_READY/NODO_${d.num}.txt</div>
+                                `;
+                            };
+                            document.getElementById('grid').appendChild(btn);
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

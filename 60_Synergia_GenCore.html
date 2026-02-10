@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.60 | Gen-Core Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #010101; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; }
+        .gen-terminal {
+            background: #050505; border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 20px; box-shadow: 0 0 50px rgba(0, 242, 255, 0.05);
+            min-height: 450px; position: relative;
+        }
+        .cursor-blink { animation: blink 1s infinite; border-left: 8px solid var(--neon); margin-left: 5px; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .ai-node { padding: 10px; background: rgba(0, 242, 255, 0.05); border-left: 3px solid var(--neon); border-radius: 0 10px 10px 0; margin-bottom: 10px; font-size: 11px; }
+    </style>
+</head>
+<body class="p-8 md:p-16">
+
+    <header class="mb-12 border-b border-white/5 pb-10 flex justify-between items-end">
+        <div>
+            <span class="text-[var(--neon)] text-xs font-bold tracking-[0.8em] uppercase">Módulo_60</span>
+            <h1 class="text-6xl font-black italic font-[Orbitron] tracking-tighter mt-2">GEN_CORE_IA</h1>
+        </div>
+        <div class="text-right hidden md:block">
+            <div class="text-[var(--neon)] font-bold">NODE_60_STABLE</div>
+            <div class="text-[10px] opacity-30 mt-1 uppercase">Sincronización_Neural: 100%</div>
+        </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1 space-y-4">
+            <div class="p-6 bg-white/5 rounded-3xl border border-white/10">
+                <h3 class="text-[10px] font-bold opacity-30 uppercase tracking-widest mb-4">Prompt_Input</h3>
+                <textarea id="ai-prompt" class="w-full bg-black/50 border border-white/10 rounded-xl p-4 text-xs focus:border-[var(--neon)] outline-none transition-all" rows="4">Diseñar un ecosistema de negocios híbrido para el año 2026...</textarea>
+                <button onclick="simulateGen()" class="w-full mt-4 bg-[var(--neon)] text-black font-black py-4 rounded-xl hover:scale-105 active:scale-95 transition-all uppercase text-[10px]">Ejecutar_Síntesis_Total</button>
+            </div>
+            <div class="ai-node">LLM_CORE: SYNERGIA_X1</div>
+            <div class="ai-node">TEMP: 0.7 (Dynamic)</div>
+        </div>
+
+        <div class="lg:col-span-2 gen-terminal p-8">
+            <div id="terminal-output" class="text-sm leading-relaxed opacity-80 whitespace-pre-wrap">>> Sistema de generación Gen-Core inicializado.
+>> Esperando instrucciones...
+<span class="cursor-blink"></span></div>
+        </div>
+    </main>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #00f2ff; color: #000; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 11px; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); z-index: 9999; text-transform: uppercase;">[ VOLVER_AL_MAZO ]</a>
+
+    <script>
+        const responses = [
+            "Iniciando proceso de síntesis neural...",
+            "Analizando patrones de mercado 2026...",
+            "Generando estructura de mazo interactivo...",
+            "Optimizando microinteracciones Dopamine-Flow...",
+            "RESULTADO: Ecosistema Synergia actualizado al 100%.",
+            "LISTO PARA DESPLIEGUE."
+        ];
+
+        async function simulateGen() {
+            const output = document.getElementById('terminal-output');
+            output.innerHTML = ">> Recibiendo Prompt... \n";
+            
+            for(let text of responses) {
+                let current = "";
+                for(let char of text) {
+                    current += char;
+                    output.innerHTML = ">> " + current + "<span class='cursor-blink'></span>";
+                    await new Promise(r => setTimeout(r, 20)); // Velocidad de escritura
+                }
+                output.innerHTML += "\n";
+                await new Promise(r => setTimeout(r, 500)); // Pausa entre líneas
+            }
+        }
+    </script>
+</body>
+</html>

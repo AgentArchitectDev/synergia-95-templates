@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.75 | Hyper Link Swarm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --swarm-cyan: #00f7ff;
+            --swarm-purple: #7000ff;
+            --bg-deep: #030305;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Diseño Generativo Fluido: El Enjambre */
+        #canvas-swarm {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(2px);
+        }
+
+        .interface-layer {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Tipografía Dinámica y Minimalismo 3.0 */
+        .collective-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 10vw, 6rem);
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff 30%, var(--swarm-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Zero UI: Navegación por Intención */
+        .intent-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 40px;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .intent-box:hover {
+            transform: scale(1.05);
+            border-color: var(--swarm-purple);
+        }
+
+        /* Micro-momentos Sensoriales */
+        .agent-status {
+            display: flex;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .node-dot {
+            width: 8px; height: 8px;
+            background: var(--swarm-cyan);
+            border-radius: 50%;
+            animation: pulse-node 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-node {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 15px var(--swarm-cyan); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-swarm"></canvas>
+
+    <div class="interface-layer">
+        <header class="mb-6">
+            <span class="text-[10px] uppercase tracking-[1em] opacity-40">Global_Intelligence_Network // V.75</span>
+        </header>
+
+        <h1 class="collective-title">Collective<br>Intelligence</h1>
+
+        <div class="intent-box">
+            <p class="text-xs uppercase tracking-widest opacity-40 mb-4">¿Cuál es tu intención hoy?</p>
+            <input type="text" placeholder="Escribe o solo piensa..." 
+                   class="bg-transparent border-none text-center text-2xl w-full focus:outline-none placeholder-white/20">
+            <div class="mt-6 flex justify-center gap-4">
+                <button class="text-[10px] border border-white/20 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all uppercase font-bold">Sincronizar Enjambre</button>
+            </div>
+        </div>
+
+        <div class="agent-status">
+            <div class="node-dot" style="animation-delay: 0s"></div>
+            <div class="node-dot" style="animation-delay: 0.2s"></div>
+            <div class="node-dot" style="animation-delay: 0.4s"></div>
+            <span class="text-[10px] uppercase tracking-widest opacity-60 ml-2">14.2k Agentes Activos en tu Red</span>
+        </div>
+    </div>
+
+    <a href="index.html" style="position: fixed; bottom: 30px; right: 30px; background: #fff; color: #000; text-decoration: none; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 10px; padding: 15px 30px; border-radius: 5px; z-index: 9999; text-transform: uppercase;">[ DESCONECTAR ]</a>
+
+    <script>
+        // Animación de Enjambre (Partículas Fluidas)
+        const canvas = document.getElementById('canvas-swarm');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 2
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00f7ff';
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+
+</body>
+</html>

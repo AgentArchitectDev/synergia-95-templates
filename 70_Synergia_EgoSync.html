@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia V.70 | Ego-Sync AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;400;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ego-accent: #ffffff;
+            --ego-bg: #0a0a0a;
+            --ego-text: #f0f0f0;
+        }
+
+        body {
+            background-color: var(--ego-bg);
+            color: var(--ego-text);
+            font-family: 'Outfit', sans-serif;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modos Emocionales */
+        .mood-energetic { --ego-bg: #ff3c00; --ego-text: #ffffff; --ego-accent: #000000; }
+        .mood-calm { --ego-bg: #e0e7ff; --ego-text: #1e1b4b; --ego-accent: #4338ca; }
+        .mood-focus { --ego-bg: #0f172a; --ego-text: #38bdf8; --ego-accent: #ffffff; }
+
+        .ego-container {
+            max-width: 800px;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .dynamic-content {
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .emotional-feedback {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .mood-selector {
+            position: fixed;
+            bottom: 40px;
+            display: flex;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .mood-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.3s;
+        }
+        .mood-btn:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body id="body">
+
+    <div class="ego-container">
+        <header class="mb-12">
+            <span class="text-[10px] uppercase tracking-[1em] opacity-50">Sincronización Individual // V.70</span>
+        </header>
+
+        <main>
+            <div id="ego-title" class="dynamic-content">
+                Bienvenido a tu propia Web.
+            </div>
+            <p id="ego-desc" class="emotional-feedback">
+                La interfaz se está ajustando a tu pulso actual...
+            </p>
+        </main>
+
+        <section class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="p-8 border border-current opacity-30 rounded-2xl text-left">
+                <h4 class="text-xs font-black uppercase mb-2">Contenido Generado</h4>
+                <p id="gen-box" class="text-sm">Iniciando síntesis de datos personales...</p>
+            </div>
+            <div class="p-8 border border-current opacity-30 rounded-2xl text-left">
+                <h4 class="text-xs font-black uppercase mb-2">IA Emocional</h4>
+                <p id="emo-box" class="text-sm">Detección de tono activada.</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="mood-selector">
+        <div class="mood-btn bg-white" onclick="syncEgo('default')" title="Default"></div>
+        <div class="mood-btn bg-orange-600" onclick="syncEgo('energetic')" title="Energético"></div>
+        <div class="mood-btn bg-blue-300" onclick="syncEgo('calm')" title="Calma"></div>
+        <div class="mood-btn bg-slate-900" onclick="syncEgo('focus')" title="Foco"></div>
+    </div>
+
+    <a href="index.html" style="position: fixed; top: 30px; right: 30px; border: 1px solid currentColor; padding: 10px 20px; border-radius: 50px; font-size: 10px; font-weight: bold; text-transform: uppercase;">[ CERRAR_SESIÓN_INDIVIDUAL ]</a>
+
+    <script>
+        const config = {
+            default: {
+                title: "Bienvenido a tu propia Web.",
+                desc: "La interfaz se está ajustando a tu pulso actual...",
+                gen: "Esperando parámetros de usuario.",
+                emo: "Analizando entorno..."
+            },
+            energetic: {
+                title: "¡VAMOS POR TODO, GERARDO!",
+                desc: "Diseño optimizado para máxima productividad y adrenalina.",
+                gen: "Priorizando noticias de alto impacto y música BPM alta.",
+                emo: "Nivel de energía detectado: 92%. Estética de alto contraste activa."
+            },
+            calm: {
+                title: "Respira. Estás en casa.",
+                desc: "Reduciendo el ruido visual para tu momento de paz.",
+                gen: "Generando paisajes sonoros y lecturas de filosofía lenta.",
+                emo: "Detección de estrés: Baja. Aplicando paleta Cloud Dancer."
+            },
+            focus: {
+                title: "Concentración Absoluta.",
+                desc: "Eliminando distracciones. Solo tú y tu trabajo.",
+                gen: "Bloqueando notificaciones. Interfaz técnica de baja fricción.",
+                emo: "Modo 'Flow' detectado. Optimizando legibilidad tipográfica."
+            }
+        };
+
+        function syncEgo(mood) {
+            const body = document.getElementById('body');
+            const title = document.getElementById('ego-title');
+            const desc = document.getElementById('ego-desc');
+            const gen = document.getElementById('gen-box');
+            const emo = document.getElementById('emo-box');
+
+            // Resetear clases
+            body.className = '';
+            if (mood !== 'default') body.classList.add('mood-' + mood);
+
+            // Cambiar contenido con efecto de "generación"
+            title.innerText = config[mood].title;
+            desc.innerText = config[mood].desc;
+            gen.innerText = config[mood].gen;
+            emo.innerText = config[mood].emo;
+        }
+    </script>
+</body>
+</html>

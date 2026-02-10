@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia OMNI_DIRECTORY | 39</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@300;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --pink: #ff007a; --bg: #050505; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; overflow: hidden; height: 100vh; font-size: 11px; }
+        
+        /* Layout de Paneles */
+        .panel { border: 1px solid rgba(255,255,255,0.05); background: rgba(10,10,10,0.5); backdrop-filter: blur(10px); }
+        .scroll-v { overflow-y: auto; scrollbar-width: none; }
+        .scroll-v::-webkit-scrollbar { display: none; }
+
+        /* Estilo Terrenal de Letras */
+        .char { display: inline-block; font-family: 'Orbitron', sans-serif; color: var(--accent); opacity: 0; }
+        
+        /* Portfolio Grid */
+        .work-item { height: 120px; background: #111; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; cursor: pointer; transition: 0.3s; }
+        .work-item:hover { border-color: var(--pink); filter: brightness(1.2); }
+        .work-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+
+        /* Staff Nodes */
+        .staff-card { padding: 10px; border-left: 2px solid var(--accent); margin-bottom: 10px; background: rgba(255,255,255,0.02); }
+    </style>
+</head>
+<body class="p-4 grid grid-cols-12 gap-4 h-screen">
+
+    <aside class="col-span-2 panel p-4 flex flex-col">
+        <h3 class="text-pink-500 font-bold mb-4 uppercase tracking-tighter text-[9px]">_HISTORIAL_LOG</h3>
+        <div class="scroll-v flex-1 space-y-6 opacity-40 hover:opacity-100 transition">
+            <div class="border-b border-white/10 pb-2">
+                <div class="text-white font-bold text-[8px]">2022</div>
+                <p>Génesis Synergia. Primeras interfaces cinéticas.</p>
+            </div>
+            <div class="border-b border-white/10 pb-2">
+                <div class="text-white font-bold text-[8px]">2023</div>
+                <p>Migración total a No-Code (Framer/Spline).</p>
+            </div>
+            <div class="border-b border-white/10 pb-2">
+                <div class="text-white font-bold text-[8px]">2024</div>
+                <p>Integración de Agentes IA predictivos.</p>
+            </div>
+            <div class="border-b border-white/10 pb-2">
+                <div class="text-white font-bold text-[8px]">2026</div>
+                <p>Lanzamiento OMNI_DIRECTORY. Presente.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="col-span-7 flex flex-col gap-4">
+        <div class="panel p-6 h-40 flex items-center justify-center relative overflow-hidden">
+            <div id="main-title" class="flex gap-2"></div>
+            <div class="absolute bottom-2 right-4 opacity-20 text-[8px]">STATUS: EXPOSICIÓN_ACTIVA</div>
+        </div>
+
+        <div class="panel flex-1 p-4">
+            <h3 class="text-[9px] uppercase tracking-widest mb-4 opacity-50">Explorar_Proyectos_Realizados</h3>
+            <div class="grid grid-cols-3 gap-2 scroll-v h-[calc(100vh-320px)]">
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=300"></div>
+                <div class="work-item"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=300"></div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="col-span-3 panel p-4 flex flex-col gap-4">
+        <div class="flex-1">
+            <h3 class="text-accent font-bold mb-4 uppercase text-[9px]">_EQUIPO_HÍBRIDO</h3>
+            <div class="staff-card">
+                <div class="flex justify-between font-bold"><span>GERARDO_A</span> <span class="text-accent">DIRECTOR</span></div>
+                <p class="text-[9px] opacity-40">Estrategia de interfaces y arquitectura No-Code.</p>
+            </div>
+            <div class="staff-card">
+                <div class="flex justify-between font-bold"><span>CHRONOS_AI</span> <span class="text-pink-500">AGENTE</span></div>
+                <p class="text-[9px] opacity-40">Procesamiento de datos históricos y predicción visual.</p>
+            </div>
+            <div class="staff-card">
+                <div class="flex justify-between font-bold"><span>NEXUS_UNIT</span> <span class="text-pink-500">AGENTE</span></div>
+                <p class="text-[9px] opacity-40">Automatización de micro-interacciones en Framer.</p>
+            </div>
+        </div>
+
+        <div class="h-48 border border-white/10 relative overflow-hidden bg-black">
+            <div class="absolute inset-0 opacity-20" id="mini-map"></div>
+            <div class="absolute bottom-2 left-2 text-[8px] text-accent">RED_NODAL_ACTIVA</div>
+        </div>
+    </aside>
+
+    <script>
+        // 1. Animación del Título (Estilo Terrenal)
+        const phrase = "SYNERGIA_OMNI";
+        const titleContainer = document.getElementById('main-title');
+
+        phrase.split('').forEach(char => {
+            const span = document.createElement('span');
+            span.textContent = char === '_' ? ' ' : char;
+            span.className = 'char text-5xl';
+            titleContainer.appendChild(span);
+        });
+
+        gsap.fromTo(".char", 
+            { y: () => Math.random() * 400 - 200, x: () => Math.random() * 400 - 200, rotation: () => Math.random() * 360, opacity: 0 },
+            { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1, stagger: 0.05, ease: "expo.out" }
+        );
+
+        // 2. Mini Mapa de Red (Decorativo)
+        const map = document.getElementById('mini-map');
+        for(let i=0; i<30; i++) {
+            const dot = document.createElement('div');
+            dot.style.cssText = `position:absolute; width:2px; height:2px; background:cyan; left:${Math.random()*100}%; top:${Math.random()*100}%;`;
+            map.appendChild(dot);
+            gsap.to(dot, { opacity: 0, duration: Math.random()*2, repeat: -1, yoyo: true });
+        }
+
+        // 3. Hover en Trabajos
+        document.querySelectorAll('.work-item').forEach(item => {
+            item.onclick = () => {
+                gsap.to(item, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
+                // Aquí podrías disparar un modal con el trabajo completo
+            };
+        });
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Synergia CONCEPT_BOMB | 38</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: #000; color: #fff; font-family: 'JetBrains Mono', monospace; overflow: hidden; height: 100vh; }
+        
+        .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; padding: 20px; text-align: center; }
+        .screen.active { opacity: 1; pointer-events: all; }
+
+        .char { display: inline-block; font-family: 'Orbitron', sans-serif; font-weight: 900; color: #00f2ff; }
+        
+        .highlight { color: #ff007a; text-shadow: 0 0 15px #ff007a; }
+        
+        .glass-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px); padding: 15px 40px; border-radius: 50px;
+            text-transform: uppercase; font-weight: 800; letter-spacing: 2px;
+            transition: 0.3s; cursor: pointer;
+        }
+        .glass-btn:hover { background: #00f2ff; color: #000; box-shadow: 0 0 30px #00f2ff; }
+    </style>
+</head>
+<body>
+
+    <section class="screen active" id="s1">
+        <div class="text-[10px] opacity-40 mb-4 tracking-[1em]">PROYECTO_SYNERGIA</div>
+        <div class="title-area mb-8"></div>
+        <p class="max-w-xl text-xs opacity-60 leading-relaxed">
+            No vendemos sitios web tradicionales. <br>
+            Construimos <span class="text-white">Interfaces Predictivas</span> que sienten y reaccionan.
+        </p>
+    </section>
+
+    <section class="screen" id="s2">
+        <div class="title-area mb-8"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+            <div class="p-4 border border-white/10">
+                <h4 class="text-xs font-bold highlight mb-2">01. IMPACTO</h4>
+                <p class="text-[10px] opacity-50">Retención de usuario +400% mediante narrativa visual abrumadora.</p>
+            </div>
+            <div class="p-4 border border-white/10">
+                <h4 class="text-xs font-bold highlight mb-2">02. NO-CODE</h4>
+                <p class="text-[10px] opacity-50">Entrega en Framer/Webflow. Autonomía total para tu equipo.</p>
+            </div>
+            <div class="p-4 border border-white/10">
+                <h4 class="text-xs font-bold highlight mb-2">03. ESCALA</h4>
+                <p class="text-[10px] opacity-50">Sistemas preparados para el 2026. Ready para Agentes IA.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="s3">
+        <div class="title-area mb-10"></div>
+        <button class="glass-btn">Adquirir Licencia_Alpha</button>
+        <p class="mt-6 text-[9px] opacity-30 uppercase tracking-widest">Cupos limitados para el Q1_2026</p>
+    </section>
+
+    <script>
+        const screens = [
+            { id: 's1', text: "SYNERGIA_TECH", next: "Siguiente" },
+            { id: 's2', text: "EL_SISTEMA", next: "Finalizar" },
+            { id: 's3', text: "TU_FUTURO", next: "" }
+        ];
+
+        let current = 0;
+
+        function animateText(screenId, phrase) {
+            const container = document.querySelector(`#${screenId} .title-area`);
+            container.innerHTML = ''; // Limpiar
+            
+            phrase.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.textContent = char === '_' ? ' ' : char;
+                span.className = 'char text-4xl md:text-7xl';
+                container.appendChild(span);
+            });
+
+            const chars = container.querySelectorAll('.char');
+            chars.forEach((char, i) => {
+                gsap.fromTo(char, 
+                    { x: (Math.random() - 0.5) * 1000, y: (Math.random() - 0.5) * 1000, opacity: 0, rotation: 180 },
+                    { x: 0, y: 0, opacity: 1, rotation: 0, duration: 1.2, delay: i * 0.05, ease: "expo.out" }
+                );
+            });
+        }
+
+        function nextScreen() {
+            const prev = document.getElementById(screens[current].id);
+            gsap.to(prev, { opacity: 0, scale: 0.9, duration: 0.5, onComplete: () => {
+                prev.classList.remove('active');
+                current = (current + 1) % screens.length;
+                const next = document.getElementById(screens[current].id);
+                next.classList.add('active');
+                gsap.fromTo(next, { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.5 });
+                animateText(screens[current].id, screens[current].text);
+            }});
+        }
+
+        // Click para avanzar (como un slide)
+        document.body.onclick = nextScreen;
+
+        // Iniciar primera pantalla
+        window.onload = () => animateText('s1', 'SYNERGIA_TECH');
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERGIA | Matrix Commercial Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Mono&family=Inter:wght@300;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f2ff; --bg: #050505; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        /* Imagen de Fondo Hero */
+        .hero-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(5,5,5,0.8), rgba(5,5,5,0.8)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        /* Cubo 3D Animado */
+        .cube-container {
+            width: 150px; height: 150px;
+            perspective: 1000px;
+            margin-bottom: 2rem;
+        }
+        .cube {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 15s infinite linear;
+        }
+        .face {
+            position: absolute; width: 150px; height: 150px;
+            background: rgba(0, 242, 255, 0.1);
+            border: 2px solid var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-family: 'Space Mono'; color: var(--accent);
+        }
+        .front  { transform: translateZ(75px); }
+        .back   { transform: rotateY(180deg) translateZ(75px); }
+        .right  { transform: rotateY(90deg) translateZ(75px); }
+        .left   { transform: rotateY(-90deg) translateZ(75px); }
+        .top    { transform: rotateX(90deg) translateZ(75px); }
+        .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .glass { background: rgba(255,255,255,0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+        .mono { font-family: 'Space Mono', monospace; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-bg"></div>
+
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center glass">
+        <div class="font-sync text-xl tracking-tighter">SYNERGIA<span class="text-[var(--accent)]">_</span></div>
+        <div id="location-display" class="mono text-[10px] text-[var(--accent)] hidden md:block">
+            DETECTANDO UBICACIÓN...
+        </div>
+        <button class="bg-[var(--accent)] text-black px-6 py-2 text-[10px] font-black uppercase">Agendar Demo</button>
+    </nav>
+
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+        
+        <div class="cube-container">
+            <div class="cube">
+                <div class="face front">SYNERGIA</div>
+                <div class="face back">AI_CORE</div>
+                <div class="face right">CONTENT</div>
+                <div class="face left">STAFF</div>
+                <div class="face top">010110</div>
+                <div class="face bottom">SOCIETY</div>
+            </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black font-sync mb-6">FÁBRICA DE <br><span class="text-[var(--accent)] italic">REALIDAD SINTÉTICA</span></h1>
+        
+        <p class="max-w-3xl text-sm md:text-lg opacity-80 mono leading-relaxed mb-10">
+            [SISTEMA_ACTIVO] Operamos desde la creación masiva de contenido hasta la gestión de staff autónomo. <br>
+            Toda la potencia de las 85 estaciones de Synergia al servicio de tu marca.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mt-12">
+            <div class="glass p-8 text-left rounded-xl">
+                <h3 class="font-sync text-xs text-[var(--accent)] mb-4">01 // CONTENT_GEN</h3>
+                <p class="text-sm opacity-60">
+                    Creamos, editamos y subtitulamos videos cortos (Shorts/Reels) de forma masiva. Nuestra IA no solo edita, entiende la retención de audiencia.
+                </p>
+            </div>
+            <div class="glass p-8 text-left rounded-xl">
+                <h3 class="font-sync text-xs text-[var(--accent)] mb-4">02 // VIRTUAL_STAFF</h3>
+                <p class="text-sm opacity-60">
+                    Entrenamos agentes con tu voz y conocimiento para ventas y atención. Tu equipo escala sin límites humanos.
+                </p>
+            </div>
+            <div class="glass p-8 text-left rounded-xl">
+                <h3 class="font-sync text-xs text-[var(--accent)] mb-4">03 // OMNI_OMNIPRESENCE</h3>
+                <p class="text-sm opacity-60">
+                    Sincronización total en todas las redes sociales. Tu mensaje se proyecta 24/7 en todos los idiomas y medios.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 max-w-6xl mx-auto">
+        <h2 class="font-sync text-2xl mb-12 border-l-4 border-[var(--accent)] pl-6">FEEDBACK_SOCIEDAD</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glass p-8 rounded-lg">
+                <div class="flex text-yellow-500 mb-4">★★★★★</div>
+                <p class="text-sm italic opacity-70">"La capacidad de producción de video de Synergia superó a nuestro equipo creativo de 10 personas."</p>
+                <p class="mt-4 font-bold text-xs">— Innova Digital</p>
+            </div>
+            <div class="glass p-8 rounded-lg">
+                <div class="flex text-yellow-500 mb-4">★★★★★</div>
+                <p class="text-sm italic opacity-70">"Implementar el staff de IA redujo nuestra latencia de respuesta a cero. Es magia operativa."</p>
+                <p class="mt-4 font-bold text-xs">— Global Scale Ltd.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-20 text-center glass border-t border-white/10">
+        <div class="font-sync text-2xl mb-4">SYNERGIA_COMMERCIAL</div>
+        <p class="mono text-[10px] opacity-40 uppercase tracking-[0.5em]">Operando en el borde de lo posible</p>
+    </footer>
+
+    <script>
+        // Función de Ubicación en Tiempo Real
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude.toFixed(2);
+                    const lon = position.coords.longitude.toFixed(2);
+                    document.getElementById('location-display').innerText = `LOCALIZADO: [LAT ${lat} / LON ${lon}]`;
+                }, () => {
+                    document.getElementById('location-display').innerText = `UBICACIÓN: [ACCESO DENEGADO]`;
+                });
+            }
+        }
+        getLocation();
+    </script>
+</body>
+</html>

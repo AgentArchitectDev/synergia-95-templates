@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia | Mosaico 52</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #020203; --card: #0d0d0f; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; padding: 20px; overflow-x: hidden; }
+        
+        /* Contenedor Mosaico */
+        .mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            padding-bottom: 50px;
+        }
+
+        .tactic-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 12px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tactic-card:hover {
+            border-color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+            transform: scale(1.05);
+            z-index: 10;
+            background: #141417;
+        }
+
+        .num { font-family: 'Orbitron', sans-serif; font-size: 9px; color: var(--neon); }
+        .tag { font-size: 7px; padding: 2px 5px; border-radius: 3px; width: fit-content; margin-bottom: 5px; font-weight: bold;}
+        
+        /* Colores por Fase */
+        .tag-gestion { background: rgba(0, 242, 255, 0.1); color: var(--neon); }
+        .tag-estetica { background: rgba(255, 0, 122, 0.1); color: #ff007a; }
+        .tag-vision { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+        .title { font-size: 10px; font-weight: 700; line-height: 1.2; margin-top: 5px; }
+        .tech { font-size: 7px; opacity: 0.3; margin-top: auto; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+    </style>
+</head>
+<body>
+
+    <header class="mb-10 flex justify-between items-center border-b border-white/5 pb-6">
+        <div>
+            <h1 class="text-2xl font-black italic font-[Orbitron] tracking-tighter">SYNERGIA_DECK <span class="text-xs opacity-30 font-mono font-normal">V.52</span></h1>
+            <p class="text-[8px] opacity-40 uppercase tracking-[0.4em]">Compilación Táctica // Gerardo_A // 2026</p>
+        </div>
+        <div class="flex gap-4 text-[9px] font-bold">
+            <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-cyan-500"></div> GESTIÓN</div>
+            <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-pink-500"></div> ESTÉTICA</div>
+            <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-white"></div> VISIÓN</div>
+        </div>
+    </header>
+
+    <div class="mosaic-grid" id="mosaic">
+        </div>
+
+    <script>
+        const titles = {
+            40: "Tactical Dashboard", 41: "Tactile Heritage", 42: "Omni Canvas",
+            43: "Pro Execution", 44: "Bento Core", 45: "Value Engine",
+            46: "Onboarding Flow", 47: "Trust Nodes", 48: "System Failure",
+            49: "Deep Dive", 50: "Sentient Form", 51: "Master Vision", 52: "The Deck"
+        };
+
+        const techs = {
+            40: "Netlify + GSAP", 41: "Digital Heritage", 42: "Infinite Scroll",
+            43: "Framer + Spline", 44: "Grid System", 45: "ROI Dynamics",
+            46: "Guided Scroll", 47: "Social Proof", 48: "Interactive 404",
+            49: "Whitepaper UX", 50: "Mad Libs Form", 51: "Omni Viewer", 52: "Master Index"
+        };
+
+        const container = document.getElementById('mosaic');
+
+        for (let i = 1; i <= 52; i++) {
+            let cat = i <= 20 ? "Gestión" : i <= 39 ? "Estética" : "Visión";
+            let tagClass = i <= 20 ? "tag-gestion" : i <= 39 ? "tag-estetica" : "tag-vision";
+            let title = titles[i] || `Evolución_Alpha_${i}`;
+            let tech = techs[i] || "Legacy_System";
+
+            const card = document.createElement('div');
+            card.className = 'tactic-card';
+            card.innerHTML = `
+                <div>
+                    <div class="tag ${tagClass}">${cat.toUpperCase()}</div>
+                    <div class="num">N°${i < 10 ? '0' + i : i}</div>
+                    <div class="title">${title}</div>
+                </div>
+                <div class="tech">${tech}</div>
+            `;
+            container.appendChild(card);
+            
+            // Animación suave de aparición
+            gsap.from(card, {
+                opacity: 0,
+                y: 10,
+                scale: 0.9,
+                duration: 0.4,
+                delay: i * 0.01,
+                ease: "power1.out"
+            });
+        }
+    </script>
+
+<a href="index.html" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00f2ff;
+    color: #000;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+    z-index: 999999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+">
+    [ VOLVER_AL_MAZO ]
+</a>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    a:hover { transform: scale(1.1); background: #fff; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.5); }
+</style>
+
+</body>
+</html>

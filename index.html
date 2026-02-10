@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergia Master Deck | 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body { background: #020203; color: white; font-family: 'JetBrains Mono', monospace; padding: 40px; }
+        .grid-master { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+        .card { 
+            background: #0a0a0c; border: 1px solid #1a1a1a; padding: 15px; border-radius: 12px; 
+            transition: all 0.3s ease; text-decoration: none; color: inherit; 
+            display: flex; flex-direction: column; justify-content: space-between; height: 150px;
+        }
+        .card:hover { 
+            border-color: #00f2ff; transform: translateY(-5px); 
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2); background: #111;
+        }
+        .card-num { font-family: 'Orbitron', sans-serif; color: #00f2ff; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+    <header class="mb-12 border-l-4 border-[#00f2ff] pl-6">
+        <h1 class="text-3xl font-black italic font-[Orbitron]">SYNERGIA_OMNI_DECK</h1>
+        <p class="text-[9px] opacity-40 tracking-[0.5em] mt-2 uppercase">Compilación Final: 54 Módulos Activos</p>
+    </header>
+
+    <div class="grid-master" id="deck"></div>
+
+    <script>
+        // Mapeo exacto de tus archivos según tu directorio
+        const files = [
+            "01 academia de Idiomas.html", "02 desarrollo app movil.html", "03_Synergia_Vete.html", 
+            "04_Synergia_Arch_Studio.html", "05 arquitectura & interiorismo.html", "06_Synergia_Gastro.html", 
+            "07_Synergia_Inmo.html", "08_Synergia_Studio_Alpha.html", "09_Synergia_Aesthetic_Spa.html", 
+            "10_Synergia_Aviation.html", "11_Synergia_Chronos.html", "12_Synergia_Architecture.html", 
+            "13_Synergia_Nexus.html", "14_Synergia_Vibe.html", "15_ai_adaptive_experience.html", 
+            "16_Synergia_Performance.html", "17_Synergia_Models.html", "18_Synergia_Studio.html", 
+            "19_Synergia_Architecture II.html", "20_Synergia_Cybernetics.html", "21 Synergia Urban Pulse.html", 
+            "22_Synergia_Orbit_3D.html", "23_Synergia_VR_Lab.html", "24_Synergia_Foundry_Hypertype.html", 
+            "25 Synergia Pulse.html", "26_Synergia_RAW_Fashion.html", "27_Synergia_Artisan_Tactile.html", 
+            "28_Synergia_Raw_Steel.html", "29_Synergia_AI_Flow.html", "30_Synergia_Nexus_Sentient.html", 
+            "31_Synergia_CHRONOS.html", "32 Synergia AGENT_MESH.html", "33 Synergia RETRO_DECODE.html", 
+            "34 Synergia MEMORY_VAULT.html", "35 Synergia INF_LIBRARY.html", "36 Synergia OMNI_BUILDER.html", 
+            "37 Versión Terrenal.html", "38 Synergia CONCEPT_BOMB.html", "39 Synergia OMNI_DIRECTORY.html", 
+            "40 Synergia GESTIÓN_TACTICAL.html", "41 Synergia TACTILE_HERITAGE.html", "42 Synergia OMNI_CANVAS.html", 
+            "43 Synergia PRO_EXECUTION.html", "44 Synergia BENTO_CORE.html", "45 Synergia VALUE_ENGINE.html", 
+            "46  Synergia ONBOARDING_FLOW.html", "47 TRUST_NODES.html", "48 SYSTEM_FAILURE.html", 
+            "49 DEEP_DIVE.html", "50 SENTIENT_FORM.html", "51 THE MASTER_VISION.html", 
+            "52 THE SYNERGIA DECK.html", "53 THE SYNERGIA EXPLORER.html", "54 THE SYNERGIA OMNI-DECK .html"
+        ];
+
+        const deck = document.getElementById('deck');
+        
+        files.forEach((fileName, index) => {
+            const card = document.createElement('a');
+            card.href = fileName; 
+            card.className = 'card';
+            
+            // Limpiamos el nombre para mostrarlo bonito en la tarjeta
+            const displayName = fileName.replace('.html', '').replace(/_/g, ' ').substring(3);
+
+            card.innerHTML = `
+                <div class="card-num">N°${(index + 1).toString().padStart(2, '0')}</div>
+                <div class="text-[10px] font-bold opacity-80 uppercase mt-4 leading-tight">${displayName || fileName}</div>
+                <div class="text-[7px] mt-auto opacity-30 tracking-widest border-t border-white/5 pt-2 italic">
+                    ABRIR_MODULO_HTML
+                </div>
+            `;
+            deck.appendChild(card);
+        });
+    </script>
+</body>
+</html>
